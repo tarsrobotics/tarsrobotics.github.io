@@ -91,6 +91,13 @@
   .tile.big .lbl { font-size:24px; }
   .tile.big .sub2 { color:var(--muted); }
   .tile-img { width:108%; margin:10px -4% 0; }
+  /* blue tiles (poster blue #1565C0); the payload tile stays white */
+  .tile:not(.big) { background:#1565C0; color:#fff; }
+  .tile:not(.big) .ic-wrap { background:rgba(255,255,255,.16); }
+  .tile:not(.big) svg.ic { stroke:#fff; }
+  .tile:not(.big) .num { color:#fff; }
+  .tile:not(.big) .sub2 { color:#d6e4fa; }
+  .tile:not(.big) .tag { background:var(--red); color:#fff; }
   .price-bar { margin-top:18px; background:#fff; color:#0A1A36; border-radius:22px; padding:24px 30px; display:grid; grid-template-columns:auto auto 1fr auto; gap:16px 36px; align-items:center; }
   .price-bar .lbl { margin:0; font-size:22px; }
   .price-bar .price { font-family:"Roboto", sans-serif; font-weight:700; color:#4285F4; font-size:clamp(40px, 4vw, 56px); line-height:1; white-space:nowrap; }
