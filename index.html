@@ -42,27 +42,36 @@
   @media (max-width:720px){ .top nav a:not(.btn){ display:none; } }
 
   /* hero */
-  .hero { padding:44px 0 36px; overflow:hidden; }
-  .hero .wrap { display:grid; grid-template-columns:1fr 1.25fr; gap:28px; align-items:center; }
+  .hero { position:relative; overflow:hidden; color:#fff; padding:64px 0 40px;
+          background:
+            radial-gradient(700px 380px at 72% 62%, rgba(143,180,255,.22), transparent 70%),
+            radial-gradient(1200px 700px at 80% 20%, var(--navy-3), transparent 65%),
+            var(--navy); }
+  .hero::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+          background-image:linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+          background-size:48px 48px; -webkit-mask-image:linear-gradient(to bottom, #000 40%, transparent); mask-image:linear-gradient(to bottom, #000 40%, transparent); }
+  .hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:0.9fr 1.3fr; gap:12px; align-items:center; }
   @media (max-width:880px){ .hero .wrap { grid-template-columns:minmax(0,1fr); } }
-  .kicker { font-weight:700; color:var(--blue); letter-spacing:.05em; text-transform:uppercase; font-size:13px; }
-  h1 { font-size:clamp(52px, 8vw, 88px); line-height:1; margin:10px 0 4px; color:var(--navy); letter-spacing:-0.02em; }
+  .pill { display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#e6ecf8; border-radius:999px; padding:6px 12px 6px 8px; font-size:14px; font-weight:600; text-decoration:none; }
+  .pill i { width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(234,67,53,.25); }
+  .kicker { font-weight:700; color:#8fb4ff; letter-spacing:.06em; text-transform:uppercase; font-size:13px; margin-top:22px; }
+  h1 { font-size:clamp(56px, 8vw, 104px); line-height:.95; margin:10px 0 6px; color:#fff; letter-spacing:-0.03em; }
   h1 span { color:var(--red); }
-  .thai { color:var(--muted); font-size:18px; margin:0 0 16px; }
-  .lead { font-size:clamp(20px, 2.4vw, 24px); margin:0 0 22px; }
-  .lead b { color:var(--red); }
+  .thai { color:#aab6cf; font-size:18px; margin:0 0 18px; }
+  .lead { font-size:clamp(20px, 2.2vw, 25px); margin:0 0 26px; color:#e6ecf8; max-width:30ch; }
+  .lead b { color:#fff; }
   .btns { display:flex; flex-wrap:wrap; gap:12px; }
-  .hero-img { position:relative; }
-  .hero-img img { mix-blend-mode:multiply; }
-  .badge { position:absolute; background:var(--navy); color:#fff; border-radius:12px; padding:10px 14px; line-height:1.15; box-shadow:0 10px 24px rgba(12,27,55,.25); }
-  .badge b { display:block; color:var(--red); font-size:26px; }
-  .badge small { font-size:13px; color:#cdd4e3; }
-  .badge.b1 { left:2%; top:4%; }
-  .badge.b2 { right:2%; bottom:6%; }
-  @media (max-width:520px){ .badge { padding:7px 10px; } .badge b { font-size:20px; } }
+  .hero .btn-line { background:transparent; color:#fff; border-color:rgba(255,255,255,.55); }
+  .hero .btn-line:hover { border-color:#fff; }
+  .hero-img { position:relative; margin-right:-8%; transform:scale(1.12); transform-origin:left center; }
+  .hero-img img { width:100%; filter:drop-shadow(0 30px 40px rgba(0,0,0,.45)); }
+  .quick { display:flex; gap:28px; margin-top:34px; padding-top:22px; border-top:1px solid rgba(255,255,255,.14); }
+  .quick b { display:block; font-size:28px; color:#fff; line-height:1.1; }
+  .quick b em { font-style:normal; color:var(--red); }
+  .quick small { color:#aab6cf; font-size:14px; }
 
   /* ===== spec showcase ===== */
-  .specs { background:radial-gradient(1200px 500px at 85% 0%, var(--navy-3), var(--navy) 60%); color:#fff; padding:72px 0 64px; }
+  .specs { background:linear-gradient(to bottom, var(--navy) 0%, #0e2041 100%); color:#fff; padding:40px 0 72px; border-top:1px solid rgba(255,255,255,.08); }
   .specs .eyebrow { color:#8fb4ff; font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
   .specs h2 { color:#fff; margin:6px 0 30px; }
   .spec-grid { display:grid; grid-template-columns:1.15fr 1fr 1fr; grid-auto-rows:minmax(150px,auto); gap:16px; }
@@ -110,6 +119,7 @@
   .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; }
   .card h3 { margin:0 0 6px; color:var(--navy); font-size:19px; }
+  .pi { width:40px; height:40px; padding:8px; border-radius:10px; background:#fdecea; stroke:var(--red); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; margin-bottom:12px; }
   .card p { margin:0; color:var(--muted); }
   .answer { margin-top:24px; font-size:20px; font-weight:700; color:var(--navy); }
   .answer span { color:var(--red); }
@@ -118,12 +128,17 @@
   .platform .wrap { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
   @media (max-width:880px){ .platform .wrap { grid-template-columns:minmax(0,1fr); } }
   .platform img { mix-blend-mode:multiply; }
+  .platform { padding:56px 0; }
+  .mod-img { max-width:500px; width:100%; margin:0 auto; }
   .chips { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px; padding:0; list-style:none; }
   .chips li { background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-weight:600; color:var(--navy); font-size:15px; }
   .chips li.you { background:var(--blue); color:#fff; border-color:var(--blue); }
 
   /* inside */
-  .inside ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:14px; }
+  .inside-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:36px; align-items:center; }
+  @media (max-width:980px){ .inside-grid { grid-template-columns:minmax(0,1fr); } }
+  .inside-img { background:radial-gradient(closest-side, #ffffff, var(--soft)); border-radius:20px; padding:10px; }
+  .inside ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .inside li { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
   .inside li b { display:block; color:var(--navy); }
   .inside li span { color:var(--muted); font-size:15px; }
@@ -215,6 +230,7 @@
   <div class="hero">
     <div class="wrap">
       <div>
+        <a class="pill" href="#roadmap"><i></i>See it at FIBO Open House · 8–9 Jan 2027</a>
         <div class="kicker">Small Tracked Robotics Platform</div>
         <h1>TARS-<span>R1</span></h1>
         <p class="thai">ทาร์ส-อาร์วัน · หุ่นยนต์ล้อสายพานขนาดเล็ก</p>
@@ -223,11 +239,14 @@
           <a class="btn btn-red" href="#interest" data-open-interest>I'm interested</a>
           <a class="btn btn-line" href="#specs">See the specs</a>
         </div>
+        <div class="quick">
+          <div><b><em>1,000</em> kg</b><small>payload</small></div>
+          <div><b><em>75</em> cm</b><small>wide</small></div>
+          <div><b><em>~300k</em> THB</b><small>target price</small></div>
+        </div>
       </div>
       <div class="hero-img">
-        <img src="img/tars-r1.jpg" alt="Render of the TARS-R1 tracked robot platform" width="1053" height="631">
-        <div class="badge b1"><b>1,000 kg</b><small>payload</small></div>
-        <div class="badge b2"><b>75 cm</b><small>wide, fits a doorway</small></div>
+        <img src="img/hero-r1.png" alt="Render of the TARS-R1 tracked robot platform" width="1400" height="638">
       </div>
     </div>
   </div>
@@ -241,7 +260,7 @@
       <div class="spec-grid">
         <div class="tile big">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 1 8 0"/><path d="M6 9h12l2 11H4z"/></svg>
-          <img class="tile-img" src="img/tars-r1-dark.png" alt="" width="900" height="539" loading="lazy">
+          <img class="tile-img" src="img/deck-r1.png" alt="" width="900" height="372" loading="lazy">
           <div>
             <div class="num"><span class="count" data-to="1000" data-sep="1">1,000</span><span class="u">kg</span></div>
             <div class="lbl">Maximum payload</div>
@@ -361,9 +380,9 @@
       <h2>After the hoist, material is still pushed by hand</h2>
       <p class="sub">On Thai construction sites, the hoist brings material up to the floor. From there it crosses the floor on hand trolleys.</p>
       <div class="cols">
-        <div class="card"><h3>Fewer workers</h3><p>Sites are running short of labour, and each worker costs about 400 THB a day.</p></div>
-        <div class="card"><h3>Machines too big</h3><p>Most carriers and dumpers can't fit through doorways and corridors on finished floors.</p></div>
-        <div class="card"><h3>Built from zero</h3><p>Mobile robots in Thailand are usually custom-built, drive system and all, so they are slow and expensive.</p></div>
+        <div class="card"><svg class="pi" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 11l4 4M21 11l-4 4"/></svg><h3>Fewer workers</h3><p>Sites are running short of labour, and each worker costs about 400 THB a day.</p></div>
+        <div class="card"><svg class="pi" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M2 12h20"/><path d="M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><h3>Machines too big</h3><p>Most carriers and dumpers can't fit through doorways and corridors on finished floors.</p></div>
+        <div class="card"><svg class="pi" viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3"/><path d="M17 4v8a5 5 0 0 1-5 5H4"/><path d="M7 14l-3 3 3 3"/></svg><h3>Built from zero</h3><p>Mobile robots in Thailand are usually custom-built, drive system and all, so they are slow and expensive.</p></div>
       </div>
       <p class="answer">TARS-R1 is narrow enough for a doorway and strong enough for <span>1 ton</span>.</p>
     </div>
@@ -384,7 +403,7 @@
         </ul>
         <a class="btn btn-line" href="#interest" data-open-interest data-topic="Building a module">Talk to us about a module</a>
       </div>
-      <img src="img/your-module.jpg" alt="TARS-R1 with an empty module space on its deck" width="900" height="900" loading="lazy">
+      <img class="mod-img" src="img/your-module.jpg" alt="TARS-R1 with an empty module space on its deck" loading="lazy">
     </div>
   </section>
 
@@ -392,6 +411,8 @@
     <div class="wrap">
       <h2>Inside R1</h2>
       <p class="sub">Electric, quiet and zero-emission, so it works indoors on concrete and epoxy floors.</p>
+      <div class="inside-grid">
+      <div class="inside-img"><img src="img/rear-r1.png" alt="Rear view render of TARS-R1 showing the tracks and drive" width="1000" height="453" loading="lazy"></div>
       <ul>
         <li><b>72 V LiFePO₄ battery</b><span>Long cycle life, safe chemistry</span></li>
         <li><b>2 × 2.5 kW BLDC motors</b><span>One per track, skid steering</span></li>
@@ -400,7 +421,9 @@
         <li><b>Onboard charger and inverter</b><span>AC power for modules and tools</span></li>
         <li><b>2.4 GHz radio remote</b><span>Stops automatically if the signal is lost</span></li>
         <li><b>CAN bus for modules</b><span>Open control interface for integrators</span></li>
+        <li><b>Modular build</b><span>Every subsystem comes out for service</span></li>
       </ul>
+      </div>
     </div>
   </section>
 
@@ -498,8 +521,8 @@
 /* ---- Where sign-ups go: a Google Form (responses land in a Google Sheet).
    Fill in FORM_ACTION and the entry IDs once the form exists. ---- */
 const INTEREST_FORM = {
-  FORM_ACTION: "",            // e.g. "https://docs.google.com/forms/d/e/XXXX/formResponse"
-  ENTRY: { name:"", company:"", phone:"", email:"", topic:"", message:"" }
+  FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSc6jyh8p8ryhHzYvLqPDG9PiYUyGD8vHShOc_if567v0PtDvQ/formResponse",
+  ENTRY: { name:"entry.1981781796", company:"entry.2006848989", phone:"entry.1406921046", email:"entry.1960109103", topic:"entry.1754764615", message:"entry.1660147824" }
 };
 
 (function(){
@@ -538,7 +561,7 @@ const INTEREST_FORM = {
         body.append(E.company, fd.get('company')||'');
         body.append(E.phone, phone);
         body.append(E.email, email);
-        fd.getAll('topic').forEach(t => body.append(E.topic, t));
+        body.append(E.topic, fd.getAll('topic').join(', '));
         body.append(E.message, fd.get('message')||'');
         await fetch(INTEREST_FORM.FORM_ACTION, { method:'POST', mode:'no-cors', body });
         slot.replaceChildren(thanks(name));
