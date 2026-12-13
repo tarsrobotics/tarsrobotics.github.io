@@ -200,6 +200,7 @@
   textarea { min-height:84px; resize:vertical; }
   fieldset { border:0; padding:0; margin:0; }
   legend { font-size:14px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+  legend .opt { color:var(--muted); font-weight:400; }
   .chipset { display:flex; flex-wrap:wrap; gap:8px; }
   .chip input { position:absolute; opacity:0; width:1px; height:1px; }
   .chip span { display:inline-block; padding:8px 13px; border:1.5px solid #cfd5df; border-radius:999px; font-size:14px; font-weight:600; color:var(--navy); user-select:none; cursor:pointer; }
@@ -543,6 +544,18 @@
         <label class="chip"><input type="checkbox" name="topic" value="Just following"><span>Just following</span></label>
       </div>
     </fieldset>
+    <fieldset>
+      <legend>Which module would you want on R1? <span class="opt">(optional)</span></legend>
+      <div class="chipset">
+        <label class="chip"><input type="checkbox" name="module" value="Mobile crane"><span>Mobile crane</span></label>
+        <label class="chip"><input type="checkbox" name="module" value="Panel carrier"><span>Panel carrier</span></label>
+        <label class="chip"><input type="checkbox" name="module" value="Long-material carrier"><span>Long-material carrier</span></label>
+        <label class="chip"><input type="checkbox" name="module" value="Lighting tower"><span>Lighting tower</span></label>
+        <label class="chip"><input type="checkbox" name="module" value="Material bin"><span>Material bin</span></label>
+        <label class="chip"><input type="checkbox" name="module" value="Bare carrier, no module"><span>Bare carrier, no module</span></label>
+      </div>
+      <input type="text" name="module_other" placeholder="Something else? Describe your module idea" style="margin-top:10px">
+    </fieldset>
     <label class="f">What would you move with it? <span class="opt">(optional)</span><textarea name="message" placeholder="For example: cement bags and tiles across finished floors"></textarea></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" role="alert"></p>
@@ -558,7 +571,7 @@
    Fill in FORM_ACTION and the entry IDs once the form exists. ---- */
 const INTEREST_FORM = {
   FORM_ACTION: "https://docs.google.com/forms/d/e/1FAIpQLSc6jyh8p8ryhHzYvLqPDG9PiYUyGD8vHShOc_if567v0PtDvQ/formResponse",
-  ENTRY: { name:"entry.1981781796", company:"entry.2006848989", phone:"entry.1406921046", email:"entry.1960109103", topic:"entry.1754764615", message:"entry.1660147824" }
+  ENTRY: { name:"entry.1981781796", company:"entry.2006848989", phone:"entry.1406921046", email:"entry.1960109103", topic:"entry.1754764615", module:"entry.1684334555", message:"entry.1660147824" }
 };
 
 (function(){
@@ -598,6 +611,8 @@ const INTEREST_FORM = {
         body.append(E.phone, phone);
         body.append(E.email, email);
         body.append(E.topic, fd.getAll('topic').join(', '));
+        const mods = fd.getAll('module'); const other = (fd.get('module_other')||'').trim(); if (other) mods.push('Other: ' + other);
+        body.append(E.module, mods.join(', '));
         body.append(E.message, fd.get('message')||'');
         await fetch(INTEREST_FORM.FORM_ACTION, { method:'POST', mode:'no-cors', body });
         slot.replaceChildren(thanks(name));
