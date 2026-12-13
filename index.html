@@ -8,53 +8,101 @@
 <meta property="og:title" content="TARS-R1 | TARS Robotics">
 <meta property="og:description" content="Carries 1,000 kg through a standard doorway. Not just a carrier, but a platform you can build on.">
 <meta property="og:image" content="https://tarsrobotics.github.io/img/tars-r1.jpg">
+<meta name="theme-color" content="#0C1B37">
 <link rel="icon" href="favicon.ico">
 <style>
   :root {
-    --navy:#0C1B37; --navy-2:#13284f; --blue:#1d6fd6; --red:#ea4335;
+    --navy:#0C1B37; --navy-2:#13284f; --navy-3:#1b3566; --blue:#1d6fd6; --red:#ea4335; --red-d:#c9301f;
     --ink:#1b2333; --muted:#5c6577; --line:#e3e6ec; --soft:#f2f4f8;
   }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; font-family: "Segoe UI", Roboto, "Noto Sans Thai", system-ui, -apple-system, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  html { scroll-behavior:smooth; scroll-padding-top:72px; }
+  body { margin:0; font-family:"Segoe UI", Roboto, "Noto Sans Thai", system-ui, -apple-system, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
   img { max-width:100%; height:auto; display:block; }
   a { color:inherit; }
-  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
+  .wrap > * { min-width:0; }
+  button { font:inherit; cursor:pointer; }
+
+  /* buttons */
+  .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; padding:13px 20px; border-radius:10px; border:2px solid transparent; font-size:16px; line-height:1.2; }
+  .btn-red { background:var(--red); color:#fff; box-shadow:0 6px 18px rgba(234,67,53,.28); }
+  .btn-red:hover { background:var(--red-d); }
+  .btn-line { border-color:var(--navy); color:var(--navy); background:#fff; }
+  .btn-ghost { border-color:rgba(255,255,255,.5); color:#fff; background:transparent; }
+  .btn:focus-visible, input:focus-visible, textarea:focus-visible, .chip input:focus-visible + span { outline:3px solid var(--blue); outline-offset:2px; }
 
   /* top bar */
-  .top { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .top { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
   .top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
   .top img { height:40px; width:auto; }
+  .top nav { display:flex; align-items:center; }
   .top nav a { text-decoration:none; font-size:15px; font-weight:600; color:var(--navy); margin-left:22px; }
-  .top nav a.cta { background:var(--red); color:#fff; padding:8px 14px; border-radius:8px; }
-  @media (max-width:640px){ .top nav a:not(.cta){ display:none; } }
+  .top nav .btn { margin-left:22px; padding:9px 14px; font-size:15px; box-shadow:none; }
+  @media (max-width:720px){ .top nav a:not(.btn){ display:none; } }
 
   /* hero */
-  .hero { padding:48px 0 24px; }
-  .hero .wrap { display:grid; grid-template-columns: 1fr 1.25fr; gap:32px; align-items:center; }
-  @media (max-width:860px){ .hero .wrap { grid-template-columns:1fr; } }
-  .kicker { font-weight:700; color:var(--blue); letter-spacing:.04em; text-transform:uppercase; font-size:13px; }
-  h1 { font-size:clamp(48px, 8vw, 84px); line-height:1; margin:10px 0 4px; color:var(--navy); letter-spacing:-0.02em; }
+  .hero { padding:44px 0 36px; overflow:hidden; }
+  .hero .wrap { display:grid; grid-template-columns:1fr 1.25fr; gap:28px; align-items:center; }
+  @media (max-width:880px){ .hero .wrap { grid-template-columns:minmax(0,1fr); } }
+  .kicker { font-weight:700; color:var(--blue); letter-spacing:.05em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:clamp(52px, 8vw, 88px); line-height:1; margin:10px 0 4px; color:var(--navy); letter-spacing:-0.02em; }
   h1 span { color:var(--red); }
-  .thai { color:var(--muted); font-size:18px; margin:0 0 18px; }
-  .lead { font-size:clamp(19px, 2.4vw, 23px); margin:0 0 22px; }
-  .btns a { display:inline-block; text-decoration:none; font-weight:700; padding:12px 18px; border-radius:10px; margin:0 10px 10px 0; }
-  .btn-red { background:var(--red); color:#fff; }
-  .btn-line { border:2px solid var(--navy); color:var(--navy); }
+  .thai { color:var(--muted); font-size:18px; margin:0 0 16px; }
+  .lead { font-size:clamp(20px, 2.4vw, 24px); margin:0 0 22px; }
+  .lead b { color:var(--red); }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; }
+  .hero-img { position:relative; }
+  .hero-img img { mix-blend-mode:multiply; }
+  .badge { position:absolute; background:var(--navy); color:#fff; border-radius:12px; padding:10px 14px; line-height:1.15; box-shadow:0 10px 24px rgba(12,27,55,.25); }
+  .badge b { display:block; color:var(--red); font-size:26px; }
+  .badge small { font-size:13px; color:#cdd4e3; }
+  .badge.b1 { left:2%; top:4%; }
+  .badge.b2 { right:2%; bottom:6%; }
+  @media (max-width:520px){ .badge { padding:7px 10px; } .badge b { font-size:20px; } }
 
-  /* spec strip */
-  .specs { background:var(--navy); color:#fff; margin-top:24px; }
-  .specs ul { list-style:none; margin:0; padding:30px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px 32px; }
-  .specs b { display:block; color:var(--red); font-size:clamp(24px, 2.6vw, 32px); line-height:1.15; white-space:nowrap; }
-  .hero img, .platform img { mix-blend-mode:multiply; }
-  .wrap > * { min-width:0; }
-  @media (max-width:860px){ .hero .wrap, .platform .wrap { grid-template-columns:minmax(0,1fr) !important; } }
-  @media (max-width:420px){ .specs b { font-size:22px; } .specs ul { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); } }
-  .specs small { color:#cdd4e3; font-size:15px; }
-  .note { font-size:13px; color:#9aa6bf; padding-bottom:18px; margin:0; }
+  /* ===== spec showcase ===== */
+  .specs { background:radial-gradient(1200px 500px at 85% 0%, var(--navy-3), var(--navy) 60%); color:#fff; padding:72px 0 64px; }
+  .specs .eyebrow { color:#8fb4ff; font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
+  .specs h2 { color:#fff; margin:6px 0 30px; }
+  .spec-grid { display:grid; grid-template-columns:1.15fr 1fr 1fr; grid-auto-rows:minmax(150px,auto); gap:16px; }
+  .tile { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:22px 22px 20px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .tile svg.ic { width:34px; height:34px; stroke:#8fb4ff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .num { font-weight:800; color:var(--red); line-height:1; letter-spacing:-0.02em; font-size:clamp(40px, 4.6vw, 58px); white-space:nowrap; margin-top:14px; font-variant-numeric:tabular-nums; }
+  .num .u { font-size:.48em; font-weight:700; margin-left:4px; letter-spacing:0; }
+  .lbl { font-size:17px; font-weight:600; margin-top:6px; }
+  .sub2 { color:#b9c3d8; font-size:14px; margin-top:2px; }
+  .tag { position:absolute; top:18px; right:18px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#ffd2cc; border:1px solid rgba(234,67,53,.6); border-radius:999px; padding:3px 9px; }
+  .tile.big { grid-row:span 2; background:linear-gradient(160deg, rgba(234,67,53,.22), rgba(255,255,255,.05) 55%); border-color:rgba(234,67,53,.45); }
+  .tile.big .num { font-size:clamp(64px, 8.4vw, 112px); }
+  .tile.big .lbl { font-size:22px; }
+  .tile-img { width:100%; margin:6px 0 0; filter:drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+  .count { text-align:right; }
+  .tile.price { background:#fff; color:var(--navy); border-color:#fff; }
+  .tile.price .sub2 { color:var(--muted); }
+  .tile.price svg.ic { stroke:var(--blue); }
+  @media (max-width:900px){ .spec-grid { grid-template-columns:1fr 1fr; } .tile.big { grid-column:span 2; grid-row:auto; } }
+  @media (max-width:520px){ .spec-grid { gap:12px; } .tile { padding:16px; } .num { font-size:34px; } .tile.big .num { font-size:64px; } .lbl { font-size:15px; } .tag { top:12px; right:12px; } }
 
-  section { padding:64px 0; }
-  h2 { font-size:clamp(28px, 4vw, 40px); color:var(--navy); margin:0 0 14px; letter-spacing:-0.01em; }
+  .door { display:grid; grid-template-columns:1fr 1.1fr; gap:28px; align-items:center; margin-top:40px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:26px; }
+  @media (max-width:880px){ .door { grid-template-columns:minmax(0,1fr); } }
+  .door h3 { font-size:26px; margin:0 0 8px; }
+  .door p { color:#cdd4e3; margin:0 0 6px; }
+  .door svg { width:100%; height:auto; }
+  .door .small { font-size:13px; color:#8e9ab3; }
+
+  details.full { margin-top:22px; border:1px solid rgba(255,255,255,.14); border-radius:14px; }
+  details.full summary { cursor:pointer; padding:16px 20px; font-weight:700; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details.full summary::-webkit-details-marker { display:none; }
+  details.full summary::after { content:"+"; font-size:22px; color:#8fb4ff; }
+  details.full[open] summary::after { content:"−"; }
+  .spec-table { width:100%; border-collapse:collapse; font-size:15px; }
+  .spec-table th, .spec-table td { text-align:left; padding:11px 20px; border-top:1px solid rgba(255,255,255,.1); vertical-align:top; }
+  .spec-table th { color:#b9c3d8; font-weight:600; width:38%; }
+  .note { font-size:13px; color:#8e9ab3; margin:14px 0 0; }
+
+  section { padding:68px 0; }
+  h2 { font-size:clamp(30px, 4vw, 44px); color:var(--navy); margin:0 0 14px; letter-spacing:-0.01em; line-height:1.15; }
   .sub { color:var(--muted); font-size:18px; max-width:720px; margin:0 0 28px; }
 
   /* problem */
@@ -68,29 +116,28 @@
 
   /* platform */
   .platform .wrap { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
-  @media (max-width:860px){ .platform .wrap { grid-template-columns:1fr; } }
-  .chips { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; padding:0; list-style:none; }
+  @media (max-width:880px){ .platform .wrap { grid-template-columns:minmax(0,1fr); } }
+  .platform img { mix-blend-mode:multiply; }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px; padding:0; list-style:none; }
   .chips li { background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-weight:600; color:var(--navy); font-size:15px; }
   .chips li.you { background:var(--blue); color:#fff; border-color:var(--blue); }
 
   /* inside */
-  .inside { background:var(--navy); color:#fff; }
-  .inside h2 { color:#fff; }
-  .inside .sub { color:#cdd4e3; }
   .inside ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:14px; }
-  .inside li { background:var(--navy-2); border-radius:12px; padding:16px 18px; }
-  .inside li b { display:block; color:#fff; }
-  .inside li span { color:#cdd4e3; font-size:15px; }
+  .inside li { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .inside li b { display:block; color:var(--navy); }
+  .inside li span { color:var(--muted); font-size:15px; }
 
   /* value */
-  .value .cols .card b { display:block; font-size:clamp(24px, 2.6vw, 30px); color:var(--red); line-height:1.15; margin-bottom:4px; }
+  .value { background:var(--soft); }
+  .value .card b { display:block; font-size:clamp(26px, 2.8vw, 32px); color:var(--red); line-height:1.15; margin-bottom:4px; }
 
   /* timeline */
-  .timeline ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative; }
+  .timeline ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(5,1fr); position:relative; }
   .timeline ol::before { content:""; position:absolute; left:0; right:0; top:11px; height:4px; background:var(--line); }
   .timeline li { position:relative; padding:34px 10px 0 0; }
   .timeline li::before { content:""; position:absolute; top:2px; left:0; width:22px; height:22px; border-radius:50%; background:#fff; border:4px solid var(--navy); }
-  .timeline li.now::before { background:var(--red); border-color:var(--red); }
+  .timeline li.now::before { background:var(--red); border-color:var(--red); box-shadow:0 0 0 6px rgba(234,67,53,.18); }
   .timeline time { display:block; font-weight:800; color:var(--navy); }
   .timeline li.now time { color:var(--red); }
   .timeline span { color:var(--muted); font-size:15px; }
@@ -100,12 +147,53 @@
     .timeline li { padding:0 0 0 40px; }
   }
 
-  /* contact */
-  .contact { background:var(--soft); }
-  .contact .card { max-width:760px; }
-  .contact a.big { font-size:24px; font-weight:800; color:var(--navy); text-decoration:none; }
+  /* interest */
+  .interest { background:var(--navy); color:#fff; }
+  .interest .wrap { display:grid; grid-template-columns:1fr 1.15fr; gap:40px; align-items:start; }
+  @media (max-width:880px){ .interest .wrap { grid-template-columns:minmax(0,1fr); } }
+  .interest h2 { color:#fff; }
+  .interest .sub { color:#cdd4e3; }
+  .interest .call { margin-top:18px; color:#cdd4e3; }
+  .interest .call a { color:#fff; font-weight:800; font-size:22px; text-decoration:none; }
+  .formcard { background:#fff; color:var(--ink); border-radius:18px; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
 
-  footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:14px; }
+  form.interest-form { display:grid; gap:14px; }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px){ .row2 { grid-template-columns:1fr; } }
+  label.f { display:block; font-size:14px; font-weight:600; color:var(--navy); }
+  label.f .opt { color:var(--muted); font-weight:400; }
+  input[type=text], input[type=email], input[type=tel], textarea { width:100%; margin-top:5px; padding:11px 12px; border:1.5px solid #cfd5df; border-radius:9px; font:inherit; font-size:16px; color:var(--ink); background:#fff; }
+  textarea { min-height:84px; resize:vertical; }
+  fieldset { border:0; padding:0; margin:0; }
+  legend { font-size:14px; font-weight:600; color:var(--navy); margin-bottom:6px; }
+  .chipset { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip input { position:absolute; opacity:0; width:1px; height:1px; }
+  .chip span { display:inline-block; padding:8px 13px; border:1.5px solid #cfd5df; border-radius:999px; font-size:14px; font-weight:600; color:var(--navy); user-select:none; cursor:pointer; }
+  .chip input:checked + span { background:var(--navy); border-color:var(--navy); color:#fff; }
+  .form-foot { display:flex; flex-wrap:wrap; align-items:center; gap:12px; justify-content:space-between; }
+  .privacy { font-size:12.5px; color:var(--muted); margin:0; max-width:340px; }
+  .err { color:var(--red-d); font-size:14px; font-weight:600; min-height:1em; margin:0; }
+  .thanks { text-align:center; padding:24px 8px; }
+  .thanks .tick { width:60px; height:60px; border-radius:50%; background:#e7f6ec; color:#1f8a46; display:grid; place-items:center; margin:0 auto 12px; font-size:32px; font-weight:800; }
+  .thanks h3 { color:var(--navy); margin:0 0 6px; font-size:22px; }
+  .thanks p { color:var(--muted); margin:0; }
+  .hp { position:absolute; left:-9999px; }
+
+  /* modal */
+  dialog#interest-dialog { border:0; padding:0; border-radius:18px; width:min(560px, calc(100vw - 24px)); max-height:calc(100vh - 24px); box-shadow:0 30px 80px rgba(0,0,0,.4); }
+  dialog::backdrop { background:rgba(12,27,55,.6); }
+  .dlg-head { display:flex; justify-content:space-between; align-items:start; gap:12px; padding:22px 24px 0; }
+  .dlg-head h3 { margin:0; color:var(--navy); font-size:24px; }
+  .dlg-head p { margin:4px 0 0; color:var(--muted); font-size:15px; }
+  .x { background:var(--soft); border:0; width:36px; height:36px; border-radius:50%; font-size:20px; color:var(--navy); flex:none; }
+  .dlg-body { padding:18px 24px 24px; }
+
+  /* floating button */
+  .float { position:fixed; right:18px; bottom:18px; z-index:30; transform:translateY(120px); transition:transform .25s ease; }
+  .float.show { transform:none; }
+  @media (prefers-reduced-motion:reduce){ .float { transition:none; } html { scroll-behavior:auto; } }
+
+  footer { border-top:1px solid var(--line); padding:28px 0 90px; color:var(--muted); font-size:14px; }
   footer img { height:34px; width:auto; margin-bottom:10px; }
 </style>
 </head>
@@ -115,10 +203,10 @@
   <div class="wrap">
     <a href="#"><img src="img/logo.png" alt="TARS Robotics"></a>
     <nav>
+      <a href="#specs">Specs</a>
       <a href="#platform">Platform</a>
-      <a href="#inside">Inside R1</a>
       <a href="#roadmap">Roadmap</a>
-      <a class="cta" href="#contact">Contact</a>
+      <a class="btn btn-red" href="#interest" data-open-interest>I'm interested</a>
     </nav>
   </div>
 </header>
@@ -130,29 +218,143 @@
         <div class="kicker">Small Tracked Robotics Platform</div>
         <h1>TARS-<span>R1</span></h1>
         <p class="thai">ทาร์ส-อาร์วัน · หุ่นยนต์ล้อสายพานขนาดเล็ก</p>
-        <p class="lead">Carries 1,000&nbsp;kg through a standard doorway, by remote control.</p>
+        <p class="lead">Carries <b>1,000&nbsp;kg</b> through a standard doorway, by remote control.</p>
         <div class="btns">
-          <a class="btn-red" href="#contact">Become a pilot site</a>
-          <a class="btn-line" href="#platform">See the platform</a>
+          <a class="btn btn-red" href="#interest" data-open-interest>I'm interested</a>
+          <a class="btn btn-line" href="#specs">See the specs</a>
         </div>
       </div>
-      <img src="img/tars-r1.jpg" alt="Render of the TARS-R1 tracked robot platform" width="1053" height="631">
+      <div class="hero-img">
+        <img src="img/tars-r1.jpg" alt="Render of the TARS-R1 tracked robot platform" width="1053" height="631">
+        <div class="badge b1"><b>1,000 kg</b><small>payload</small></div>
+        <div class="badge b2"><b>75 cm</b><small>wide, fits a doorway</small></div>
+      </div>
     </div>
   </div>
 
-  <div class="specs">
+  <!-- ===== Spec showcase ===== -->
+  <section class="specs" id="specs">
     <div class="wrap">
-      <ul>
-        <li><b>1,000 kg</b><small>maximum payload</small></li>
-        <li><b>75 × 110 cm</b><small>small footprint</small></li>
-        <li><b>2.3 km/h</b><small>speed</small></li>
-        <li><b>8 hours</b><small>operation (target)</small></li>
-        <li><b>IP67</b><small>protection (target)</small></li>
-        <li><b>~300,000 THB</b><small>target price</small></li>
-      </ul>
+      <div class="eyebrow">Specifications</div>
+      <h2>Small outside. Strong inside.</h2>
+
+      <div class="spec-grid">
+        <div class="tile big">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 1 8 0"/><path d="M6 9h12l2 11H4z"/></svg>
+          <img class="tile-img" src="img/tars-r1-dark.png" alt="" width="900" height="539" loading="lazy">
+          <div>
+            <div class="num"><span class="count" data-to="1000" data-sep="1">1,000</span><span class="u">kg</span></div>
+            <div class="lbl">Maximum payload</div>
+            <div class="sub2">About 2.5 times its own 400&nbsp;kg weight</div>
+          </div>
+        </div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></svg>
+          <div>
+            <div class="num"><span class="count" data-to="75">75</span><span class="u">×</span><span class="count" data-to="110">110</span><span class="u">cm</span></div>
+            <div class="lbl">Footprint</div>
+            <div class="sub2">Fits doorways and corridors</div>
+          </div>
+        </div>
+        <div class="tile">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.4"/></svg>
+          <div>
+            <div class="num"><span class="count" data-to="2.3" data-dec="1">2.3</span><span class="u">km/h</span></div>
+            <div class="lbl">Speed</div>
+            <div class="sub2">Steady, controlled pace</div>
+          </div>
+        </div>
+        <div class="tile">
+          <span class="tag">Target</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10v4"/><path d="M7 10v4M11 10v4"/></svg>
+          <div>
+            <div class="num"><span class="count" data-to="8">8</span><span class="u">hours</span></div>
+            <div class="lbl">Operation</div>
+            <div class="sub2">A full shift on one charge</div>
+          </div>
+        </div>
+        <div class="tile">
+          <span class="tag">Target</span>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 9c-1.6 2-2.4 3.2-2.4 4.2a2.4 2.4 0 0 0 4.8 0c0-1-.8-2.2-2.4-4.2z"/></svg>
+          <div>
+            <div class="num">IP67</div>
+            <div class="lbl">Protection</div>
+            <div class="sub2">Dust-tight and waterproof</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-grid" style="margin-top:16px; grid-template-columns:1fr; grid-auto-rows:auto">
+        <div class="tile price" style="flex-direction:row; align-items:center; flex-wrap:wrap; gap:14px 28px;">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.4"/></svg>
+          <div style="flex:1 1 260px">
+            <div class="lbl" style="margin:0">Target price</div>
+            <div class="num" style="margin-top:4px">~<span class="count" data-to="300000" data-sep="1">300,000</span><span class="u">THB</span></div>
+          </div>
+          <div class="sub2" style="flex:1 1 260px; font-size:16px">Pays back in about 1.5 years when one robot does the hauling of 2–3 workers.</div>
+          <a class="btn btn-red" href="#interest" data-open-interest>I'm interested</a>
+        </div>
+      </div>
+
+      <div class="door">
+        <div>
+          <h3>1 ton, through a doorway</h3>
+          <p>At 75&nbsp;cm wide, R1 drives through a standard door and down corridors, where dumpers and forklifts can't go.</p>
+          <p class="small">Illustration, front view; widths to scale.</p>
+        </div>
+        <svg viewBox="0 0 560 300" role="img" aria-label="Front view: the 75 cm wide robot inside an 80 cm door opening">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#8fb4ff"/></marker>
+            <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#ea4335"/></marker>
+          </defs>
+          <!-- floor -->
+          <line x1="20" y1="262" x2="540" y2="262" stroke="#3a5285" stroke-width="2"/>
+          <!-- door frame: opening 80 cm = 320 px (4 px per cm), from x=120 to x=440 -->
+          <rect x="100" y="22" width="20" height="240" fill="#2a4070"/>
+          <rect x="440" y="22" width="20" height="240" fill="#2a4070"/>
+          <rect x="100" y="8" width="360" height="16" fill="#2a4070"/>
+          <!-- robot front view: 75 cm = 300 px, centred: x=130..430 -->
+          <g>
+            <rect x="130" y="150" width="300" height="20" rx="3" fill="#0f1a2e" stroke="#4d6696"/>
+            <rect x="130" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#4d6696"/>
+            <rect x="358" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#4d6696"/>
+            <rect x="212" y="176" width="136" height="64" rx="6" fill="#8d8478" stroke="#4d6696"/>
+            <!-- load -->
+            <rect x="150" y="70" width="260" height="80" rx="4" fill="rgba(234,67,53,.18)" stroke="#ea4335" stroke-dasharray="6 5"/>
+            <text x="280" y="117" text-anchor="middle" fill="#ffd2cc" font-size="20" font-weight="700" font-family="Segoe UI, Roboto, sans-serif">1,000 kg</text>
+          </g>
+          <!-- 80 cm door dimension -->
+          <line x1="120" y1="42" x2="440" y2="42" stroke="#8fb4ff" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <rect x="236" y="30" width="88" height="24" rx="5" fill="#0C1B37"/>
+          <text x="280" y="48" text-anchor="middle" fill="#cfe0ff" font-size="16" font-weight="700" font-family="Segoe UI, Roboto, sans-serif">80 cm door</text>
+          <!-- 75 cm robot dimension -->
+          <line x1="130" y1="284" x2="430" y2="284" stroke="#ea4335" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <rect x="245" y="272" width="70" height="24" rx="5" fill="#0C1B37"/>
+          <text x="280" y="290" text-anchor="middle" fill="#ff8a7d" font-size="17" font-weight="800" font-family="Segoe UI, Roboto, sans-serif">75 cm</text>
+        </svg>
+      </div>
+
+      <details class="full">
+        <summary>Full specifications</summary>
+        <table class="spec-table">
+          <tr><th>Maximum payload</th><td>1,000 kg</td></tr>
+          <tr><th>Robot weight</th><td>400 kg</td></tr>
+          <tr><th>Footprint (W × L)</th><td>750 × 1,100 mm</td></tr>
+          <tr><th>Speed</th><td>2.3 km/h operating</td></tr>
+          <tr><th>Operation</th><td>8 hours (target)</td></tr>
+          <tr><th>Protection</th><td>IP67 (target)</td></tr>
+          <tr><th>Battery</th><td>72 V LiFePO₄, zero emissions, works indoors</td></tr>
+          <tr><th>Drive</th><td>2 × 2.5 kW BLDC motors (6 kW peak each), one per track, skid steering</td></tr>
+          <tr><th>Gearbox</th><td>66.6 : 1 three-stage planetary in each track</td></tr>
+          <tr><th>Tracks</th><td>180 mm wide rubber tracks</td></tr>
+          <tr><th>Control</th><td>Remote control by cable or 2.4 GHz radio; stops if the signal is lost</td></tr>
+          <tr><th>Module interface</th><td>Mounting deck, CAN bus, onboard charger and AC inverter for modules and tools</td></tr>
+          <tr><th>Target price</th><td>~300,000 THB</td></tr>
+        </table>
+      </details>
       <p class="note">Design values. The first prototype is due March 2027.</p>
     </div>
-  </div>
+  </section>
 
   <section class="problem">
     <div class="wrap">
@@ -180,6 +382,7 @@
           <li>Material bin</li>
           <li class="you">Your module</li>
         </ul>
+        <a class="btn btn-line" href="#interest" data-open-interest data-topic="Building a module">Talk to us about a module</a>
       </div>
       <img src="img/your-module.jpg" alt="TARS-R1 with an empty module space on its deck" width="900" height="900" loading="lazy">
     </div>
@@ -209,7 +412,7 @@
         <div class="card"><b>2–3 workers</b><p>of hauling work per robot</p></div>
         <div class="card"><b>200,000–300,000 THB</b><p>saved per year</p></div>
       </div>
-      <p class="note" style="color:var(--muted);padding-top:14px">Estimates at about 400 THB per worker per day.</p>
+      <p style="font-size:13px;color:var(--muted);margin:14px 0 0">Estimates at about 400 THB per worker per day.</p>
     </div>
   </section>
 
@@ -227,14 +430,15 @@
     </div>
   </section>
 
-  <section class="contact" id="contact">
+  <!-- ===== Interest ===== -->
+  <section class="interest" id="interest">
     <div class="wrap">
-      <h2>Looking for pilot sites and partners</h2>
-      <div class="card">
-        <p style="margin:0 0 10px">If you move heavy material across floors, we'd like to try R1 on your site. Come and see us at the FIBO Open House, 8–9 January 2027, or get in touch.</p>
-        <a class="big" href="tel:+66908963433">090-896-3433</a>
-        <p style="margin:8px 0 0">Chattapat Sukpanum, founder · Advisor: Asst. Prof. Dr. Eakkachai Pengwang<br>FIBO (Institute of Field Robotics), KMUTT, Bangkok</p>
+      <div>
+        <h2>Interested in TARS-R1?</h2>
+        <p class="sub">We're looking for pilot sites and partners. Leave your details and we'll get back to you, or come and see R1 at the FIBO Open House, 8–9 January 2027.</p>
+        <p class="call">Prefer to talk?<br><a href="tel:+66908963433">090-896-3433</a><br>Chattapat Sukpanum, founder · FIBO, KMUTT, Bangkok</p>
       </div>
+      <div class="formcard" data-form-slot></div>
     </div>
   </section>
 </main>
@@ -242,10 +446,161 @@
 <footer>
   <div class="wrap">
     <img src="img/logo.png" alt="TARS Robotics">
-    <div>TARS Robotics (Thai Advanced Robotics Systems) · FIBO, KMUTT, Bangkok</div>
+    <div>TARS Robotics (Thai Advanced Robotics Systems) · FIBO, KMUTT, Bangkok · Advisor: Asst. Prof. Dr. Eakkachai Pengwang</div>
     <div>Supported by the Technology and Innovation-based Enterprise Development Fund (TED Fund).</div>
   </div>
 </footer>
 
+<a class="btn btn-red float" href="#interest" data-open-interest aria-label="I'm interested in TARS-R1">I'm interested</a>
+
+<dialog id="interest-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div>
+      <h3 id="dlg-title">I'm interested in TARS-R1</h3>
+      <p>Leave your details and we'll get back to you.</p>
+    </div>
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+  </div>
+  <div class="dlg-body" data-form-slot></div>
+</dialog>
+
+<template id="form-tpl">
+  <form class="interest-form" novalidate>
+    <div class="row2">
+      <label class="f">Name<input type="text" name="name" autocomplete="name" required></label>
+      <label class="f">Company <span class="opt">(optional)</span><input type="text" name="company" autocomplete="organization"></label>
+    </div>
+    <div class="row2">
+      <label class="f">Phone or LINE ID<input type="text" name="phone" autocomplete="tel"></label>
+      <label class="f">Email <span class="opt">(optional)</span><input type="email" name="email" autocomplete="email"></label>
+    </div>
+    <fieldset>
+      <legend>I'm interested in</legend>
+      <div class="chipset">
+        <label class="chip"><input type="checkbox" name="topic" value="A pilot on my site"><span>A pilot on my site</span></label>
+        <label class="chip"><input type="checkbox" name="topic" value="Buying R1"><span>Buying R1</span></label>
+        <label class="chip"><input type="checkbox" name="topic" value="Building a module"><span>Building a module</span></label>
+        <label class="chip"><input type="checkbox" name="topic" value="Partnership or investment"><span>Partnership or investment</span></label>
+        <label class="chip"><input type="checkbox" name="topic" value="Just following"><span>Just following</span></label>
+      </div>
+    </fieldset>
+    <label class="f">What would you move with it? <span class="opt">(optional)</span><textarea name="message" placeholder="For example: cement bags and tiles across finished floors"></textarea></label>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" role="alert"></p>
+    <div class="form-foot">
+      <p class="privacy">We only use your details to contact you about TARS-R1.</p>
+      <button class="btn btn-red" type="submit">Send</button>
+    </div>
+  </form>
+</template>
+
+<script>
+/* ---- Where sign-ups go: a Google Form (responses land in a Google Sheet).
+   Fill in FORM_ACTION and the entry IDs once the form exists. ---- */
+const INTEREST_FORM = {
+  FORM_ACTION: "",            // e.g. "https://docs.google.com/forms/d/e/XXXX/formResponse"
+  ENTRY: { name:"", company:"", phone:"", email:"", topic:"", message:"" }
+};
+
+(function(){
+  const tpl = document.getElementById('form-tpl');
+  const dialog = document.getElementById('interest-dialog');
+
+  function thanks(name){
+    const d = document.createElement('div');
+    d.className = 'thanks';
+    d.innerHTML = '<div class="tick">✓</div><h3></h3><p>We\'ll be in touch soon. You can also call us on <a href="tel:+66908963433">090-896-3433</a>.</p>';
+    d.querySelector('h3').textContent = 'Thank you' + (name ? ', ' + name : '') + '!';
+    return d;
+  }
+
+  function mount(slot){
+    const node = tpl.content.cloneNode(true);
+    const form = node.querySelector('form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = form.querySelector('.err');
+      const fd = new FormData(form);
+      if (fd.get('website')) return;                       // bot trap
+      const name = (fd.get('name')||'').trim();
+      const phone = (fd.get('phone')||'').trim();
+      const email = (fd.get('email')||'').trim();
+      if (!name) { err.textContent = 'Please add your name.'; form.name.focus(); return; }
+      if (!phone && !email) { err.textContent = 'Please add a phone number, LINE ID or email so we can reach you.'; form.phone.focus(); return; }
+      err.textContent = '';
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        if (!INTEREST_FORM.FORM_ACTION) throw new Error('not configured');
+        const body = new URLSearchParams();
+        const E = INTEREST_FORM.ENTRY;
+        body.append(E.name, name);
+        body.append(E.company, fd.get('company')||'');
+        body.append(E.phone, phone);
+        body.append(E.email, email);
+        fd.getAll('topic').forEach(t => body.append(E.topic, t));
+        body.append(E.message, fd.get('message')||'');
+        await fetch(INTEREST_FORM.FORM_ACTION, { method:'POST', mode:'no-cors', body });
+        slot.replaceChildren(thanks(name));
+      } catch (x) {
+        btn.disabled = false; btn.textContent = 'Send';
+        err.innerHTML = 'Sorry, the form isn\'t working right now. Please call <a href="tel:+66908963433">090-896-3433</a>.';
+      }
+    });
+    slot.replaceChildren(node);
+    return form;
+  }
+
+  document.querySelectorAll('[data-form-slot]').forEach(mount);
+
+  document.querySelectorAll('[data-open-interest]').forEach(a => a.addEventListener('click', (e) => {
+    if (typeof dialog.showModal !== 'function') return;     // old browsers: jump to the section
+    e.preventDefault();
+    const slot = dialog.querySelector('[data-form-slot]');
+    if (!slot.querySelector('form')) mount(slot);
+    const topic = a.getAttribute('data-topic');
+    slot.querySelectorAll('input[name=topic]').forEach(c => { if (topic) c.checked = (c.value === topic); });
+    dialog.showModal();
+    setTimeout(() => { const n = slot.querySelector('input[name=name]'); if (n) n.focus(); }, 30);
+  }));
+  dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  /* floating button: show after the hero, hide over the interest section */
+  const fl = document.querySelector('.float');
+  const hero = document.querySelector('.hero');
+  const sec = document.getElementById('interest');
+  let pastHero = false, atForm = false;
+  const upd = () => fl.classList.toggle('show', pastHero && !atForm);
+  new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(([en]) => { atForm = en.isIntersecting; upd(); }, { threshold:0.15 }).observe(sec);
+
+  /* count-up numbers in the spec section */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search);
+  const fmt = (v, el) => {
+    const dec = +(el.dataset.dec||0);
+    let s = v.toFixed(dec);
+    if (el.dataset.sep) s = Number(s).toLocaleString('en-US', { minimumFractionDigits:dec, maximumFractionDigits:dec });
+    return s;
+  };
+  const counts = document.querySelectorAll('.count');
+  if (!reduce && 'IntersectionObserver' in window) {
+    counts.forEach(el => { el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block'; });
+    const io = new IntersectionObserver((ents) => ents.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const el = en.target, to = parseFloat(el.dataset.to), t0 = performance.now(), dur = 1100;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = fmt(to * e, el);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      el.textContent = fmt(0, el);
+      requestAnimationFrame(step);
+    }), { threshold:0.4 });
+    counts.forEach(el => io.observe(el));
+  }
+})();
+</script>
 </body>
 </html>
