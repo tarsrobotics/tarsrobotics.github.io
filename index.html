@@ -10,6 +10,9 @@
 <meta property="og:image" content="https://tarsrobotics.github.io/img/tars-r1.jpg">
 <meta name="theme-color" content="#0C1B37">
 <link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy:#0C1B37; --navy-2:#13284f; --navy-3:#1b3566; --blue:#1d6fd6; --red:#ea4335; --red-d:#c9301f;
@@ -17,7 +20,7 @@
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:72px; }
-  body { margin:0; font-family:"Segoe UI", Roboto, "Noto Sans Thai", system-ui, -apple-system, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  body { margin:0; font-family:"Roboto", "Noto Sans Thai", "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
   img { max-width:100%; height:auto; display:block; }
   a { color:inherit; }
   .wrap { max-width:1160px; margin:0 auto; padding:0 24px; }
@@ -43,14 +46,19 @@
 
   /* hero */
   .hero { position:relative; overflow:hidden; color:var(--ink); padding:64px 0 48px; background:#fff; }
-  .hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:0.9fr 1.3fr; gap:12px; align-items:center; }
+  .hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1.1fr; gap:24px; align-items:center; }
   @media (max-width:880px){ .hero .wrap { grid-template-columns:minmax(0,1fr); } }
   .pill { display:inline-flex; align-items:center; gap:8px; background:var(--soft); border:1px solid var(--line); color:var(--navy); border-radius:999px; padding:6px 12px 6px 8px; font-size:14px; font-weight:600; text-decoration:none; }
   .pill i { width:9px; height:9px; border-radius:50%; background:var(--red); box-shadow:0 0 0 4px rgba(234,67,53,.18); }
-  .kicker { font-weight:700; color:var(--blue); letter-spacing:.06em; text-transform:uppercase; font-size:13px; margin-top:22px; }
-  h1 { font-size:clamp(56px, 8vw, 104px); line-height:.95; margin:10px 0 6px; color:var(--navy); letter-spacing:-0.03em; }
+  /* title block, matching the poster */
+  .titleblock { display:inline-block; margin:26px 0 22px; }
+  h1 { font-family:"Roboto", "Segoe UI", sans-serif; font-weight:700; font-size:clamp(56px, 6.4vw, 96px); line-height:.9; margin:0; color:#0A1A36; letter-spacing:0; white-space:nowrap; }
   h1 span { color:var(--red); }
-  .thai { color:var(--muted); font-size:18px; margin:0 0 18px; }
+  h1 small { font-size:.3em; font-weight:700; color:#0A1A36; margin-left:.25em; letter-spacing:0; }
+  .rule { height:8px; background:#A5A5A5; margin:14px 0 10px; }
+  .thai-name { font-family:"Noto Sans Thai", sans-serif; font-weight:700; color:#0A1A36; font-size:clamp(26px, 2.6vw, 34px); line-height:1.2; margin:0 0 18px; padding-left:.15em; }
+  .tagline { font-family:"Roboto", "Segoe UI", sans-serif; font-weight:700; color:#0A1A36; font-size:clamp(20px, 1.9vw, 25px); margin:0; line-height:1.25; }
+  .tagline-th { font-family:"Noto Sans Thai", sans-serif; font-weight:600; color:#4285F4; font-size:clamp(17px, 1.6vw, 21px); margin:2px 0 0; }
   .lead { font-size:clamp(20px, 2.2vw, 25px); margin:0 0 26px; color:var(--ink); max-width:30ch; }
   .lead b { color:var(--red); }
   .btns { display:flex; flex-wrap:wrap; gap:12px; }
@@ -223,9 +231,13 @@
     <div class="wrap">
       <div>
         <a class="pill" href="#roadmap"><i></i>See it at FIBO Open House · 8–9 Jan 2027</a>
-        <div class="kicker">Small Tracked Robotics Platform</div>
-        <h1>TARS-<span>R1</span></h1>
-        <p class="thai">ทาร์ส-อาร์วัน · หุ่นยนต์ล้อสายพานขนาดเล็ก</p>
+        <div class="titleblock">
+          <h1>TARS-<span>R1</span><small>series</small></h1>
+          <div class="rule"></div>
+          <p class="thai-name">ทาร์ส-อาร์วัน</p>
+          <p class="tagline">Small Tracked Robotics Platform</p>
+          <p class="tagline-th">หุ่นยนต์ล้อสายพานขนาดเล็ก</p>
+        </div>
         <p class="lead">Carries <b>1,000&nbsp;kg</b> through a standard doorway, by remote control.</p>
         <div class="btns">
           <a class="btn btn-red" href="#interest" data-open-interest>I'm interested</a>
