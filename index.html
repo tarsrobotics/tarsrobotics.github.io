@@ -75,14 +75,14 @@
   .specs h2 { color:#fff; margin:6px 0 0; font-weight:700; }
   .spec-head .note { margin:0; }
   .spec-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; grid-auto-rows:minmax(200px,auto); gap:18px; }
-  .tile { background:#13284f; border-radius:22px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
-  .tile .ic-wrap { width:52px; height:52px; border-radius:14px; background:#1d3a6e; display:grid; place-items:center; }
-  .tile svg.ic { width:28px; height:28px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .tile { background:#fff; color:#0A1A36; border-radius:22px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .tile .ic-wrap { width:52px; height:52px; border-radius:14px; background:#eef3fe; display:grid; place-items:center; }
+  .tile svg.ic { width:28px; height:28px; stroke:var(--blue); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .num { font-family:"Roboto", sans-serif; font-weight:700; color:var(--red); line-height:1; letter-spacing:-0.01em; font-size:clamp(44px, 4.4vw, 60px); white-space:nowrap; margin-top:22px; }
   .num .u { font-size:.45em; font-weight:700; margin-left:6px; letter-spacing:0; }
   .num .times { font-size:.55em; margin:0 8px; vertical-align:.15em; }
   .lbl { font-family:"Roboto", sans-serif; font-size:19px; font-weight:700; margin-top:10px; }
-  .sub2 { color:#aab6cf; font-size:15px; margin-top:3px; }
+  .sub2 { color:var(--muted); font-size:15px; margin-top:3px; }
   .tag { position:absolute; top:26px; right:26px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--red); border-radius:999px; padding:5px 11px; }
   .tile.big { grid-row:span 2; background:#fff; color:#0A1A36; padding:26px 30px 30px; }
   .tile.big .ic-wrap { background:#eef3fe; }
