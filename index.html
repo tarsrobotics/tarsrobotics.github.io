@@ -113,6 +113,19 @@
   .spec-table th { color:#b9c3d8; font-weight:600; width:38%; }
   .note { font-size:13px; color:#8e9ab3; margin:14px 0 0; }
 
+  /* white tiles on a white background */
+  .specs { background:#fff; color:var(--ink); border-top:1px solid var(--line); }
+  .specs .eyebrow { color:var(--blue); }
+  .specs h2 { color:#0A1A36; }
+  .spec-head .note, .specs .note { color:var(--muted); }
+  .tile, .price-bar, .door, details.full { background:#fff; color:#0A1A36; border:1.5px solid #dfe4ec; }
+  .tile .ic-wrap { background:#eef3fe; }
+  .tile svg.ic { stroke:var(--blue); }
+  .sub2, .price-bar p, .door p { color:var(--muted); }
+  .door .small { color:#8a93a3; }
+  details.full summary::after { color:var(--blue); }
+  .spec-table th, .spec-table td { border-top-color:var(--line); }
+  .spec-table th { color:var(--muted); }
   section { padding:68px 0; }
   h2 { font-size:clamp(30px, 4vw, 44px); color:var(--navy); margin:0 0 14px; letter-spacing:-0.01em; line-height:1.15; }
   .sub { color:var(--muted); font-size:18px; max-width:720px; margin:0 0 28px; }
@@ -329,33 +342,33 @@
         </div>
         <svg viewBox="0 0 560 300" role="img" aria-label="Front view: the 75 cm wide robot inside an 80 cm door opening">
           <defs>
-            <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#8fb4ff"/></marker>
+            <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#1d6fd6"/></marker>
             <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#ea4335"/></marker>
           </defs>
           <!-- floor -->
-          <line x1="20" y1="262" x2="540" y2="262" stroke="#3a5285" stroke-width="2"/>
+          <line x1="20" y1="262" x2="540" y2="262" stroke="#9aa6bf" stroke-width="2"/>
           <!-- door frame: opening 80 cm = 320 px (4 px per cm), from x=120 to x=440 -->
-          <rect x="100" y="22" width="20" height="240" fill="#2a4070"/>
-          <rect x="440" y="22" width="20" height="240" fill="#2a4070"/>
-          <rect x="100" y="8" width="360" height="16" fill="#2a4070"/>
+          <rect x="100" y="22" width="20" height="240" fill="#c9d3e6"/>
+          <rect x="440" y="22" width="20" height="240" fill="#c9d3e6"/>
+          <rect x="100" y="8" width="360" height="16" fill="#c9d3e6"/>
           <!-- robot front view: 75 cm = 300 px, centred: x=130..430 -->
           <g>
-            <rect x="130" y="150" width="300" height="20" rx="3" fill="#0f1a2e" stroke="#4d6696"/>
-            <rect x="130" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#4d6696"/>
-            <rect x="358" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#4d6696"/>
-            <rect x="212" y="176" width="136" height="64" rx="6" fill="#8d8478" stroke="#4d6696"/>
+            <rect x="130" y="150" width="300" height="20" rx="3" fill="#0f1a2e" stroke="#0A1A36"/>
+            <rect x="130" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#0A1A36"/>
+            <rect x="358" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#0A1A36"/>
+            <rect x="212" y="176" width="136" height="64" rx="6" fill="#8d8478" stroke="#0A1A36"/>
             <!-- load -->
-            <rect x="150" y="70" width="260" height="80" rx="4" fill="rgba(234,67,53,.18)" stroke="#ea4335" stroke-dasharray="6 5"/>
-            <text x="280" y="117" text-anchor="middle" fill="#ffd2cc" font-size="20" font-weight="700" font-family="Segoe UI, Roboto, sans-serif">1,000 kg</text>
+            <rect x="150" y="70" width="260" height="80" rx="4" fill="#fdecea" stroke="#ea4335" stroke-dasharray="6 5"/>
+            <text x="280" y="117" text-anchor="middle" fill="#c9301f" font-size="20" font-weight="700" font-family="Segoe UI, Roboto, sans-serif">1,000 kg</text>
           </g>
           <!-- 80 cm door dimension -->
-          <line x1="120" y1="42" x2="440" y2="42" stroke="#8fb4ff" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
-          <rect x="236" y="30" width="88" height="24" rx="5" fill="#0C1B37"/>
-          <text x="280" y="48" text-anchor="middle" fill="#cfe0ff" font-size="16" font-weight="700" font-family="Segoe UI, Roboto, sans-serif">80 cm door</text>
+          <line x1="120" y1="42" x2="440" y2="42" stroke="#1d6fd6" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <rect x="236" y="30" width="88" height="24" rx="5" fill="#fff"/>
+          <text x="280" y="48" text-anchor="middle" fill="#1d6fd6" font-size="16" font-weight="700" font-family="Segoe UI, Roboto, sans-serif">80 cm door</text>
           <!-- 75 cm robot dimension -->
           <line x1="130" y1="284" x2="430" y2="284" stroke="#ea4335" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
-          <rect x="245" y="272" width="70" height="24" rx="5" fill="#0C1B37"/>
-          <text x="280" y="290" text-anchor="middle" fill="#ff8a7d" font-size="17" font-weight="800" font-family="Segoe UI, Roboto, sans-serif">75 cm</text>
+          <rect x="245" y="272" width="70" height="24" rx="5" fill="#fff"/>
+          <text x="280" y="290" text-anchor="middle" fill="#ea4335" font-size="17" font-weight="800" font-family="Segoe UI, Roboto, sans-serif">75 cm</text>
         </svg>
       </div>
 
