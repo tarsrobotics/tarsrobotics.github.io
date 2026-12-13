@@ -26,14 +26,14 @@
 
   /* buttons */
   .btn { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; padding:13px 20px; border-radius:10px; border:2px solid transparent; font-size:16px; line-height:1.2; }
-  .btn-red { background:var(--red); color:#fff; box-shadow:0 6px 18px rgba(234,67,53,.28); }
+  .btn-red { background:var(--red); color:#fff; }
   .btn-red:hover { background:var(--red-d); }
   .btn-line { border-color:var(--navy); color:var(--navy); background:#fff; }
   .btn-ghost { border-color:rgba(255,255,255,.5); color:#fff; background:transparent; }
   .btn:focus-visible, input:focus-visible, textarea:focus-visible, .chip input:focus-visible + span { outline:3px solid var(--blue); outline-offset:2px; }
 
   /* top bar */
-  .top { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.95); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .top { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); }
   .top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
   .top img { height:40px; width:auto; }
   .top nav { display:flex; align-items:center; }
@@ -43,9 +43,6 @@
 
   /* hero */
   .hero { position:relative; overflow:hidden; color:var(--ink); padding:64px 0 48px; background:#fff; }
-  .hero::after { content:""; position:absolute; inset:0; pointer-events:none;
-          background-image:linear-gradient(rgba(12,27,55,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(12,27,55,.045) 1px, transparent 1px);
-          background-size:48px 48px; -webkit-mask-image:radial-gradient(ellipse 70% 80% at 70% 45%, #000 30%, transparent 75%); mask-image:radial-gradient(ellipse 70% 80% at 70% 45%, #000 30%, transparent 75%); }
   .hero .wrap { position:relative; z-index:1; display:grid; grid-template-columns:0.9fr 1.3fr; gap:12px; align-items:center; }
   @media (max-width:880px){ .hero .wrap { grid-template-columns:minmax(0,1fr); } }
   .pill { display:inline-flex; align-items:center; gap:8px; background:var(--soft); border:1px solid var(--line); color:var(--navy); border-radius:999px; padding:6px 12px 6px 8px; font-size:14px; font-weight:600; text-decoration:none; }
@@ -57,14 +54,14 @@
   .lead { font-size:clamp(20px, 2.2vw, 25px); margin:0 0 26px; color:var(--ink); max-width:30ch; }
   .lead b { color:var(--red); }
   .btns { display:flex; flex-wrap:wrap; gap:12px; }
-  .hero-img { position:relative; margin-right:-8%; transform:scale(1.12); transform-origin:left center; }
+  .hero-img { position:relative; max-width:640px; margin-left:auto; }
   .hero-img img { position:relative; width:100%; }
   .quick { display:flex; gap:28px; margin-top:34px; padding-top:22px; border-top:1px solid var(--line); }
   .quick b { display:block; font-size:28px; color:var(--navy); line-height:1.1; }
   .quick b em { font-style:normal; color:var(--red); }
   .quick small { color:var(--muted); font-size:14px; }
   /* ===== spec showcase ===== */
-  .specs { background:radial-gradient(1200px 500px at 85% 0%, var(--navy-3), var(--navy) 60%); color:#fff; padding:72px 0 72px; }
+  .specs { background:var(--navy); color:#fff; padding:72px 0 72px; }
   .specs .eyebrow { color:#8fb4ff; font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:13px; }
   .specs h2 { color:#fff; margin:6px 0 30px; }
   .spec-grid { display:grid; grid-template-columns:1.15fr 1fr 1fr; grid-auto-rows:minmax(150px,auto); gap:16px; }
@@ -75,10 +72,12 @@
   .lbl { font-size:17px; font-weight:600; margin-top:6px; }
   .sub2 { color:#b9c3d8; font-size:14px; margin-top:2px; }
   .tag { position:absolute; top:18px; right:18px; font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:#ffd2cc; border:1px solid rgba(234,67,53,.6); border-radius:999px; padding:3px 9px; }
-  .tile.big { grid-row:span 2; background:linear-gradient(160deg, rgba(234,67,53,.22), rgba(255,255,255,.05) 55%); border-color:rgba(234,67,53,.45); }
+  .tile.big { grid-row:span 2; background:#fff; border-color:#fff; color:var(--navy); }
+  .tile.big .sub2 { color:var(--muted); }
+  .tile.big svg.ic { stroke:var(--blue); }
   .tile.big .num { font-size:clamp(64px, 8.4vw, 112px); }
   .tile.big .lbl { font-size:22px; }
-  .tile-img { width:100%; margin:6px 0 0; filter:drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+  .tile-img { width:100%; margin:6px 0 0; }
   .count { text-align:right; }
   .tile.price { background:#fff; color:var(--navy); border-color:#fff; }
   .tile.price .sub2 { color:var(--muted); }
@@ -130,7 +129,7 @@
   /* inside */
   .inside-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:36px; align-items:center; }
   @media (max-width:980px){ .inside-grid { grid-template-columns:minmax(0,1fr); } }
-  .inside-img { background:radial-gradient(closest-side, #ffffff, var(--soft)); border-radius:20px; padding:10px; }
+  .inside-img { background:#fff; border:1px solid var(--line); border-radius:20px; padding:24px; }
   .inside ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .inside li { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
   .inside li b { display:block; color:var(--navy); }
@@ -163,7 +162,7 @@
   .interest .sub { color:#cdd4e3; }
   .interest .call { margin-top:18px; color:#cdd4e3; }
   .interest .call a { color:#fff; font-weight:800; font-size:22px; text-decoration:none; }
-  .formcard { background:#fff; color:var(--ink); border-radius:18px; padding:26px; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+  .formcard { background:#fff; color:var(--ink); border-radius:18px; padding:26px; }
 
   form.interest-form { display:grid; gap:14px; }
   .row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
@@ -239,7 +238,7 @@
         </div>
       </div>
       <div class="hero-img">
-        <img src="img/hero-r1.png" alt="Render of the TARS-R1 tracked robot platform" width="1400" height="638">
+        <img src="img/hero-r1-white.jpg" alt="Render of the TARS-R1 tracked robot platform" width="910" height="597">
       </div>
     </div>
   </div>
@@ -253,7 +252,7 @@
       <div class="spec-grid">
         <div class="tile big">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 1 8 0"/><path d="M6 9h12l2 11H4z"/></svg>
-          <img class="tile-img" src="img/deck-r1.png" alt="" width="900" height="372" loading="lazy">
+          <img class="tile-img" src="img/deck-r1-white.jpg" alt="" width="788" height="507" loading="lazy">
           <div>
             <div class="num"><span class="count" data-to="1000" data-sep="1">1,000</span><span class="u">kg</span></div>
             <div class="lbl">Maximum payload</div>
@@ -405,7 +404,7 @@
       <h2>Inside R1</h2>
       <p class="sub">Electric, quiet and zero-emission, so it works indoors on concrete and epoxy floors.</p>
       <div class="inside-grid">
-      <div class="inside-img"><img src="img/rear-r1.png" alt="Rear view render of TARS-R1 showing the tracks and drive" width="1000" height="453" loading="lazy"></div>
+      <div class="inside-img"><img src="img/rear-r1-white.jpg" alt="Rear view render of TARS-R1 showing the tracks and drive" width="963" height="648" loading="lazy"></div>
       <ul>
         <li><b>72 V LiFePO₄ battery</b><span>Long cycle life, safe chemistry</span></li>
         <li><b>2 × 2.5 kW BLDC motors</b><span>One per track, skid steering</span></li>
