@@ -544,18 +544,7 @@
         <label class="chip"><input type="checkbox" name="topic" value="Just following"><span>Just following</span></label>
       </div>
     </fieldset>
-    <fieldset>
-      <legend>Which module would you want on R1? <span class="opt">(optional)</span></legend>
-      <div class="chipset">
-        <label class="chip"><input type="checkbox" name="module" value="Mobile crane"><span>Mobile crane</span></label>
-        <label class="chip"><input type="checkbox" name="module" value="Panel carrier"><span>Panel carrier</span></label>
-        <label class="chip"><input type="checkbox" name="module" value="Long-material carrier"><span>Long-material carrier</span></label>
-        <label class="chip"><input type="checkbox" name="module" value="Lighting tower"><span>Lighting tower</span></label>
-        <label class="chip"><input type="checkbox" name="module" value="Material bin"><span>Material bin</span></label>
-        <label class="chip"><input type="checkbox" name="module" value="Bare carrier, no module"><span>Bare carrier, no module</span></label>
-      </div>
-      <input type="text" name="module_other" placeholder="Something else? Describe your module idea" style="margin-top:10px">
-    </fieldset>
+    <label class="f">Which module would you want on R1? <span class="opt">(optional)</span><input type="text" name="module_other" placeholder="For example: a small crane, a panel rack, a material bin"></label>
     <label class="f">What would you move with it? <span class="opt">(optional)</span><textarea name="message" placeholder="For example: cement bags and tiles across finished floors"></textarea></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" role="alert"></p>
@@ -611,8 +600,7 @@ const INTEREST_FORM = {
         body.append(E.phone, phone);
         body.append(E.email, email);
         body.append(E.topic, fd.getAll('topic').join(', '));
-        const mods = fd.getAll('module'); const other = (fd.get('module_other')||'').trim(); if (other) mods.push('Other: ' + other);
-        body.append(E.module, mods.join(', '));
+        body.append(E.module, (fd.get('module_other')||'').trim());
         body.append(E.message, fd.get('message')||'');
         await fetch(INTEREST_FORM.FORM_ACTION, { method:'POST', mode:'no-cors', body });
         slot.replaceChildren(thanks(name));
