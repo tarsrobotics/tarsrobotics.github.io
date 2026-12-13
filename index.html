@@ -75,33 +75,26 @@
   .specs h2 { color:#fff; margin:6px 0 0; font-weight:700; }
   .spec-head .note { margin:0; }
   .spec-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr; grid-auto-rows:minmax(200px,auto); gap:18px; }
-  .tile { background:#fff; color:#0A1A36; border-radius:22px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
-  .tile .ic-wrap { width:52px; height:52px; border-radius:14px; background:#eef3fe; display:grid; place-items:center; }
-  .tile svg.ic { width:28px; height:28px; stroke:var(--blue); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .tile { background:#13284f; color:#fff; border-radius:22px; padding:26px; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .tile .ic-wrap { width:52px; height:52px; border-radius:14px; background:#1d3a6e; display:grid; place-items:center; }
+  .tile svg.ic { width:28px; height:28px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .num { font-family:"Roboto", sans-serif; font-weight:700; color:var(--red); line-height:1; letter-spacing:-0.01em; font-size:clamp(44px, 4.4vw, 60px); white-space:nowrap; margin-top:22px; }
   .num .u { font-size:.45em; font-weight:700; margin-left:6px; letter-spacing:0; }
   .num .times { font-size:.55em; margin:0 8px; vertical-align:.15em; }
   .lbl { font-family:"Roboto", sans-serif; font-size:19px; font-weight:700; margin-top:10px; }
-  .sub2 { color:var(--muted); font-size:15px; margin-top:3px; }
+  .sub2 { color:#aab6cf; font-size:15px; margin-top:3px; }
   .tag { position:absolute; top:26px; right:26px; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--red); border-radius:999px; padding:5px 11px; }
-  .tile.big { grid-row:span 2; background:#fff; color:#0A1A36; padding:26px 30px 30px; }
-  .tile.big .ic-wrap { background:#eef3fe; }
-  .tile.big svg.ic { stroke:var(--blue); }
+  .tile.big { grid-row:span 2; padding:26px 30px 30px; }
+
+
   .tile.big .num { font-size:clamp(76px, 8.6vw, 124px); margin-top:8px; }
   .tile.big .lbl { font-size:24px; }
-  .tile.big .sub2 { color:var(--muted); }
+
   .tile-img { width:108%; margin:10px -4% 0; }
-  /* blue tiles (poster blue #1565C0); the payload tile stays white */
-  .tile:not(.big) { background:#1565C0; color:#fff; }
-  .tile:not(.big) .ic-wrap { background:rgba(255,255,255,.16); }
-  .tile:not(.big) svg.ic { stroke:#fff; }
-  .tile:not(.big) .num { color:#fff; }
-  .tile:not(.big) .sub2 { color:#d6e4fa; }
-  .tile:not(.big) .tag { background:var(--red); color:#fff; }
-  .price-bar { margin-top:18px; background:#fff; color:#0A1A36; border-radius:22px; padding:24px 30px; display:grid; grid-template-columns:auto auto 1fr auto; gap:16px 36px; align-items:center; }
+  .price-bar { margin-top:18px; background:#13284f; color:#fff; border-radius:22px; padding:24px 30px; display:grid; grid-template-columns:auto auto 1fr auto; gap:16px 36px; align-items:center; }
   .price-bar .lbl { margin:0; font-size:22px; }
   .price-bar .price { font-family:"Roboto", sans-serif; font-weight:700; color:#4285F4; font-size:clamp(40px, 4vw, 56px); line-height:1; white-space:nowrap; }
-  .price-bar p { margin:0; color:var(--muted); font-size:16px; max-width:420px; }
+  .price-bar p { margin:0; color:#aab6cf; font-size:16px; max-width:420px; }
   @media (max-width:900px){ .spec-grid { grid-template-columns:1fr 1fr; } .tile.big { grid-column:span 2; grid-row:auto; } .price-bar { grid-template-columns:1fr; } }
   .door { display:grid; grid-template-columns:1fr 1.1fr; gap:28px; align-items:center; margin-top:18px; background:#13284f; border-radius:22px; padding:30px; }
   @media (max-width:880px){ .door { grid-template-columns:minmax(0,1fr); } }
@@ -279,7 +272,7 @@
       <div class="spec-grid">
         <div class="tile big">
           <div class="ic-wrap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 1 8 0"/><path d="M6 9h12l2 11H4z"/></svg></div>
-          <img class="tile-img" src="img/deck-r1-white.jpg" alt="" width="788" height="507" loading="lazy">
+          <img class="tile-img" src="img/deck-r1.png" alt="" width="780" height="499" loading="lazy">
           <div>
             <div class="num">1,000<span class="u">kg</span></div>
             <div class="lbl">Maximum payload</div>
