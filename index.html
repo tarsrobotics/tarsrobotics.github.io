@@ -3,14 +3,249 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TARS Robotics</title>
+<title>TARS-R1 | TARS Robotics</title>
+<meta name="description" content="TARS-R1: a small tracked robot platform that carries 1,000 kg through a standard doorway, by remote control. From FIBO, KMUTT, Bangkok.">
+<meta property="og:title" content="TARS-R1 | TARS Robotics">
+<meta property="og:description" content="Carries 1,000 kg through a standard doorway. Not just a carrier, but a platform you can build on.">
+<meta property="og:image" content="https://tarsrobotics.github.io/img/tars-r1.jpg">
 <link rel="icon" href="favicon.ico">
 <style>
-  html, body { margin:0; height:100%; background:#fff; }
-  img { position:fixed; top:16px; left:16px; height:72px; width:auto; }
+  :root {
+    --navy:#0C1B37; --navy-2:#13284f; --blue:#1d6fd6; --red:#ea4335;
+    --ink:#1b2333; --muted:#5c6577; --line:#e3e6ec; --soft:#f2f4f8;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family: "Segoe UI", Roboto, "Noto Sans Thai", system-ui, -apple-system, sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  img { max-width:100%; height:auto; display:block; }
+  a { color:inherit; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+
+  /* top bar */
+  .top { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--line); }
+  .top .wrap { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .top img { height:40px; width:auto; }
+  .top nav a { text-decoration:none; font-size:15px; font-weight:600; color:var(--navy); margin-left:22px; }
+  .top nav a.cta { background:var(--red); color:#fff; padding:8px 14px; border-radius:8px; }
+  @media (max-width:640px){ .top nav a:not(.cta){ display:none; } }
+
+  /* hero */
+  .hero { padding:48px 0 24px; }
+  .hero .wrap { display:grid; grid-template-columns: 1fr 1.25fr; gap:32px; align-items:center; }
+  @media (max-width:860px){ .hero .wrap { grid-template-columns:1fr; } }
+  .kicker { font-weight:700; color:var(--blue); letter-spacing:.04em; text-transform:uppercase; font-size:13px; }
+  h1 { font-size:clamp(48px, 8vw, 84px); line-height:1; margin:10px 0 4px; color:var(--navy); letter-spacing:-0.02em; }
+  h1 span { color:var(--red); }
+  .thai { color:var(--muted); font-size:18px; margin:0 0 18px; }
+  .lead { font-size:clamp(19px, 2.4vw, 23px); margin:0 0 22px; }
+  .btns a { display:inline-block; text-decoration:none; font-weight:700; padding:12px 18px; border-radius:10px; margin:0 10px 10px 0; }
+  .btn-red { background:var(--red); color:#fff; }
+  .btn-line { border:2px solid var(--navy); color:var(--navy); }
+
+  /* spec strip */
+  .specs { background:var(--navy); color:#fff; margin-top:24px; }
+  .specs ul { list-style:none; margin:0; padding:30px 0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px 32px; }
+  .specs b { display:block; color:var(--red); font-size:clamp(24px, 2.6vw, 32px); line-height:1.15; white-space:nowrap; }
+  .hero img, .platform img { mix-blend-mode:multiply; }
+  .wrap > * { min-width:0; }
+  @media (max-width:860px){ .hero .wrap, .platform .wrap { grid-template-columns:minmax(0,1fr) !important; } }
+  @media (max-width:420px){ .specs b { font-size:22px; } .specs ul { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); } }
+  .specs small { color:#cdd4e3; font-size:15px; }
+  .note { font-size:13px; color:#9aa6bf; padding-bottom:18px; margin:0; }
+
+  section { padding:64px 0; }
+  h2 { font-size:clamp(28px, 4vw, 40px); color:var(--navy); margin:0 0 14px; letter-spacing:-0.01em; }
+  .sub { color:var(--muted); font-size:18px; max-width:720px; margin:0 0 28px; }
+
+  /* problem */
+  .problem { background:var(--soft); }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .card h3 { margin:0 0 6px; color:var(--navy); font-size:19px; }
+  .card p { margin:0; color:var(--muted); }
+  .answer { margin-top:24px; font-size:20px; font-weight:700; color:var(--navy); }
+  .answer span { color:var(--red); }
+
+  /* platform */
+  .platform .wrap { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+  @media (max-width:860px){ .platform .wrap { grid-template-columns:1fr; } }
+  .chips { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; padding:0; list-style:none; }
+  .chips li { background:var(--soft); border:1px solid var(--line); border-radius:999px; padding:7px 14px; font-weight:600; color:var(--navy); font-size:15px; }
+  .chips li.you { background:var(--blue); color:#fff; border-color:var(--blue); }
+
+  /* inside */
+  .inside { background:var(--navy); color:#fff; }
+  .inside h2 { color:#fff; }
+  .inside .sub { color:#cdd4e3; }
+  .inside ul { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:14px; }
+  .inside li { background:var(--navy-2); border-radius:12px; padding:16px 18px; }
+  .inside li b { display:block; color:#fff; }
+  .inside li span { color:#cdd4e3; font-size:15px; }
+
+  /* value */
+  .value .cols .card b { display:block; font-size:clamp(24px, 2.6vw, 30px); color:var(--red); line-height:1.15; margin-bottom:4px; }
+
+  /* timeline */
+  .timeline ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative; }
+  .timeline ol::before { content:""; position:absolute; left:0; right:0; top:11px; height:4px; background:var(--line); }
+  .timeline li { position:relative; padding:34px 10px 0 0; }
+  .timeline li::before { content:""; position:absolute; top:2px; left:0; width:22px; height:22px; border-radius:50%; background:#fff; border:4px solid var(--navy); }
+  .timeline li.now::before { background:var(--red); border-color:var(--red); }
+  .timeline time { display:block; font-weight:800; color:var(--navy); }
+  .timeline li.now time { color:var(--red); }
+  .timeline span { color:var(--muted); font-size:15px; }
+  @media (max-width:760px){
+    .timeline ol { grid-template-columns:1fr; gap:18px; }
+    .timeline ol::before { left:9px; right:auto; top:0; bottom:0; width:4px; height:auto; }
+    .timeline li { padding:0 0 0 40px; }
+  }
+
+  /* contact */
+  .contact { background:var(--soft); }
+  .contact .card { max-width:760px; }
+  .contact a.big { font-size:24px; font-weight:800; color:var(--navy); text-decoration:none; }
+
+  footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:14px; }
+  footer img { height:34px; width:auto; margin-bottom:10px; }
 </style>
 </head>
 <body>
-<img src="img/logo.png" alt="TARS Robotics">
+
+<header class="top">
+  <div class="wrap">
+    <a href="#"><img src="img/logo.png" alt="TARS Robotics"></a>
+    <nav>
+      <a href="#platform">Platform</a>
+      <a href="#inside">Inside R1</a>
+      <a href="#roadmap">Roadmap</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="kicker">Small Tracked Robotics Platform</div>
+        <h1>TARS-<span>R1</span></h1>
+        <p class="thai">ทาร์ส-อาร์วัน · หุ่นยนต์ล้อสายพานขนาดเล็ก</p>
+        <p class="lead">Carries 1,000&nbsp;kg through a standard doorway, by remote control.</p>
+        <div class="btns">
+          <a class="btn-red" href="#contact">Become a pilot site</a>
+          <a class="btn-line" href="#platform">See the platform</a>
+        </div>
+      </div>
+      <img src="img/tars-r1.jpg" alt="Render of the TARS-R1 tracked robot platform" width="1053" height="631">
+    </div>
+  </div>
+
+  <div class="specs">
+    <div class="wrap">
+      <ul>
+        <li><b>1,000 kg</b><small>maximum payload</small></li>
+        <li><b>75 × 110 cm</b><small>small footprint</small></li>
+        <li><b>2.3 km/h</b><small>speed</small></li>
+        <li><b>8 hours</b><small>operation (target)</small></li>
+        <li><b>IP67</b><small>protection (target)</small></li>
+        <li><b>~300,000 THB</b><small>target price</small></li>
+      </ul>
+      <p class="note">Design values. The first prototype is due March 2027.</p>
+    </div>
+  </div>
+
+  <section class="problem">
+    <div class="wrap">
+      <h2>After the hoist, material is still pushed by hand</h2>
+      <p class="sub">On Thai construction sites, the hoist brings material up to the floor. From there it crosses the floor on hand trolleys.</p>
+      <div class="cols">
+        <div class="card"><h3>Fewer workers</h3><p>Sites are running short of labour, and each worker costs about 400 THB a day.</p></div>
+        <div class="card"><h3>Machines too big</h3><p>Most carriers and dumpers can't fit through doorways and corridors on finished floors.</p></div>
+        <div class="card"><h3>Built from zero</h3><p>Mobile robots in Thailand are usually custom-built, drive system and all, so they are slow and expensive.</p></div>
+      </div>
+      <p class="answer">TARS-R1 is narrow enough for a doorway and strong enough for <span>1 ton</span>.</p>
+    </div>
+  </section>
+
+  <section class="platform" id="platform">
+    <div class="wrap">
+      <div>
+        <h2>One platform, endless possibilities</h2>
+        <p class="sub">Not just a carrier, but a platform you can build on. R1 works bare as a material carrier, and its mounting deck, power outlet and open CAN interface take modules built for your job.</p>
+        <ul class="chips">
+          <li>Mobile crane</li>
+          <li>Panel carrier</li>
+          <li>Long-material carrier</li>
+          <li>Lighting tower</li>
+          <li>Material bin</li>
+          <li class="you">Your module</li>
+        </ul>
+      </div>
+      <img src="img/your-module.jpg" alt="TARS-R1 with an empty module space on its deck" width="900" height="900" loading="lazy">
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <div class="wrap">
+      <h2>Inside R1</h2>
+      <p class="sub">Electric, quiet and zero-emission, so it works indoors on concrete and epoxy floors.</p>
+      <ul>
+        <li><b>72 V LiFePO₄ battery</b><span>Long cycle life, safe chemistry</span></li>
+        <li><b>2 × 2.5 kW BLDC motors</b><span>One per track, skid steering</span></li>
+        <li><b>66.6 : 1 planetary gearbox</b><span>Three-stage final drive in each track</span></li>
+        <li><b>180 mm rubber tracks</b><span>Gentle on finished floors</span></li>
+        <li><b>Onboard charger and inverter</b><span>AC power for modules and tools</span></li>
+        <li><b>2.4 GHz radio remote</b><span>Stops automatically if the signal is lost</span></li>
+        <li><b>CAN bus for modules</b><span>Open control interface for integrators</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="value">
+    <div class="wrap">
+      <h2>Why it pays</h2>
+      <div class="cols">
+        <div class="card"><b>~1.5 years</b><p>to pay back</p></div>
+        <div class="card"><b>2–3 workers</b><p>of hauling work per robot</p></div>
+        <div class="card"><b>200,000–300,000 THB</b><p>saved per year</p></div>
+      </div>
+      <p class="note" style="color:var(--muted);padding-top:14px">Estimates at about 400 THB per worker per day.</p>
+    </div>
+  </section>
+
+  <section class="timeline" id="roadmap">
+    <div class="wrap">
+      <h2>Roadmap</h2>
+      <p class="sub">From first sketch to a working site robot.</p>
+      <ol>
+        <li><time>DEC 2025</time><span>Development starts</span></li>
+        <li class="now"><time>8–9 JAN 2027</time><span>FIBO Open House: we are here</span></li>
+        <li><time>MAR 2027</time><span>First prototype</span></li>
+        <li><time>Q1 2028</time><span>Commercial ready</span></li>
+        <li><time>FUTURE</time><span>Automation</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Looking for pilot sites and partners</h2>
+      <div class="card">
+        <p style="margin:0 0 10px">If you move heavy material across floors, we'd like to try R1 on your site. Come and see us at the FIBO Open House, 8–9 January 2027, or get in touch.</p>
+        <a class="big" href="tel:+66908963433">090-896-3433</a>
+        <p style="margin:8px 0 0">Chattapat Sukpanum, founder · Advisor: Asst. Prof. Dr. Eakkachai Pengwang<br>FIBO (Institute of Field Robotics), KMUTT, Bangkok</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo.png" alt="TARS Robotics">
+    <div>TARS Robotics (Thai Advanced Robotics Systems) · FIBO, KMUTT, Bangkok</div>
+    <div>Supported by the Technology and Innovation-based Enterprise Development Fund (TED Fund).</div>
+  </div>
+</footer>
+
 </body>
 </html>
