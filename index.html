@@ -192,7 +192,10 @@
   .timeline ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(5,1fr); position:relative; }
   .timeline ol::before { content:""; position:absolute; left:0; right:0; top:11px; height:4px; background:var(--line); }
   .timeline li { position:relative; padding:34px 10px 0 0; }
-  .timeline li::before { content:""; position:absolute; top:2px; left:0; width:22px; height:22px; border-radius:50%; background:#fff; border:4px solid var(--navy); }
+  .timeline li::before { box-sizing:border-box; content:""; position:absolute; top:2px; left:0; width:22px; height:22px; border-radius:50%; background:#fff; border:4px solid var(--navy); }
+  /* finished steps: filled dot with a tick, solid line to the next step */
+  .timeline li.done::before { z-index:1; background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 7.5l2.7 2.700L11 4.500' fill='none' stroke='%23fff' stroke-width='2.200' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .timeline li.done::after { content:""; position:absolute; left:0; top:11px; width:100%; height:4px; background:var(--navy); }
   .timeline li.now::before { background:var(--red); border-color:var(--red); box-shadow:0 0 0 6px rgba(234,67,53,.18); }
   .timeline time { display:block; font-weight:800; color:var(--navy); }
   .timeline li.now time { color:var(--red); }
@@ -201,6 +204,7 @@
     .timeline ol { grid-template-columns:1fr; gap:18px; }
     .timeline ol::before { left:9px; right:auto; top:0; bottom:0; width:4px; height:auto; }
     .timeline li { padding:0 0 0 40px; }
+    .timeline li.done::after { left:9px; top:11px; width:4px; height:calc(100% + 18px); }
   }
 
   /* interest */
@@ -516,7 +520,7 @@
       <h2 data-en="Roadmap">แผนงาน</h2>
       <p class="sub" data-en="From first sketch to a working site robot.">จากแบบร่างแรกสู่หุ่นยนต์ที่ทำงานในไซต์จริง</p>
       <ol>
-        <li><time data-en="DEC 2025">ธ.ค. 2568</time><span data-en="Development starts">เริ่มพัฒนา</span></li>
+        <li class="done"><time data-en="DEC 2025">ธ.ค. 2568</time><span data-en="Development starts">เริ่มพัฒนา</span></li>
         <li class="now"><time data-en="8–9 JAN 2027">8–9 ม.ค. 2570</time><span data-en="FIBO Open House: we are here">FIBO Open House: เราอยู่ตรงนี้</span></li>
         <li><time data-en="MAR 2027">มี.ค. 2570</time><span data-en="First prototype">ต้นแบบตัวแรก</span></li>
         <li><time data-en="Q1 2028">ไตรมาส 1 ปี 2571</time><span data-en="Commercial ready">พร้อมจำหน่าย</span></li>
