@@ -612,6 +612,7 @@ const SITE = {
   STATS_CODE: "",     // GoatCounter site code, the "xxx" in xxx.goatcounter.com
   // 3D files (.glb), e.g. "models/r1-crane.glb". Outer shell only: anyone can download them.
   // A module left blank shows R1 on its own.
+  STUDIO: "models/studio.hdr",
   MODELS: { bare:"models/r1.glb", crane:"", panel:"", long:"", light:"", bin:"", custom:"" }
 };
 
@@ -773,12 +774,14 @@ const INTEREST_FORM = {
     if (!src || !near) return;                                // the still picture stays until the section is on screen
     if (!mv) {
       const lib = document.createElement('script');
+      self.ModelViewerElement = { meshoptDecoderLocation:'js/meshopt_decoder.js' };
       lib.type = 'module'; lib.src = 'js/model-viewer.min.js';
       document.head.append(lib);
       mv = document.createElement('model-viewer');
       const set = { 'camera-controls':'', 'ar':'', 'ar-modes':'webxr scene-viewer quick-look', 'ar-scale':'fixed', 'touch-action':'pan-y', 'disable-zoom':'',
-        'camera-orbit':'35deg 68deg auto', 'max-camera-orbit':'auto 92deg auto',
-        'shadow-intensity':'1', 'shadow-softness':'.8', 'environment-image':'neutral', 'interaction-prompt':'auto' };
+        'camera-orbit':'35deg 66deg 90%', 'max-camera-orbit':'auto 90deg auto', 'camera-target':'0m .2m 0m', 'field-of-view':'26deg',
+        'shadow-intensity':'0', 'tone-mapping':'aces', 'environment-image':SITE.STUDIO,   /* soft shadows are already in the model file */
+        'interaction-prompt':'auto' };
       for (const k in set) mv.setAttribute(k, set[k]);
       mv.addEventListener('load', () => viewer.classList.add('ready'));
       mv.addEventListener('error', () => { mv.remove(); viewer.classList.remove('ready'); });
