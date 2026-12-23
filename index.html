@@ -169,9 +169,12 @@
   .module-info p { margin:0; color:var(--muted); max-width:52ch; }
   .module-note { font-size:13px; color:var(--muted); margin:14px 0 0; }
   .viewer { height:clamp(320px, 46vw, 600px); border:1.5px solid #dfe4ec; border-radius:22px; overflow:hidden; background:#fff; }
-  .viewer model-viewer { width:100%; height:100%; background:#fff; }
-  .viewer-blank { height:100%; display:grid; place-content:center; text-align:center; color:var(--muted); }
-  .viewer-blank b { color:var(--navy); font-size:20px; }
+  .viewer { position:relative; }
+  .viewer img { width:100%; height:100%; object-fit:contain; }
+  .viewer model-viewer { position:absolute; inset:0; width:100%; height:100%; opacity:0; --poster-color:transparent; }
+  .viewer.ready model-viewer { opacity:1; }
+  .viewer.ready img { visibility:hidden; }
+  #viewer-hint { position:absolute; z-index:1; left:16px; right:16px; top:14px; margin:0; font-size:14px; color:var(--muted); pointer-events:none; }
   .platform .wrap { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(24px, 3vw, 64px); align-items:center; }
   @media (max-width:880px){ .platform .wrap { grid-template-columns:minmax(0,1fr); } }
 
@@ -344,7 +347,8 @@
         <p class="module-note" data-en="Modules are concepts for now, built to order for your job.">โมดูลยังเป็นแนวคิด และจะผลิตตามสั่งให้เหมาะกับงานของคุณ</p>
       </div>
       <div class="viewer" id="viewer">
-        <div class="viewer-blank"><b data-en="3D model of R1">โมเดล 3 มิติของ R1</b><span data-en="Coming soon">เร็ว ๆ นี้</span></div>
+        <img src="img/r1-3d-still.jpg" alt="โมเดล 3 มิติของ TARS-R1" data-en-alt="3D model of TARS-R1" loading="lazy">
+        <p id="viewer-hint" data-en="Showing R1 on its own. This module's model is on its way." hidden>ภาพนี้คือ R1 ตัวเปล่า โมเดลของโมดูลนี้จะตามมา</p>
       </div>
     </div>
   </section>
@@ -607,7 +611,8 @@ const SITE = {
   LINE_URL: "",       // LINE Official Account link, e.g. "https://lin.ee/xxxxxxx"
   STATS_CODE: "",     // GoatCounter site code, the "xxx" in xxx.goatcounter.com
   // 3D files (.glb), e.g. "models/r1-crane.glb". Outer shell only: anyone can download them.
-  MODELS: { bare:"", crane:"", panel:"", long:"", light:"", bin:"", custom:"" }
+  // A module left blank shows R1 on its own.
+  MODELS: { bare:"models/r1.glb", crane:"", panel:"", long:"", light:"", bin:"", custom:"" }
 };
 
 /* ---- Language: the page is written in Thai, English sits next to it in data-en. ---- */
@@ -759,25 +764,28 @@ const INTEREST_FORM = {
     bin:{ th:['กระบะวัสดุ', 'กระบะสำหรับขนปูน ทราย และหิน'], en:['Material bin', 'A bin for cement, sand and stone.'] },
     custom:{ th:['โมดูลของคุณ', 'แท่นติดตั้ง ปลั๊กไฟ และ CAN bus แบบเปิด พร้อมรับโมดูลที่ทำขึ้นสำหรับงานของคุณ บอกเราได้เลยว่าต้องการอะไร'], en:['Your module', 'The mounting deck, power outlet and open CAN interface take a module built for your job. Tell us what you need.'] }
   };
-  const viewer = document.getElementById('viewer'), blank = viewer.firstElementChild;
+  const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
-  let mv = null;
+  let mv = null, near = false;
   function showModel(key){
-    const src = SITE.MODELS[key];
-    if (!src) { viewer.replaceChildren(blank); return; }
+    const own = SITE.MODELS[key], src = own || SITE.MODELS.bare;
+    hint.hidden = !src || !!own || key === 'bare';
+    if (!src || !near) return;                                // the still picture stays until the section is on screen
     if (!mv) {
-      const lib = document.createElement('script');            // about 1 MB, so only fetched when there is a model
+      const lib = document.createElement('script');
       lib.type = 'module'; lib.src = 'js/model-viewer.min.js';
       document.head.append(lib);
       mv = document.createElement('model-viewer');
-      ['camera-controls', 'ar'].forEach(a => mv.setAttribute(a, ''));
-      mv.setAttribute('touch-action', 'pan-y');
-      mv.setAttribute('shadow-intensity', '1');
-      mv.setAttribute('camera-orbit', '35deg 70deg auto');
-      mv.addEventListener('error', () => viewer.replaceChildren(blank));
+      const set = { 'camera-controls':'', 'ar':'', 'ar-modes':'webxr scene-viewer quick-look', 'ar-scale':'fixed', 'touch-action':'pan-y', 'disable-zoom':'',
+        'camera-orbit':'35deg 68deg auto', 'max-camera-orbit':'auto 92deg auto',
+        'shadow-intensity':'1', 'shadow-softness':'.8', 'environment-image':'neutral', 'interaction-prompt':'auto' };
+      for (const k in set) mv.setAttribute(k, set[k]);
+      mv.addEventListener('load', () => viewer.classList.add('ready'));
+      mv.addEventListener('error', () => { mv.remove(); viewer.classList.remove('ready'); });
+      mv.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction' && !mv.used) { mv.used = true; track('3d-turned'); } });
+      viewer.append(mv);
     }
-    mv.setAttribute('src', src);
-    if (mv.parentNode !== viewer) viewer.replaceChildren(mv);
+    if (mv.getAttribute('src') !== src) mv.setAttribute('src', src);
   }
   function showModule(){
     const key = document.querySelector('input[name=r1-module]:checked').value;
@@ -798,7 +806,10 @@ const INTEREST_FORM = {
   }));
   I18N.onChange(showModule);
   showModel(showModule());
-  if (mv) showModule();
+  new IntersectionObserver(([en], io) => {
+    if (!en.isIntersecting) return;
+    io.disconnect(); near = true; showModel(showModule()); showModule();
+  }).observe(viewer);
 
   /* floating button: show after the hero, hide over the interest section */
   const fl = document.querySelector('.float');
