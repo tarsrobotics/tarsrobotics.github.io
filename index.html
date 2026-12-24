@@ -180,8 +180,11 @@
   .walk-r1 { z-index:1; }
   .walk-r1 img { width:100%; }
   .walk-r1 img + img { position:absolute; inset:0; visibility:hidden; }
-  .walk-again { position:absolute; left:16px; bottom:16px; z-index:6; min-height:44px; padding:0 18px; border:0; border-radius:12px; background:#fff; color:var(--navy); font:inherit; font-weight:700; cursor:pointer; }
-  .walk-again[hidden] { display:none; }
+  .walk-pause { position:absolute; right:14px; bottom:14px; z-index:6; width:44px; height:44px; padding:11px; border:0; border-radius:50%; background:#fff; color:var(--navy); cursor:pointer; }
+  .walk-pause[hidden], .walk-pause .tri, .walk-pause.paused .bars { display:none; }
+  .walk-pause.paused .tri { display:block; fill:currentColor; }
+  .walk-pause .bars { stroke:currentColor; stroke-width:4; stroke-linecap:round; }
+  .walk-pause svg { display:block; width:22px; height:22px; }
   .steps { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
   .steps li { counter-increment:s; position:relative; padding-left:48px; }
   .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:800; background:#fff; border:1.5px solid #cfd5df; color:var(--navy); transition:background .25s, color .25s, border-color .25s; }
@@ -389,7 +392,7 @@
     <div class="wrap">
       <h2 data-en="R1 rides the hoist with its load">R1 ขึ้นลิฟต์ไปพร้อมของ</h2>
       <p class="sub" data-en="Load it once on the ground. R1 is 75&nbsp;cm wide and weighs about 1.4&nbsp;tons fully loaded, so it can share the site hoist and drive out by itself.">ขนของขึ้น R1 ครั้งเดียวที่ชั้นล่าง ด้วยความกว้าง 75&nbsp;ซม. และน้ำหนักรวมของเต็มพิกัดราว 1.4&nbsp;ตัน R1 จึงขึ้นลิฟต์ก่อสร้างไปกับของ แล้วขับออกไปได้เลย</p>
-      <div class="walk" id="walk" role="group" aria-label="ภาพ Render: R1 บรรทุกอิฐขึ้นลิฟต์ก่อสร้าง แล้วขับออกไปยังจุดใช้งาน" data-en-aria-label="Render: R1 rides a construction hoist with a load of bricks, then drives out to the work point">
+      <div class="walk" id="walk" role="group" aria-label="ภาพ Render: R1 บรรทุกอิฐขึ้นลิฟต์ก่อสร้าง ขับไปส่งที่จุดใช้งาน แล้วกลับมาตัวเปล่า" data-en-aria-label="Render: R1 rides a construction hoist with a load of bricks, drives out to the work point, then comes back empty">
         <div class="walk-in">
           <img class="walk-bg" src="img/hoist/sky.jpg" alt="" width="2200" height="917" loading="lazy">
           <img class="walk-build" src="img/hoist/building.webp" alt="" width="2200" height="917" loading="lazy">
@@ -405,12 +408,12 @@
           </div>
           <div class="walk-cut"><div class="walk-lift"><img class="walk-cage" src="img/hoist/cage-front.webp" alt="" width="825" height="1100" loading="lazy"></div></div>
         </div>
-        <button class="walk-again" id="walk-again" type="button" hidden data-en="Play again">เล่นอีกครั้ง</button>
+        <button class="walk-pause" id="walk-pause" type="button" hidden aria-pressed="false" aria-label="หยุดภาพเคลื่อนไหว" data-en-aria-label="Pause the animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="bars" d="M8 5v14M16 5v14"/><path class="tri" d="M8 5l11 7-11 7z"/></svg></button>
       </div>
       <ol class="steps">
         <li><b data-en="Ride up together">ขึ้นไปพร้อมกัน</b><span data-en="R1 and its load share the hoist.">R1 กับของขึ้นลิฟต์เที่ยวเดียวกัน</span></li>
-        <li><b data-en="Drive straight out">ขับออกจากลิฟต์ได้เลย</b><span data-en="No unloading onto hand trolleys.">ไม่ต้องขนของลงใส่รถเข็น</span></li>
-        <li><b data-en="Reach the work point">ถึงจุดใช้งาน</b><span data-en="Up to one ton in a single trip.">เที่ยวเดียวได้ถึง 1 ตัน</span></li>
+        <li><b data-en="Drive to the work point">ขับไปถึงจุดใช้งาน</b><span data-en="Up to one ton per trip, with no hand trolleys.">เที่ยวละไม่เกิน 1 ตัน ไม่ต้องใช้รถเข็น</span></li>
+        <li><b data-en="Come back for the next load">กลับไปรับของรอบต่อไป</b><span data-en="R1 returns empty and rides back down.">R1 ขับกลับมาตัวเปล่า แล้วลงลิฟต์ไปรับของ</span></li>
       </ol>
     </div>
   </section>
@@ -868,60 +871,66 @@ const INTEREST_FORM = {
   }
   const whenNear = (el, run) => new IntersectionObserver(([en], io) => { if (en.isIntersecting) { io.disconnect(); run(); } }, { rootMargin:'900px 0px' }).observe(el);
 
-  /* hoist scene: plays by itself when it is in view. R1 rides the hoist up to this floor, then drives to the work point. Six pictures cover one lug of the track, then repeat. */
+  /* hoist scene: loops by itself while it is in view. R1 rides the hoist up with bricks, drives off to the right, comes back empty and rides down.
+     Six pictures cover one lug of the track, then repeat; there is one set with the load and one without. */
   if (!still) (() => {
-    const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), r1 = box.querySelector('.walk-r1'), again = document.getElementById('walk-again');
-    const steps = document.querySelectorAll('.steps li'), lift = box.querySelectorAll('.walk-lift');
-    const ramp = box.querySelector('.walk-ramp'), plate = box.querySelector('.walk-plate'), slab = box.querySelector('.walk-slab'), shadows = box.querySelectorAll('.walk-shadow');
-    const START = -2.5, END = .95, RISE = 1.35, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 6;    // metres, from the render script
-    const RIDE = 2.6, WAIT = 1.1, DRIVE = 5.8, RAMP = .5, TOTAL = RIDE + WAIT + DRIVE;                              // seconds; the drive is close to R1's real 2.3 km/h
-    const pics = r1.children;
-    let on = pics[0], time = 0, last = 0, seen = false, running = false, ready = false;
+    const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), button = document.getElementById('walk-pause');
+    const r1 = box.querySelector('.walk-r1'), empty = r1.cloneNode(false), steps = document.querySelectorAll('.steps li'), lift = box.querySelectorAll('.walk-lift');
+    const ramp = box.querySelector('.walk-ramp'), plate = box.querySelector('.walk-plate'), slab = box.querySelector('.walk-slab'), shadow1 = box.querySelectorAll('.walk-shadow');
+    const START = -2.5, END = 4.1, RISE = 2.9, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 6;     // metres, from the render script
+    // when each part of the round trip begins, in seconds
+    const DOCK = 3.4, OUT = 4.5, AWAY = 13, BACK = 13.7, HOME = 20.2, SINK = 21.2, GONE = 24.2, TOTAL = 24.4, FLAP = .6;
+    let on = null, time = 1, last = 0, seen = false, running = false, ready = false, paused = false;
 
+    const part = (from, to) => Math.min(1, Math.max(0, (time - from) / (to - from)));
+    const glide = (p, soft) => (p < soft ? p * p / 2 / soft : p > 1 - soft ? 1 - soft - (1 - p) * (1 - p) / 2 / soft : p - soft / 2) / (1 - soft);   // gentle start and stop
     function draw(){
-      const up = Math.min(1, time / RIDE), t = Math.min(DRIVE, Math.max(0, time - RIDE - WAIT)), left = DRIVE - t;
-      const way = t < RAMP ? t * t / 2 / RAMP : left < RAMP ? DRIVE - RAMP - left * left / 2 / RAMP : t - RAMP / 2;    // gentle start and stop
-      const x = START + (END - START) * way / (DRIVE - RAMP), below = RISE * (1 - up) * (1 - up);
+      const loaded = time < (AWAY + BACK) / 2, up = part(0, DOCK), sink = part(SINK, GONE);
+      const x = START + (END - START) * (loaded ? glide(part(OUT, AWAY), .07) : 1 - glide(part(BACK, HOME), .09));
+      const below = RISE * (sink ? sink * sink : (1 - up) * (1 - up));
+      const flat = Math.min(part(DOCK + .15, DOCK + .15 + FLAP), 1 - part(HOME + .15, HOME + .15 + FLAP)), flap = Math.min(11, Math.floor(flat * 12));     // the ramp folds down once the hoist has stopped
       const w = scene.offsetWidth, m = w / VIEW, extra = w - box.offsetWidth;
-      r1.style.transform = 'translate(' + x * ALONG * m + 'px,' + (x * DOWN + below) * m + 'px)';
-      shadows.forEach(s => s.style.transform = 'translate(' + x * ALONG * m + 'px,' + x * DOWN * m + 'px)');
+      const to = (el, down) => el.style.transform = 'translate(' + x * ALONG * m + 'px,' + (x * DOWN + down) * m + 'px)';
+      to(loaded ? r1 : empty, below);
+      box.querySelectorAll('.walk-shadow').forEach(s => { to(s, 0); s.style.visibility = s.classList.contains('empty') === loaded ? 'hidden' : 'visible'; });
       lift.forEach(l => l.style.transform = 'translateY(' + below * m + 'px)');
-      const flap = Math.min(11, Math.max(0, Math.floor((time - RIDE - .15) / .6 * 12)));                               // the ramp folds down once the hoist has stopped
       ramp.firstElementChild.style.transform = 'translateY(' + -flap / 12 * 100 + '%)';
       ramp.style.transform = 'translateY(' + below * m + 'px)';
       ramp.classList.toggle('up', flap < 11);
       slab.style.opacity = Math.max(0, 1 - below / .3);
-      plate.style.opacity = Math.min(1, Math.max(0, (time - RIDE - .75) / .3));
-      scene.classList.toggle('riding', up < 1);
+      plate.style.opacity = Math.min(part(DOCK + .75, DOCK + 1.05), 1 - part(HOME, HOME + .15));
+      scene.classList.toggle('riding', below > 0);
       scene.style.left = -Math.min(extra, Math.max(0, w / 2 + (x * ALONG + .3) * m - box.offsetWidth / 2)) + 'px';   // narrow screens: the view follows R1
-      const next = pics[Math.floor((x - START) / LUG * K + 1e-6) % K];
-      if (next !== on) { on.style.visibility = 'hidden'; next.style.visibility = 'visible'; on = next; }
-      const now = time < RIDE + WAIT ? 0 : time < TOTAL - .4 ? 1 : 2;
+      const next = (loaded ? r1 : empty).children[Math.floor((x - START) / LUG * K + 1e-6) % K];
+      if (next !== on) { if (on) on.style.visibility = 'hidden'; next.style.visibility = 'visible'; on = next; }
+      const now = time < OUT ? 0 : loaded ? 1 : 2;
       steps.forEach((s, i) => s.classList.toggle('on', i === now));
-      again.hidden = time < TOTAL;
     }
     function frame(stamp){
-      time = Math.min(TOTAL, time + Math.min(.05, (stamp - last) / 1000));
+      time = (time + Math.min(.05, Math.max(0, stamp - last) / 1000)) % TOTAL;
       last = stamp;
       draw();
-      running = seen && time < TOTAL;
+      running = seen && !paused;
       if (running) requestAnimationFrame(frame);
     }
-    const play = () => { if (ready && seen && !running && time < TOTAL) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+    const play = () => { if (ready && seen && !paused && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
 
-    again.addEventListener('click', () => { time = 0; draw(); play(); });
+    button.addEventListener('click', () => { paused = !paused; button.classList.toggle('paused', paused); button.setAttribute('aria-pressed', paused); play(); });
     addEventListener('resize', () => { if (ready) draw(); });
-    new IntersectionObserver(([en]) => {
-      seen = en.intersectionRatio >= .6;                          // out of view: pauses
-      if (!en.isIntersecting && time >= TOTAL) time = 0;           // left the screen after the end: plays again next time
-      if (ready && !en.isIntersecting) draw();
-      play();
-    }, { threshold:[0, .6] }).observe(box);
+    new IntersectionObserver(([en]) => { seen = en.intersectionRatio >= .4; play(); }, { threshold:[0, .4] }).observe(box);      // out of view: waits
     whenNear(box, () => {
-      for (let k = 1; k < K; k++) { const im = new Image(); im.alt = ''; im.src = 'img/hoist/r' + k + '.webp'; r1.append(im); }
+      const more = (parent, name) => { const im = new Image(); im.alt = ''; im.src = 'img/hoist/' + name + '.webp'; parent.append(im); return im; };
+      for (let k = 1; k < K; k++) more(r1, 'r' + k);
+      empty.classList.add('empty');
+      r1.after(empty);
+      for (let k = 0; k < K; k++) more(empty, 'e' + k);
+      shadow1.forEach(s => { const c = s.cloneNode(); c.src = 'img/hoist/shadow-empty.webp'; c.classList.add('empty'); s.after(c); });
       const all = [...box.querySelectorAll('img')];
       all.forEach(im => im.loading = 'eager');
-      Promise.all(all.map(im => im.decode().catch(() => {}))).then(() => { ready = true; draw(); play(); });
+      Promise.all(all.map(im => im.decode().catch(() => {}))).then(() => {
+        [r1, empty].forEach(set => [...set.children].forEach(im => im.style.visibility = 'hidden'));
+        ready = true; button.hidden = false; draw(); play();
+      });
     });
   })();
 
