@@ -179,7 +179,7 @@
   .walk-in .walk-r1, .walk-in .walk-shadow { left:30.576%; top:24.281%; width:50%; transform:translate(-39.05%, -4.55%); }    /* R1 halfway out of the hoist, for a still page */
   .walk-r1 { z-index:1; }
   .walk-r1 img { width:100%; }
-  .walk-r1 img + img { position:absolute; inset:0; visibility:hidden; }
+  .walk-tracks { position:absolute; left:17.2727%; top:52.0860%; width:40%; aspect-ratio:440/196; overflow:hidden; }          /* 12 pictures of the tracks and wheels */
   .walk-pause { position:absolute; right:14px; bottom:14px; z-index:6; width:44px; height:44px; padding:11px; border:0; border-radius:50%; background:#fff; color:var(--navy); cursor:pointer; }
   .walk-pause[hidden], .walk-pause .tri, .walk-pause.paused .bars { display:none; }
   .walk-pause.paused .tri { display:block; fill:currentColor; }
@@ -404,7 +404,7 @@
           <div class="walk-out">
             <div class="walk-ramp"><img src="img/hoist/ramp.webp" alt="" width="344" height="3708" loading="lazy"></div>
             <div class="walk-plate"><img class="walk-shadow" src="img/hoist/shadow.webp" alt="" width="550" height="396" loading="lazy"></div>
-            <div class="walk-r1"><img src="img/hoist/r0.webp" alt="" width="1100" height="791" loading="lazy"></div>
+            <div class="walk-r1"><img src="img/hoist/loaded.webp" alt="" width="1100" height="791" loading="lazy"><div class="walk-tracks"><img src="img/hoist/loaded-tracks.webp" alt="" width="440" height="2424" loading="lazy"></div></div>
           </div>
           <div class="walk-cut"><div class="walk-lift"><img class="walk-cage" src="img/hoist/cage-front.webp" alt="" width="825" height="1100" loading="lazy"></div></div>
         </div>
@@ -872,15 +872,15 @@ const INTEREST_FORM = {
   const whenNear = (el, run) => new IntersectionObserver(([en], io) => { if (en.isIntersecting) { io.disconnect(); run(); } }, { rootMargin:'900px 0px' }).observe(el);
 
   /* hoist scene: loops by itself while it is in view. R1 rides the hoist up with bricks, drives off to the right, comes back empty and rides down.
-     Six pictures cover one lug of the track, then repeat; there is one set with the load and one without. */
+     Twelve pictures cover two lugs of the track (two teeth of the sprocket, one hole of the idler), then repeat. */
   if (!still) (() => {
     const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), button = document.getElementById('walk-pause');
-    const r1 = box.querySelector('.walk-r1'), empty = r1.cloneNode(false), steps = document.querySelectorAll('.steps li'), lift = box.querySelectorAll('.walk-lift');
+    const r1 = box.querySelector('.walk-r1'), empty = r1.cloneNode(true), steps = document.querySelectorAll('.steps li'), lift = box.querySelectorAll('.walk-lift');
     const ramp = box.querySelector('.walk-ramp'), plate = box.querySelector('.walk-plate'), slab = box.querySelector('.walk-slab'), shadow1 = box.querySelectorAll('.walk-shadow');
-    const START = -2.5, END = 4.1, RISE = 2.9, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 6;     // metres, from the render script
+    const START = -2.5, END = 4.1, RISE = 2.9, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 12;     // metres, from the render script
     // when each part of the round trip begins, in seconds
     const DOCK = 3.4, OUT = 4.5, AWAY = 13, BACK = 13.7, HOME = 20.2, SINK = 21.2, GONE = 24.2, TOTAL = 24.4, FLAP = .6;
-    let on = null, time = 1, last = 0, seen = false, running = false, ready = false, paused = false;
+    let time = 1, last = 0, seen = false, running = false, ready = false, paused = false;
 
     const part = (from, to) => Math.min(1, Math.max(0, (time - from) / (to - from)));
     const glide = (p, soft) => (p < soft ? p * p / 2 / soft : p > 1 - soft ? 1 - soft - (1 - p) * (1 - p) / 2 / soft : p - soft / 2) / (1 - soft);   // gentle start and stop
@@ -901,8 +901,10 @@ const INTEREST_FORM = {
       plate.style.opacity = Math.min(part(DOCK + .75, DOCK + 1.05), 1 - part(HOME, HOME + .15));
       scene.classList.toggle('riding', below > 0);
       scene.style.left = -Math.min(extra, Math.max(0, w / 2 + (x * ALONG + .3) * m - box.offsetWidth / 2)) + 'px';   // narrow screens: the view follows R1
-      const next = (loaded ? r1 : empty).children[Math.floor((x - START) / LUG * K + 1e-6) % K];
-      if (next !== on) { if (on) on.style.visibility = 'hidden'; next.style.visibility = 'visible'; on = next; }
+      r1.style.visibility = loaded ? 'visible' : 'hidden';
+      empty.style.visibility = loaded ? 'hidden' : 'visible';
+      const pic = Math.floor((x - START) / (2 * LUG) * K + 1e-6) % K;
+      (loaded ? r1 : empty).querySelector('.walk-tracks img').style.transform = 'translateY(' + -pic / K * 100 + '%)';
       const now = time < OUT ? 0 : loaded ? 1 : 2;
       steps.forEach((s, i) => s.classList.toggle('on', i === now));
     }
@@ -919,16 +921,13 @@ const INTEREST_FORM = {
     addEventListener('resize', () => { if (ready) draw(); });
     new IntersectionObserver(([en]) => { seen = en.intersectionRatio >= .4; play(); }, { threshold:[0, .4] }).observe(box);      // out of view: waits
     whenNear(box, () => {
-      const more = (parent, name) => { const im = new Image(); im.alt = ''; im.src = 'img/hoist/' + name + '.webp'; parent.append(im); return im; };
-      for (let k = 1; k < K; k++) more(r1, 'r' + k);
       empty.classList.add('empty');
+      empty.querySelectorAll('img').forEach(im => im.src = im.getAttribute('src').replace('loaded', 'empty'));
       r1.after(empty);
-      for (let k = 0; k < K; k++) more(empty, 'e' + k);
       shadow1.forEach(s => { const c = s.cloneNode(); c.src = 'img/hoist/shadow-empty.webp'; c.classList.add('empty'); s.after(c); });
       const all = [...box.querySelectorAll('img')];
       all.forEach(im => im.loading = 'eager');
       Promise.all(all.map(im => im.decode().catch(() => {}))).then(() => {
-        [r1, empty].forEach(set => [...set.children].forEach(im => im.style.visibility = 'hidden'));
         ready = true; button.hidden = false; draw(); play();
       });
     });
