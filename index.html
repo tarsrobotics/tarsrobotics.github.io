@@ -162,8 +162,13 @@
   /* hoist scene: a wide still with R1 as its own picture, slid across it */
   .walk { position:relative; overflow:hidden; border-radius:22px; margin-top:28px; aspect-ratio:2.4; background:#c9d3da; --x:0; }
   .walk-in { position:absolute; top:0; left:0; width:100%; height:100%; }
-  .walk-bg { width:100%; height:100%; display:block; max-width:none; }
-  .walk-r1 { position:absolute; left:30.576%; top:24.281%; width:50%; }          /* where R1 stands at x = 0 in the render */
+  .walk-bg { inset:0; width:100%; height:100%; display:block; max-width:none; }
+  .walk-in > * { position:absolute; }
+  .walk-build { inset:0; width:100%; height:100%; max-width:none; z-index:1; }
+  .walk-cage { left:-7.461%; top:-21.286%; width:37.5%; max-width:none; z-index:2; }                       /* the hoist cage at this floor */
+  .walk-r1 { left:30.576%; top:24.281%; width:50%; z-index:3; transform:translate(-39.05%, -4.55%); }      /* R1 halfway out of the hoist, for a still page */
+  .walk-front { z-index:4; }
+  .walk-in.riding .walk-build { z-index:5; }                                      /* below this floor, the hoist is behind the slab */
   .walk-r1 img { display:block; width:100%; max-width:none; }
   .walk-r1 img + img { position:absolute; inset:0; visibility:hidden; }
   .steps { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
@@ -371,18 +376,21 @@
 
   <section class="problem">
     <div class="wrap">
-      <h2 data-en="The hoist lifts it. People still push it.">ลิฟต์ส่งของขึ้นมาแล้ว แต่คนยังต้องเข็นต่อ</h2>
-      <p class="sub" data-en="On Thai construction sites, a hoist brings material up to each floor. From there, workers push it across on hand trolleys.">ในไซต์ก่อสร้างไทย ลิฟต์ส่งวัสดุขึ้นมาถึงแต่ละชั้นได้ แต่จากหน้าลิฟต์ไปถึงจุดใช้งาน คนงานยังต้องใช้รถเข็น</p>
-      <div class="walk" id="walk" role="img" aria-label="ภาพ Render: R1 บรรทุกปูนถุงจากลิฟต์ก่อสร้างไปยังจุดใช้งาน" data-en-aria-label="Render: R1 carries cement bags from the construction hoist to the work point">
+      <h2 data-en="R1 rides the hoist with its load">R1 ขึ้นลิฟต์ไปพร้อมของ</h2>
+      <p class="sub" data-en="Load it once on the ground. R1 is 75&nbsp;cm wide and weighs about 1.4&nbsp;tons fully loaded, so it can share the site hoist and drive out by itself.">ขนของขึ้น R1 ครั้งเดียวที่ชั้นล่าง ด้วยความกว้าง 75&nbsp;ซม. และน้ำหนักรวมของเต็มพิกัดราว 1.4&nbsp;ตัน R1 จึงขึ้นลิฟต์ก่อสร้างไปกับของ แล้วขับออกไปได้เลย</p>
+      <div class="walk" id="walk" role="img" aria-label="ภาพ Render: R1 บรรทุกปูนถุงขึ้นลิฟต์ก่อสร้าง แล้วขับออกไปยังจุดใช้งาน" data-en-aria-label="Render: R1 rides a construction hoist with a load of cement bags, then drives out to the work point">
         <div class="walk-in">
-          <img class="walk-bg" src="img/hoist/scene.jpg" alt="" width="2200" height="917" loading="lazy">
+          <img class="walk-bg" src="img/hoist/sky.jpg" alt="" width="2200" height="917" loading="lazy">
+          <img class="walk-build" src="img/hoist/building.webp" alt="" width="2200" height="917" loading="lazy">
+          <img class="walk-cage" src="img/hoist/cage-back.webp" alt="" width="825" height="1100" loading="lazy">
           <div class="walk-r1"><img src="img/hoist/r0.webp" alt="" width="1100" height="791" loading="lazy"></div>
+          <img class="walk-cage walk-front" src="img/hoist/cage-front.webp" alt="" width="825" height="1100" loading="lazy">
         </div>
       </div>
       <ol class="steps">
-        <li><b data-en="The hoist brings it up">ลิฟต์ส่งของขึ้นมา</b><span data-en="To each floor, same as today.">ถึงแต่ละชั้นเหมือนเดิม</span></li>
-        <li><b data-en="R1 takes it from there">R1 ขนต่อ</b><span data-en="Up to one ton in a single trip.">เที่ยวเดียวได้ถึง 1 ตัน</span></li>
-        <li><b data-en="Workers get on with the job">ช่างทำงานต่อได้เลย</b><span data-en="Material arrives where it's needed.">ของมาถึงจุดใช้งาน ไม่ต้องเข็นเอง</span></li>
+        <li><b data-en="Ride up together">ขึ้นไปพร้อมกัน</b><span data-en="R1 and its load share the hoist.">R1 กับของขึ้นลิฟต์เที่ยวเดียวกัน</span></li>
+        <li><b data-en="Drive straight out">ขับออกจากลิฟต์ได้เลย</b><span data-en="No unloading onto hand trolleys.">ไม่ต้องขนของลงใส่รถเข็น</span></li>
+        <li><b data-en="Reach the work point">ถึงจุดใช้งาน</b><span data-en="Up to one ton in a single trip.">เที่ยวเดียวได้ถึง 1 ตัน</span></li>
       </ol>
     </div>
   </section>
@@ -818,11 +826,11 @@ const INTEREST_FORM = {
 
   /* pictures that move with the scroll: 0 when the picture comes up into view, 1 a little above mid-screen */
   const still = reduce || !('IntersectionObserver' in window);
-  function scrub(el, draw){
+  function scrub(el, draw, seen = .75, past = 0){      // seen: share of the picture in view at the start; past: share of its height to go on for at the end
     let room = innerHeight, wide = innerWidth, shown = 0, running = false;
     const target = () => {
       const b = el.getBoundingClientRect(), head = document.querySelector('header').offsetHeight;
-      const from = Math.min(room * .68, room - b.height * .75), to = Math.min(from - 200, Math.max(head + 16, (room - b.height) / 2 - room * .15));
+      const from = Math.min(room * .68, room - b.height * seen), to = Math.min(from - 200, Math.max(head + 16, (room - b.height) / 2 - room * .15) - b.height * past);
       return Math.min(1, Math.max(0, (from - b.top) / (from - to)));
     };
     const step = () => {
@@ -840,23 +848,25 @@ const INTEREST_FORM = {
   }
   const whenNear = (el, run) => new IntersectionObserver(([en], io) => { if (en.isIntersecting) { io.disconnect(); run(); } }, { rootMargin:'900px 0px' }).observe(el);
 
-  /* hoist scene: R1 drives from the hoist to the work point. Six pictures cover one lug of the track, then repeat. */
+  /* hoist scene: R1 rides the hoist up to this floor, then drives to the work point. Six pictures cover one lug of the track, then repeat. */
   if (!still) (() => {
-    const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), r1 = box.querySelector('.walk-r1'), steps = document.querySelectorAll('.steps li');
-    const START = -1.05, END = .95, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 6;    // metres, from the render script
+    const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), r1 = box.querySelector('.walk-r1'), steps = document.querySelectorAll('.steps li'), cage = box.querySelectorAll('.walk-cage');
+    const START = -2.5, END = .95, RIDE = .32, RISE = 1.35, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 6;    // metres, from the render script
     whenNear(box, () => {
       for (let k = 1; k < K; k++) { const im = new Image(); im.alt = ''; im.src = 'img/hoist/r' + k + '.webp'; r1.append(im); }
       const pics = r1.children;
       let on = pics[0];
       scrub(box, p => {
-        const x = START + (END - START) * p, w = scene.offsetWidth, m = w / VIEW, extra = w - box.offsetWidth;
-        r1.style.transform = 'translate(' + x * ALONG * m + 'px,' + x * DOWN * m + 'px)';
-        scene.style.left = -extra * p + 'px';                                  // narrow screens: the view follows R1
+        const up = Math.min(1, p / RIDE), x = START + (END - START) * Math.max(0, (p - RIDE) / (1 - RIDE)), below = RISE * (1 - up) * (1 - up), w = scene.offsetWidth, m = w / VIEW, extra = w - box.offsetWidth;
+        r1.style.transform = 'translate(' + x * ALONG * m + 'px,' + (x * DOWN + below) * m + 'px)';
+        cage.forEach(c => c.style.transform = 'translateY(' + below * m + 'px)');
+        scene.classList.toggle('riding', up < 1);
+        scene.style.left = -Math.min(extra, Math.max(0, w / 2 + (x * ALONG + .3) * m - box.offsetWidth / 2)) + 'px';   // narrow screens: the view follows R1
         const next = pics[Math.floor((x - START) / LUG * K) % K];
         if (next !== on && next.complete && next.naturalWidth) { on.style.visibility = 'hidden'; next.style.visibility = 'visible'; on = next; }
-        const now = p < .12 ? 0 : p < .9 ? 1 : 2;
+        const now = p < RIDE ? 0 : p < .9 ? 1 : 2;
         steps.forEach((s, i) => s.classList.toggle('on', i === now));
-      });
+      }, 1, .3);
     });
   })();
 
