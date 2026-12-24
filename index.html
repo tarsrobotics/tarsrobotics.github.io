@@ -158,10 +158,25 @@
   .cols { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:20px; }
   .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; }
   .card h3 { margin:0 0 6px; color:var(--navy); font-size:19px; }
-  .pi { width:40px; height:40px; padding:8px; border-radius:10px; background:#fdecea; stroke:var(--red); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; margin-bottom:12px; }
   .card p { margin:0; color:var(--muted); }
-  .answer { margin-top:24px; font-size:20px; font-weight:700; color:var(--navy); }
-  .answer span { color:var(--red); }
+  /* hoist scene: a wide still with R1 as its own picture, slid across it */
+  .walk { position:relative; overflow:hidden; border-radius:22px; margin-top:28px; aspect-ratio:2.4; background:#c9d3da; --x:0; }
+  .walk-in { position:absolute; top:0; left:0; width:100%; height:100%; }
+  .walk-bg { width:100%; height:100%; display:block; max-width:none; }
+  .walk-r1 { position:absolute; left:30.576%; top:24.281%; width:50%; }          /* where R1 stands at x = 0 in the render */
+  .walk-r1 img { display:block; width:100%; max-width:none; }
+  .walk-r1 img + img { position:absolute; inset:0; visibility:hidden; }
+  .steps { list-style:none; margin:22px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; counter-reset:s; }
+  .steps li { counter-increment:s; position:relative; padding-left:48px; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; display:grid; place-items:center; font-weight:800; background:#fff; border:1.5px solid #cfd5df; color:var(--navy); transition:background .25s, color .25s, border-color .25s; }
+  .steps li.on::before { background:var(--red); border-color:var(--red); color:#fff; }
+  .steps b { display:block; font-size:19px; color:var(--navy); line-height:1.45; }
+  .steps span { color:var(--muted); }
+  @media (max-width:760px){
+    .walk { aspect-ratio:4/3; }
+    .walk-in { width:180%; left:-40%; }
+    .steps { grid-template-columns:minmax(0,1fr); gap:14px; }
+  }
 
   /* platform */
   .modules { margin:0 0 18px; }
@@ -354,6 +369,24 @@
     </div>
   </section>
 
+  <section class="problem">
+    <div class="wrap">
+      <h2 data-en="The hoist lifts it. People still push it.">ลิฟต์ส่งของขึ้นมาแล้ว แต่คนยังต้องเข็นต่อ</h2>
+      <p class="sub" data-en="On Thai construction sites, a hoist brings material up to each floor. From there, workers push it across on hand trolleys.">ในไซต์ก่อสร้างไทย ลิฟต์ส่งวัสดุขึ้นมาถึงแต่ละชั้นได้ แต่จากหน้าลิฟต์ไปถึงจุดใช้งาน คนงานยังต้องใช้รถเข็น</p>
+      <div class="walk" id="walk" role="img" aria-label="ภาพ Render: R1 บรรทุกปูนถุงจากลิฟต์ก่อสร้างไปยังจุดใช้งาน" data-en-aria-label="Render: R1 carries cement bags from the construction hoist to the work point">
+        <div class="walk-in">
+          <img class="walk-bg" src="img/hoist/scene.jpg" alt="" width="2200" height="917" loading="lazy">
+          <div class="walk-r1"><img src="img/hoist/r0.webp" alt="" width="1100" height="791" loading="lazy"></div>
+        </div>
+      </div>
+      <ol class="steps">
+        <li><b data-en="The hoist brings it up">ลิฟต์ส่งของขึ้นมา</b><span data-en="To each floor, same as today.">ถึงแต่ละชั้นเหมือนเดิม</span></li>
+        <li><b data-en="R1 takes it from there">R1 ขนต่อ</b><span data-en="Up to one ton in a single trip.">เที่ยวเดียวได้ถึง 1 ตัน</span></li>
+        <li><b data-en="Workers get on with the job">ช่างทำงานต่อได้เลย</b><span data-en="Material arrives where it's needed.">ของมาถึงจุดใช้งาน ไม่ต้องเข็นเอง</span></li>
+      </ol>
+    </div>
+  </section>
+
   <!-- ===== Spec showcase ===== -->
   <section class="specs" id="specs">
     <div class="wrap">
@@ -445,19 +478,6 @@
           <tr><th data-en="Target price">ราคาเป้าหมาย</th><td data-en="~300,000 THB">~300,000 บาท</td></tr>
         </table>
       </details>
-    </div>
-  </section>
-
-  <section class="problem">
-    <div class="wrap">
-      <h2 data-en="The hoist lifts it. People still push it.">ลิฟต์ส่งของขึ้นมาแล้ว แต่คนยังต้องเข็นต่อ</h2>
-      <p class="sub" data-en="On Thai construction sites, a hoist brings material up to each floor. From there, workers push it across on hand trolleys.">ในไซต์ก่อสร้างไทย ลิฟต์ส่งวัสดุขึ้นมาถึงแต่ละชั้นได้ แต่จากหน้าลิฟต์ไปถึงจุดใช้งาน คนงานยังต้องใช้รถเข็น</p>
-      <div class="cols">
-        <div class="card"><svg class="pi" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 11l4 4M21 11l-4 4"/></svg><h3 data-en="Workers are hard to find">แรงงานหายาก</h3><p data-en="Sites are short of labour, and each worker costs about 400 THB a day.">หลายไซต์ขาดคนงาน และค่าแรงอยู่ที่ราว 400 บาทต่อคนต่อวัน</p></div>
-        <div class="card"><svg class="pi" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M2 12h20"/><path d="M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg><h3 data-en="Machines are too big">เครื่องจักรใหญ่เกินไป</h3><p data-en="Most carriers and dumpers can't get through the doorways and corridors inside a building.">รถขนของและรถดัมเปอร์ส่วนใหญ่เข้าประตูและทางเดินในอาคารไม่ได้</p></div>
-        <div class="card"><svg class="pi" viewBox="0 0 24 24"><path d="M14 7l3-3 3 3-3 3"/><path d="M17 4v8a5 5 0 0 1-5 5H4"/><path d="M7 14l-3 3 3 3"/></svg><h3 data-en="Robots start from scratch">หุ่นยนต์ต้องเริ่มจากศูนย์</h3><p data-en="Mobile robots in Thailand are usually custom-built, right down to the drive system, so they take a long time and cost a lot.">หุ่นยนต์เคลื่อนที่ในไทยมักต้องสั่งทำใหม่ทั้งตัว แม้แต่ระบบขับเคลื่อน จึงใช้เวลานานและมีราคาสูง</p></div>
-      </div>
-      <p class="answer" data-en="TARS-R1 fits through a doorway and carries <span>1 ton</span>.">TARS-R1 ผ่านประตูได้ และบรรทุกได้ถึง <span>1&nbsp;ตัน</span></p>
     </div>
   </section>
 
@@ -794,22 +814,60 @@ const INTEREST_FORM = {
   new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(([en]) => { atForm = en.isIntersecting; upd(); }, { threshold:0.15 }).observe(sec);
 
-  /* doorway: scrolling plays 32 rendered pictures, from the front view to a dimetric view as R1 drives out */
-  (() => {
-    const N = 32, pic = document.getElementById('door-pic');
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search);
-    if (calm || !('IntersectionObserver' in window) || (navigator.connection && navigator.connection.saveData)) return;   // keep the still picture
-    const frames = [], canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search);
+
+  /* pictures that move with the scroll: 0 when the picture comes up into view, 1 a little above mid-screen */
+  const still = reduce || !('IntersectionObserver' in window);
+  function scrub(el, draw){
+    let room = innerHeight, wide = innerWidth, shown = 0, running = false;
+    const target = () => {
+      const b = el.getBoundingClientRect(), head = document.querySelector('header').offsetHeight;
+      const from = Math.min(room * .68, room - b.height * .75), to = Math.min(from - 200, Math.max(head + 16, (room - b.height) / 2 - room * .15));
+      return Math.min(1, Math.max(0, (from - b.top) / (from - to)));
+    };
+    const step = () => {
+      const to = target();
+      shown += (to - shown) * .2;
+      if (Math.abs(to - shown) < .0007) shown = to;
+      draw(shown);
+      if (shown !== to) requestAnimationFrame(step); else running = false;
+    };
+    const go = () => { if (!running) { running = true; requestAnimationFrame(step); } };
+    addEventListener('scroll', go, { passive:true });
+    addEventListener('resize', () => { if (innerWidth !== wide || innerWidth > 880) { wide = innerWidth; room = innerHeight; } go(); });   // a phone's address bar hiding changes only the height
+    go();
+    return go;
+  }
+  const whenNear = (el, run) => new IntersectionObserver(([en], io) => { if (en.isIntersecting) { io.disconnect(); run(); } }, { rootMargin:'900px 0px' }).observe(el);
+
+  /* hoist scene: R1 drives from the hoist to the work point. Six pictures cover one lug of the track, then repeat. */
+  if (!still) (() => {
+    const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), r1 = box.querySelector('.walk-r1'), steps = document.querySelectorAll('.steps li');
+    const START = -1.05, END = .95, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 6;    // metres, from the render script
+    whenNear(box, () => {
+      for (let k = 1; k < K; k++) { const im = new Image(); im.alt = ''; im.src = 'img/hoist/r' + k + '.webp'; r1.append(im); }
+      const pics = r1.children;
+      let on = pics[0];
+      scrub(box, p => {
+        const x = START + (END - START) * p, w = scene.offsetWidth, m = w / VIEW, extra = w - box.offsetWidth;
+        r1.style.transform = 'translate(' + x * ALONG * m + 'px,' + x * DOWN * m + 'px)';
+        scene.style.left = -extra * p + 'px';                                  // narrow screens: the view follows R1
+        const next = pics[Math.floor((x - START) / LUG * K) % K];
+        if (next !== on && next.complete && next.naturalWidth) { on.style.visibility = 'hidden'; next.style.visibility = 'visible'; on = next; }
+        const now = p < .12 ? 0 : p < .9 ? 1 : 2;
+        steps.forEach((s, i) => s.classList.toggle('on', i === now));
+      });
+    });
+  })();
+
+  /* doorway: 32 rendered pictures, from the front view to a dimetric view as R1 drives out */
+  if (!still && !(navigator.connection && navigator.connection.saveData)) (() => {
+    const N = 32, pic = document.getElementById('door-pic'), frames = [];
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
     canvas.width = 1280; canvas.height = 1024; canvas.setAttribute('aria-hidden', 'true');
-    let room = innerHeight, wide = innerWidth, shown = 0, drawn = null, running = false;
-    /* starts turning when the picture comes up into view and is done a little above mid-screen */
-    function target(){
-      const b = pic.getBoundingClientRect(), head = document.querySelector('header').offsetHeight;
-      const from = room * .68, to = Math.min(from - 200, Math.max(head + 16, (room - b.height) / 2 - room * .15));
-      return Math.min(1, Math.max(0, (from - b.top) / (from - to))) * (N - 1);
-    }
-    function draw(){
-      const want = Math.round(shown);
+    let drawn = null;
+    function draw(p){
+      const want = Math.round(p * (N - 1));
       let best = null;
       for (let d = 0; d < N && !best; d++) best = frames[want - d] || frames[want + d];
       if (!best || best === drawn) return;
@@ -817,32 +875,19 @@ const INTEREST_FORM = {
       ctx.drawImage(best, 0, 0, canvas.width, canvas.height);
       if (!canvas.isConnected) pic.append(canvas);
     }
-    function step(){
-      const to = target();
-      shown += (to - shown) * .2;
-      if (Math.abs(to - shown) < .02) shown = to;
-      draw();
-      if (shown !== to) requestAnimationFrame(step); else running = false;
-    }
-    const go = () => { if (!running) { running = true; requestAnimationFrame(step); } };
-    new IntersectionObserver(([en], io) => {
-      if (!en.isIntersecting) return;
-      io.disconnect();
-      const order = [...Array(N).keys()].sort((a, b) => (a % 8 ? a % 4 ? a % 2 ? 3 : 2 : 1 : 0) - (b % 8 ? b % 4 ? b % 2 ? 3 : 2 : 1 : 0));   // every 8th first, then fill in
-      order.unshift(N - 1);
-      new Set(order).forEach(i => {
+    whenNear(pic, () => {
+      const go = scrub(pic, draw);
+      const order = [0, N - 1];
+      for (const gap of [8, 4, 2, 1]) for (let i = 0; i < N; i += gap) if (!order.includes(i)) order.push(i);     // every 8th first, then fill in
+      order.forEach(i => {
         const im = new Image();
-        im.onload = () => { frames[i] = im; if (Math.abs(i - shown) < 8) { drawn = null; go(); } };
+        im.onload = () => { frames[i] = im; go(); };
         im.src = 'img/doorway/' + String(i).padStart(2, '0') + '.webp';
       });
-      addEventListener('scroll', go, { passive:true });
-      go();
-    }, { rootMargin:'900px 0px' }).observe(pic);
-    addEventListener('resize', () => { if (innerWidth !== wide || innerWidth > 880) { wide = innerWidth; room = innerHeight; go(); } });   // not when a phone's address bar hides
+    });
   })();
 
   /* count-up numbers in the spec section */
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search);
   const fmt = (v, el) => {
     const dec = +(el.dataset.dec||0);
     let s = v.toFixed(dec);
