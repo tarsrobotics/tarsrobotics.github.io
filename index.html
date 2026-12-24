@@ -112,6 +112,13 @@
   .door h3 { font-size:26px; margin:0 0 8px; }
   .door p { color:#cdd4e3; margin:0 0 6px; }
   .door img { width:100%; height:auto; display:block; border-radius:16px; }
+  .door-pic { position:relative; }
+  .door-pic canvas { position:absolute; inset:0; width:100%; height:100%; border-radius:16px; }
+  /* the card stays in place for most of a screen of scrolling while the view turns */
+  .door-track { margin-top:18px; }
+  .door-track .door { margin-top:0; }
+  .door-track.pin::after { content:''; display:block; height:80vh; }
+  .door-track.pin .door { position:sticky; top:var(--pin-top, 0); }
   .door .small { font-size:13px; color:#8e9ab3; }
 
   details.full { margin-top:18px; background:#13284f; border-radius:22px; }
@@ -339,11 +346,10 @@
             <label class="chip"><input type="radio" name="r1-module" value="long"><span data-en="Long-material carrier">ขนวัสดุยาว</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="light"><span data-en="Lighting tower">เสาไฟส่องสว่าง</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="bin"><span data-en="Material bin">กระบะวัสดุ</span></label>
-            <label class="chip"><input type="radio" name="r1-module" value="custom"><span data-en="Your module">Module ของคุณ</span></label>
           </div>
         </fieldset>
         <div class="module-info" aria-live="polite"><h3 id="module-name"></h3><p id="module-text"></p></div>
-        <a class="btn btn-red" id="module-cta" href="#interest" data-open-interest></a>
+        <a class="btn btn-red" id="module-cta" href="#interest" data-open-interest data-topic="Building a module" data-en="I have an idea">ฉันมีไอเดีย</a>
         <p class="module-note" data-en="Modules are still concepts. Let's design yours together.">Module ยังเป็น Concept มาออกแบบร่วมกัน</p>
       </div>
       <div class="viewer" id="viewer">
@@ -416,6 +422,7 @@
         <p data-en="One robot can do the hauling of 2–3 workers and pay for itself in about 1.5&nbsp;years.">หุ่นยนต์หนึ่งตัวขนของแทนคนงานได้ 2–3 คน และคืนทุนในราว&nbsp;1.5&nbsp;ปี</p>
         <a class="btn btn-red" href="#interest" data-open-interest data-en="I'm interested">สนใจ R1</a>
       </div>
+      <div class="door-track" id="door-track">
       <div class="door">
         <div>
           <h3 data-en="One ton through a doorway">ขนหนึ่งตันผ่านประตูได้</h3>
@@ -423,7 +430,8 @@
           <p class="small" data-en="Rendered to scale from the real R1 design, with 20 cement bags of 50&nbsp;kg each, in an 80&nbsp;cm doorway.">ภาพ Render จากแบบจริงของ R1 ตามสัดส่วนจริง บรรทุกปูน 20 ถุง ถุงละ 50&nbsp;กก. ประตูกว้าง 80&nbsp;ซม.</p>
         </div>
         <!-- a render of the CAD model, 190 cm wide at the opening -->
-        <img src="img/doorway-r1.jpg" alt="มุมมองด้านหน้า หุ่นยนต์กว้าง 75 ซม. บรรทุกปูน 20 ถุง ถุงละ 50 กก. ผ่านช่องประตู 80 ซม." data-en-alt="Front view: the 75 cm wide robot carrying 20 cement bags of 50 kg through an 80 cm doorway" width="1120" height="896" loading="lazy">
+        <div class="door-pic" id="door-pic"><img src="img/doorway-r1.jpg" alt="มุมมองด้านหน้า หุ่นยนต์กว้าง 75 ซม. บรรทุกปูน 20 ถุง ถุงละ 50 กก. ผ่านช่องประตู 80 ซม." data-en-alt="Front view: the 75 cm wide robot carrying 20 cement bags of 50 kg through an 80 cm doorway" width="1280" height="1024" loading="lazy"></div>
+      </div>
       </div>
 
       <details class="full">
@@ -585,7 +593,7 @@ const SITE = {
   // 3D files (.glb), e.g. "models/r1-crane.glb". Outer shell only: anyone can download them.
   // A module left blank shows R1 on its own.
   STUDIO: "models/studio.hdr",
-  MODELS: { bare:"models/r1.glb", crane:"", panel:"", long:"", light:"", bin:"", custom:"" }
+  MODELS: { bare:"models/r1.glb", crane:"", panel:"", long:"", light:"", bin:"" }
 };
 
 /* ---- Language: the page is written in Thai, English sits next to it in data-en. ---- */
@@ -734,8 +742,7 @@ const INTEREST_FORM = {
     panel:{ th:['ขนแผ่นวัสดุ', 'แร็กสำหรับขนกระจกและแผ่นวัสดุต่าง ๆ'], en:['Panel carrier', 'A rack that carries glass and other panels.'] },
     long:{ th:['ขนวัสดุยาว', 'สำหรับขนท่อ เหล็กเส้น ไม้ซุง และโครงเหล็ก'], en:['Long-material carrier', 'Carries pipes, rebar, logs and steel frames.'] },
     light:{ th:['เสาไฟส่องสว่าง', 'ให้แสงสว่างสำหรับงานกลางคืน ขับไปจอดตรงจุดที่ต้องการได้เลย'], en:['Lighting tower', 'Lights up night work. Drive it to where you need it.'] },
-    bin:{ th:['กระบะวัสดุ', 'กระบะสำหรับขนปูน ทราย และหิน'], en:['Material bin', 'Carries cement, sand and stone.'] },
-    custom:{ th:['Module ของคุณ', 'R1 มี Mounting Deck ปลั๊กไฟ และ CAN bus แบบเปิด พร้อมรับ Module ที่ทำขึ้นสำหรับงานของคุณ บอกเราได้เลยว่าอยากให้ทำอะไร'], en:['Your module', 'R1 has a mounting deck, a power outlet and an open CAN bus, ready for a module built for your job. Tell us what you need.'] }
+    bin:{ th:['กระบะวัสดุ', 'กระบะสำหรับขนปูน ทราย และหิน'], en:['Material bin', 'Carries cement, sand and stone.'] }
   };
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
@@ -767,12 +774,9 @@ const INTEREST_FORM = {
   function showModule(){
     const key = document.querySelector('input[name=r1-module]:checked').value;
     const [name, text] = t(MODULES[key].th, MODULES[key].en);
-    const real = key !== 'bare' && key !== 'custom';
     document.getElementById('module-name').textContent = name;
     document.getElementById('module-text').textContent = text;
-    cta.textContent = key === 'bare' ? t('สนใจ R1', "I'm interested") : real ? t('อยากได้แบบนี้', 'I want this one') : t('คุยกับเราเรื่อง Module', 'Talk to us about a module');
-    if (key === 'bare') cta.removeAttribute('data-topic'); else cta.setAttribute('data-topic', 'Building a module');
-    cta.setAttribute('data-module', real ? name : '');
+    cta.setAttribute('data-module', key === 'bare' ? '' : name);
     if (mv) mv.setAttribute('alt', 'TARS-R1: ' + name);
     return key;
   }
@@ -796,6 +800,63 @@ const INTEREST_FORM = {
   const upd = () => fl.classList.toggle('show', pastHero && !atForm);
   new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).observe(hero);
   new IntersectionObserver(([en]) => { atForm = en.isIntersecting; upd(); }, { threshold:0.15 }).observe(sec);
+
+  /* doorway: scrolling plays 32 rendered pictures, from the front view to a dimetric view as R1 drives out */
+  (() => {
+    const N = 32, track_ = document.getElementById('door-track'), card = track_.querySelector('.door'), pic = document.getElementById('door-pic');
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search);
+    if (calm || !('IntersectionObserver' in window) || (navigator.connection && navigator.connection.saveData)) return;   // keep the still picture
+    const frames = [], canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+    canvas.width = 1280; canvas.height = 1024; canvas.setAttribute('aria-hidden', 'true');
+    let pinTop = 0, wide = 0, room = 0, shown = 0, drawn = null, running = false;
+    function layout(){
+      wide = innerWidth; room = innerHeight;
+      const head = document.querySelector('header').offsetHeight, free = room - head - card.offsetHeight;
+      pinTop = head + free / 2;
+      track_.classList.toggle('pin', free >= 0);
+      track_.style.setProperty('--pin-top', pinTop + 'px');
+    }
+    function target(){
+      let p;
+      if (track_.classList.contains('pin')) p = (pinTop - track_.getBoundingClientRect().top + room * .08) / (room * .78);
+      else { const b = pic.getBoundingClientRect(); p = (room * .8 - b.top) / (room * .3 + b.height / 2); }   // card taller than the screen
+      return Math.min(1, Math.max(0, p)) * (N - 1);
+    }
+    function draw(){
+      const want = Math.round(shown);
+      let best = null;
+      for (let d = 0; d < N && !best; d++) best = frames[want - d] || frames[want + d];
+      if (!best || best === drawn) return;
+      drawn = best;
+      ctx.drawImage(best, 0, 0, canvas.width, canvas.height);
+      if (!canvas.isConnected) pic.append(canvas);
+    }
+    function step(){
+      const to = target();
+      shown += (to - shown) * .2;
+      if (Math.abs(to - shown) < .02) shown = to;
+      draw();
+      if (shown !== to) requestAnimationFrame(step); else running = false;
+    }
+    const go = () => { if (!running) { running = true; requestAnimationFrame(step); } };
+    new IntersectionObserver(([en], io) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      const order = [...Array(N).keys()].sort((a, b) => (a % 8 ? a % 4 ? a % 2 ? 3 : 2 : 1 : 0) - (b % 8 ? b % 4 ? b % 2 ? 3 : 2 : 1 : 0));   // every 8th first, then fill in
+      order.unshift(N - 1);
+      new Set(order).forEach(i => {
+        const im = new Image();
+        im.onload = () => { frames[i] = im; if (Math.abs(i - shown) < 8) { drawn = null; go(); } };
+        im.src = 'img/doorway/' + String(i).padStart(2, '0') + '.webp';
+      });
+      addEventListener('scroll', go, { passive:true });
+      go();
+    }, { rootMargin:'900px 0px' }).observe(pic);
+    layout();
+    if (document.fonts) document.fonts.ready.then(layout);
+    I18N.onChange(layout);
+    addEventListener('resize', () => { if (innerWidth !== wide || innerWidth > 880) { layout(); go(); } });   // not when a phone's address bar hides
+  })();
 
   /* count-up numbers in the spec section */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search);
