@@ -227,6 +227,22 @@
   .value { background:var(--soft); }
   .value .card b { display:block; font-size:clamp(26px, 2.8vw, 32px); color:var(--red); line-height:1.15; margin-bottom:4px; }
 
+  .sub:has(+ .swap) { margin-bottom:6px; }
+  .swap { font-weight:600; color:var(--navy); }
+  .nw { white-space:nowrap; }
+  /* towing picture, and the steps towards automatic navigation */
+  .tow-pic { display:block; width:100%; height:auto; aspect-ratio:2000/909; object-fit:cover; border-radius:22px; margin-top:28px; }
+  .stages { list-style:none; margin:28px 0 0; padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; }
+  .stages li { border:1px solid var(--line); border-radius:18px; padding:22px; }
+  .stages em { display:inline-block; font-style:normal; font-size:14px; font-weight:700; color:var(--navy); background:var(--soft); border-radius:999px; padding:4px 12px; margin-bottom:12px; }
+  .stages li.first em { background:var(--navy); color:#fff; }
+  .stages b { display:block; font-size:19px; color:var(--navy); line-height:1.45; }
+  .stages span { color:var(--muted); }
+  @media (max-width:760px){
+    .tow-pic { aspect-ratio:3/2; object-position:78% 50%; }
+    .stages { grid-template-columns:minmax(0,1fr); gap:14px; }
+  }
+
   /* timeline */
   .timeline ol { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(5,1fr); position:relative; }
   .timeline ol::before { content:""; position:absolute; left:0; right:0; top:11px; height:4px; background:var(--line); }
@@ -366,6 +382,7 @@
       <div>
         <h2 data-en="One platform, many jobs">แพลตฟอร์มเดียว ทำได้หลายงาน</h2>
         <p class="sub" data-en="Use R1 as a carrier, or add a module to give it a new job. Pick one to see what it does.">ใช้ R1 ขนของก็ได้ หรือติด Module เพื่อให้ทำงานอื่นก็ได้ ลองเลือกดูว่าแต่ละ Module ทำอะไรได้บ้าง</p>
+      <p class="sub swap" data-en="Remove eight M12 screws to swap the module.">ถอดสกรู M12 8 ตัว ก็เปลี่ยน Module ได้</p>
         <fieldset class="modules">
           <legend data-en="Choose a module">เลือก Module</legend>
           <div class="chipset">
@@ -391,7 +408,7 @@
   <section class="problem">
     <div class="wrap">
       <h2 data-en="R1 rides the hoist with its load">R1 ขึ้นลิฟต์ไปพร้อมของ</h2>
-      <p class="sub" data-en="Load it once on the ground. R1 is 75&nbsp;cm wide and weighs about 1.4&nbsp;tons fully loaded, so it can share the site hoist and drive out by itself.">ขนของขึ้น R1 ครั้งเดียวที่ชั้นล่าง ด้วยความกว้าง 75&nbsp;ซม. และน้ำหนักรวมของเต็มพิกัดราว 1.4&nbsp;ตัน R1 จึงขึ้นลิฟต์ก่อสร้างไปกับของ แล้วขับออกไปได้เลย</p>
+      <p class="sub" data-en="Load it once on the ground. R1 is 75&nbsp;cm wide and weighs about 1.4&nbsp;tons fully loaded, so it can share the site hoist and drive straight out.">ขนของขึ้น R1 ครั้งเดียวที่ชั้นล่าง ด้วยความกว้าง 75&nbsp;ซม. และน้ำหนักรวมของเต็มพิกัดราว 1.4&nbsp;ตัน R1 จึงขึ้นลิฟต์ก่อสร้างไปกับของ แล้วขับออกไปได้เลย</p>
       <div class="walk" id="walk" role="group" aria-label="ภาพ Render: R1 บรรทุกอิฐขึ้นลิฟต์ก่อสร้าง ขับไปส่งที่จุดใช้งาน แล้วกลับมาตัวเปล่า" data-en-aria-label="Render: R1 rides a construction hoist with a load of bricks, drives out to the work point, then comes back empty">
         <div class="walk-in">
           <img class="walk-bg" src="img/hoist/sky.jpg" alt="" width="2200" height="917" loading="lazy">
@@ -415,6 +432,15 @@
         <li><b data-en="Drive to the work point">ขับไปถึงจุดใช้งาน</b><span data-en="Up to one ton per trip, with no hand trolleys.">เที่ยวละไม่เกิน 1 ตัน ไม่ต้องใช้รถเข็น</span></li>
         <li><b data-en="Come back for the next load">กลับไปรับของรอบต่อไป</b><span data-en="R1 returns empty and rides back down.">R1 ขับกลับมาตัวเปล่า แล้วลงลิฟต์ไปรับของ</span></li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ===== Towing ===== -->
+  <section class="tow">
+    <div class="wrap">
+      <h2 data-en="It can tow, too">ลากพ่วงได้ด้วย</h2>
+      <p class="sub" data-en="Fit a pintle hook or another type of hook, front or rear, to pull a trailer or site equipment.">ติด Pintle Hook หรือ Hook แบบอื่นได้ทั้งด้านหน้าและด้านหลัง ใช้ลาก Trailer หรืออุปกรณ์ในไซต์</p>
+      <img class="tow-pic" src="img/tow.jpg" width="2000" height="909" loading="lazy" alt="ภาพ Render: R1 บรรทุกอิฐและลาก Trailer ที่บรรทุกท่อเหล็ก" data-en-alt="Render: R1 carries bricks and pulls a trailer loaded with steel pipes">
     </div>
   </section>
 
@@ -506,6 +532,7 @@
           <tr><th data-en="Tracks">Track</th><td data-en="180 mm wide rubber tracks">Rubber Track กว้าง 180 มม.</td></tr>
           <tr><th data-en="Control">Control</th><td data-en="Remote control by cable or 2.4 GHz radio. Stops by itself if the signal is lost.">Remote แบบสายหรือวิทยุ 2.4 GHz หุ่นยนต์หยุดเองเมื่อสัญญาณขาด</td></tr>
           <tr><th data-en="Module interface">Module Interface</th><td data-en="Mounting deck, CAN bus, onboard charger, and an AC inverter to power modules and tools">Mounting Deck, CAN bus, Charger ในตัว และ Inverter จ่ายไฟ AC ให้ Module และเครื่องมือ</td></tr>
+          <tr><th data-en="Towing">ลากพ่วง</th><td data-en="Hook mounts at the front and rear">มีจุดติด Hook ทั้งด้านหน้าและด้านหลัง</td></tr>
           <tr><th data-en="Target price">ราคาเป้าหมาย</th><td data-en="~300,000 THB">~300,000 บาท</td></tr>
         </table>
       </details>
@@ -544,6 +571,18 @@
     </div>
   </section>
 
+  <!-- ===== Automatic navigation (planned) ===== -->
+  <section class="next">
+    <div class="wrap">
+      <h2 data-en="Remote control today. Automatic navigation next."><span class="nw">วันนี้ใช้ Remote</span> <span class="nw">ก้าวต่อไป</span>คือ<span class="nw">นำทางอัตโนมัติ</span></h2>
+      <ol class="stages">
+        <li class="first"><em data-en="First prototype">Prototype ตัวแรก</em><b data-en="Remote control">ควบคุมด้วย Remote</b><span data-en="A person drives R1 by cable or 2.4 GHz radio.">คนควบคุม R1 ผ่านสายหรือวิทยุ 2.4 GHz</span></li>
+        <li><em data-en="Future">อนาคต</em><b data-en="Follows a worker">ตามคนงาน</b><span data-en="R1 follows the person in front, so nobody has to steer it.">R1 เคลื่อนที่ตามคนที่เดินนำ โดยไม่ต้องมีคนบังคับ</span></li>
+        <li><em data-en="Future">อนาคต</em><b data-en="Drives a set route">ขับตามเส้นทางที่กำหนด</b><span data-en="R1 goes back and forth between pick-up and drop-off on its own.">R1 วิ่งไปกลับระหว่างจุดรับและจุดส่งของได้เอง</span></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="timeline" id="roadmap">
     <div class="wrap">
       <h2 data-en="Roadmap">Roadmap</h2>
@@ -553,7 +592,7 @@
         <li class="now"><time data-en="8–9 JAN 2027">8–9 ม.ค. 2570</time><span data-en="Meet us at FIBO Open House">พบเราที่ FIBO Open House</span></li>
         <li><time data-en="MAR 2027">มี.ค. 2570</time><span data-en="First prototype">Prototype ตัวแรก</span></li>
         <li><time data-en="Q1 2028">ไตรมาส 1 ปี 2571</time><span data-en="Ready for sale">พร้อมจำหน่าย</span></li>
-        <li><time data-en="FUTURE">อนาคต</time><span data-en="Automation">Automation</span></li>
+        <li><time data-en="FUTURE">อนาคต</time><span data-en="Automatic navigation">ระบบนำทางอัตโนมัติ</span></li>
       </ol>
     </div>
   </section>
