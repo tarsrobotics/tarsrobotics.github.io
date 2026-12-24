@@ -111,7 +111,7 @@
   @media (max-width:880px){ .door { grid-template-columns:minmax(0,1fr); } }
   .door h3 { font-size:26px; margin:0 0 8px; }
   .door p { color:#cdd4e3; margin:0 0 6px; }
-  .door svg { width:100%; height:auto; }
+  .door svg { width:100%; height:auto; display:block; border-radius:16px; }
   .door .small { font-size:13px; color:#8e9ab3; }
 
   details.full { margin-top:18px; background:#13284f; border-radius:22px; }
@@ -420,37 +420,26 @@
         <div>
           <h3 data-en="1 ton, through a doorway">หนึ่งตัน ผ่านประตูได้</h3>
           <p data-en="At 75&nbsp;cm wide, R1 drives through a standard door and down corridors, where dumpers and forklifts can't go.">ด้วยความกว้าง 75&nbsp;ซม. R1 ผ่านประตูมาตรฐานและทางเดินในอาคารได้ ในจุดที่รถดัมเปอร์และรถโฟล์กลิฟต์เข้าไม่ถึง</p>
-          <p class="small" data-en="Illustration, front view; widths to scale.">ภาพประกอบมุมมองด้านหน้า ความกว้างเป็นไปตามสัดส่วนจริง</p>
+          <p class="small" data-en="Computer render with the real R1 design, to scale. The load is 20 cement bags of 50&nbsp;kg.">ภาพเรนเดอร์จากแบบจริงของ R1 ตามสัดส่วนจริง ของที่บรรทุกคือปูน 20 ถุง ถุงละ 50&nbsp;กก.</p>
         </div>
-        <svg viewBox="0 0 560 300" role="img" aria-label="มุมมองด้านหน้า หุ่นยนต์กว้าง 75 ซม. ในช่องประตู 80 ซม." data-en-aria-label="Front view: the 75 cm wide robot inside an 80 cm door opening">
+        <!-- img/doorway-r1.jpg is a render of the CAD model, 190 cm wide at the door, so 1 cm = 2.947 units here -->
+        <svg class="door-pic" viewBox="0 0 560 448" role="img" aria-label="มุมมองด้านหน้า หุ่นยนต์กว้าง 75 ซม. บรรทุกปูน 20 ถุง ถุงละ 50 กก. ผ่านช่องประตู 80 ซม." data-en-aria-label="Front view: the 75 cm wide robot carrying 20 cement bags of 50 kg through an 80 cm door opening">
           <defs>
-            <marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#1d6fd6"/></marker>
-            <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#ea4335"/></marker>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#1d6fd6"/></marker>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" fill="#ea4335"/></marker>
           </defs>
-          <!-- floor -->
-          <line x1="20" y1="262" x2="540" y2="262" stroke="#9aa6bf" stroke-width="2"/>
-          <!-- door frame: opening 80 cm = 320 px (4 px per cm), from x=120 to x=440 -->
-          <rect x="100" y="22" width="20" height="240" fill="#c9d3e6"/>
-          <rect x="440" y="22" width="20" height="240" fill="#c9d3e6"/>
-          <rect x="100" y="8" width="360" height="16" fill="#c9d3e6"/>
-          <!-- robot front view: 75 cm = 300 px, centred: x=130..430 -->
-          <g>
-            <rect x="130" y="150" width="300" height="20" rx="3" fill="#0f1a2e" stroke="#0A1A36"/>
-            <rect x="130" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#0A1A36"/>
-            <rect x="358" y="170" width="72" height="88" rx="22" fill="#1f2735" stroke="#0A1A36"/>
-            <rect x="212" y="176" width="136" height="64" rx="6" fill="#8d8478" stroke="#0A1A36"/>
-            <!-- load -->
-            <rect x="150" y="70" width="260" height="80" rx="4" fill="#fdecea" stroke="#ea4335" stroke-dasharray="6 5"/>
-            <text x="280" y="117" text-anchor="middle" fill="#c9301f" font-size="20" font-weight="700" font-family="Segoe UI, Roboto, sans-serif" data-en="1,000 kg">1,000 กก.</text>
-          </g>
-          <!-- 80 cm door dimension -->
-          <line x1="120" y1="42" x2="440" y2="42" stroke="#1d6fd6" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
-          <rect x="236" y="30" width="88" height="24" rx="5" fill="#fff"/>
-          <text x="280" y="48" text-anchor="middle" fill="#1d6fd6" font-size="16" font-weight="700" font-family="Segoe UI, Roboto, sans-serif" data-en="80 cm door">ประตู 80 ซม.</text>
-          <!-- 75 cm robot dimension -->
-          <line x1="130" y1="284" x2="430" y2="284" stroke="#ea4335" stroke-width="2.5" marker-start="url(#arr)" marker-end="url(#arr)"/>
-          <rect x="245" y="272" width="70" height="24" rx="5" fill="#fff"/>
-          <text x="280" y="290" text-anchor="middle" fill="#ea4335" font-size="17" font-weight="800" font-family="Segoe UI, Roboto, sans-serif" data-en="75 cm">75 ซม.</text>
+          <image href="img/doorway-r1.jpg" width="560" height="448"/>
+          <!-- load -->
+          <rect x="208" y="134" width="144" height="46" rx="23" fill="#fff"/>
+          <text x="280" y="166" text-anchor="middle" fill="#0A1A36" font-size="26" font-weight="800" font-family="Segoe UI, Roboto, sans-serif" data-en="1,000 kg">1,000 กก.</text>
+          <!-- 80 cm door opening -->
+          <line x1="162.1" y1="19" x2="397.9" y2="19" stroke="#1d6fd6" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <rect x="207" y="3" width="146" height="32" rx="16" fill="#fff"/>
+          <text x="280" y="26" text-anchor="middle" fill="#1d6fd6" font-size="21" font-weight="700" font-family="Segoe UI, Roboto, sans-serif" data-en="80 cm door">ประตู 80 ซม.</text>
+          <!-- 75 cm robot -->
+          <line x1="169.5" y1="420" x2="390.5" y2="420" stroke="#ea4335" stroke-width="3" marker-start="url(#arr)" marker-end="url(#arr)"/>
+          <rect x="229" y="403" width="102" height="34" rx="17" fill="#fff"/>
+          <text x="280" y="428" text-anchor="middle" fill="#d3311f" font-size="23" font-weight="800" font-family="Segoe UI, Roboto, sans-serif" data-en="75 cm">75 ซม.</text>
         </svg>
       </div>
 
