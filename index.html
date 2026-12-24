@@ -163,13 +163,22 @@
   .walk { position:relative; overflow:hidden; border-radius:22px; margin-top:28px; aspect-ratio:2.4; background:#c9d3da; --x:0; }
   .walk-in { position:absolute; top:0; left:0; width:100%; height:100%; }
   .walk-bg { inset:0; width:100%; height:100%; display:block; max-width:none; }
-  .walk-in > * { position:absolute; }
-  .walk-build { inset:0; width:100%; height:100%; max-width:none; z-index:1; }
-  .walk-cage { left:-7.461%; top:-21.286%; width:37.5%; max-width:none; z-index:2; }                       /* the hoist cage at this floor */
-  .walk-r1 { left:30.576%; top:24.281%; width:50%; z-index:3; transform:translate(-39.05%, -4.55%); }      /* R1 halfway out of the hoist, for a still page */
-  .walk-front { z-index:4; }
-  .walk-in.riding .walk-build { z-index:5; }                                      /* below this floor, the hoist is behind the slab */
-  .walk-r1 img { display:block; width:100%; max-width:none; }
+  .walk-in img { display:block; max-width:none; }
+  .walk-in > *, .walk-lift, .walk-lift *, .walk-shadow, .walk-out > * { position:absolute; }
+  .walk-build, .walk-cut, .walk-lift, .walk-floor, .walk-slab, .walk-out, .walk-plate { inset:0; width:100%; height:100%; }
+  /* outlines worked out from the render's camera */
+  .walk-cut, .riding .walk-out { clip-path:polygon(-14.6% 171.93%, 30.84% 60.74%, 30.84% -30%, -60% -30%, -60% 171.93%); }   /* what the slab leaves in view of the hoist below it */
+  .walk-slab { clip-path:polygon(-14.6% 171.93%, 30.84% 60.74%, 120% 60.74%, 120% 171.93%); }
+  .walk-floor { clip-path:polygon(-3.36% 82.38%, 19.17% 86.91%, 25.94% 70.36%, 3.41% 65.83%); }                               /* floor of the hoist */
+  .walk-plate { clip-path:polygon(19.6% 85.2%, 23.5% 86.1%, 29.3% 71.9%, 25.45% 71.15%); }                               /* the ramp, lying flat */
+  .walk-out { isolation:isolate; }
+  .walk-cage { left:-7.461%; top:-21.286%; width:37.5%; }
+  .walk-ramp { left:16.544%; top:58.54%; width:15.625%; aspect-ratio:344/309; overflow:hidden; }
+  .walk-ramp img { width:100%; transform:translateY(-91.6667%); }                                                             /* 12 pictures: upright to flat */
+  .walk-ramp.up { z-index:2; }
+  .walk-in .walk-r1, .walk-in .walk-shadow { left:30.576%; top:24.281%; width:50%; transform:translate(-39.05%, -4.55%); }    /* R1 halfway out of the hoist, for a still page */
+  .walk-r1 { z-index:1; }
+  .walk-r1 img { width:100%; }
   .walk-r1 img + img { position:absolute; inset:0; visibility:hidden; }
   .walk-again { position:absolute; left:16px; bottom:16px; z-index:6; min-height:44px; padding:0 18px; border:0; border-radius:12px; background:#fff; color:var(--navy); font:inherit; font-weight:700; cursor:pointer; }
   .walk-again[hidden] { display:none; }
@@ -384,9 +393,17 @@
         <div class="walk-in">
           <img class="walk-bg" src="img/hoist/sky.jpg" alt="" width="2200" height="917" loading="lazy">
           <img class="walk-build" src="img/hoist/building.webp" alt="" width="2200" height="917" loading="lazy">
-          <img class="walk-cage" src="img/hoist/cage-back.webp" alt="" width="825" height="1100" loading="lazy">
-          <div class="walk-r1"><img src="img/hoist/r0.webp" alt="" width="1100" height="791" loading="lazy"></div>
-          <img class="walk-cage walk-front" src="img/hoist/cage-front.webp" alt="" width="825" height="1100" loading="lazy">
+          <div class="walk-cut"><div class="walk-lift">
+            <img class="walk-cage" src="img/hoist/cage-back.webp" alt="" width="825" height="1100" loading="lazy">
+            <div class="walk-floor"><img class="walk-shadow" src="img/hoist/shadow.webp" alt="" width="550" height="396" loading="lazy"></div>
+          </div></div>
+          <div class="walk-slab"><img class="walk-shadow" src="img/hoist/shadow.webp" alt="" width="550" height="396" loading="lazy"></div>
+          <div class="walk-out">
+            <div class="walk-ramp"><img src="img/hoist/ramp.webp" alt="" width="344" height="3708" loading="lazy"></div>
+            <div class="walk-plate"><img class="walk-shadow" src="img/hoist/shadow.webp" alt="" width="550" height="396" loading="lazy"></div>
+            <div class="walk-r1"><img src="img/hoist/r0.webp" alt="" width="1100" height="791" loading="lazy"></div>
+          </div>
+          <div class="walk-cut"><div class="walk-lift"><img class="walk-cage" src="img/hoist/cage-front.webp" alt="" width="825" height="1100" loading="lazy"></div></div>
         </div>
         <button class="walk-again" id="walk-again" type="button" hidden data-en="Play again">เล่นอีกครั้ง</button>
       </div>
@@ -854,9 +871,10 @@ const INTEREST_FORM = {
   /* hoist scene: plays by itself when it is in view. R1 rides the hoist up to this floor, then drives to the work point. Six pictures cover one lug of the track, then repeat. */
   if (!still) (() => {
     const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), r1 = box.querySelector('.walk-r1'), again = document.getElementById('walk-again');
-    const steps = document.querySelectorAll('.steps li'), cage = box.querySelectorAll('.walk-cage');
+    const steps = document.querySelectorAll('.steps li'), lift = box.querySelectorAll('.walk-lift');
+    const ramp = box.querySelector('.walk-ramp'), plate = box.querySelector('.walk-plate'), slab = box.querySelector('.walk-slab'), shadows = box.querySelectorAll('.walk-shadow');
     const START = -2.5, END = .95, RISE = 1.35, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 6;    // metres, from the render script
-    const RIDE = 2.6, WAIT = .5, DRIVE = 5.8, RAMP = .5, TOTAL = RIDE + WAIT + DRIVE;                              // seconds; the drive is close to R1's real 2.3 km/h
+    const RIDE = 2.6, WAIT = 1.1, DRIVE = 5.8, RAMP = .5, TOTAL = RIDE + WAIT + DRIVE;                              // seconds; the drive is close to R1's real 2.3 km/h
     const pics = r1.children;
     let on = pics[0], time = 0, last = 0, seen = false, running = false, ready = false;
 
@@ -866,7 +884,14 @@ const INTEREST_FORM = {
       const x = START + (END - START) * way / (DRIVE - RAMP), below = RISE * (1 - up) * (1 - up);
       const w = scene.offsetWidth, m = w / VIEW, extra = w - box.offsetWidth;
       r1.style.transform = 'translate(' + x * ALONG * m + 'px,' + (x * DOWN + below) * m + 'px)';
-      cage.forEach(c => c.style.transform = 'translateY(' + below * m + 'px)');
+      shadows.forEach(s => s.style.transform = 'translate(' + x * ALONG * m + 'px,' + x * DOWN * m + 'px)');
+      lift.forEach(l => l.style.transform = 'translateY(' + below * m + 'px)');
+      const flap = Math.min(11, Math.max(0, Math.floor((time - RIDE - .15) / .6 * 12)));                               // the ramp folds down once the hoist has stopped
+      ramp.firstElementChild.style.transform = 'translateY(' + -flap / 12 * 100 + '%)';
+      ramp.style.transform = 'translateY(' + below * m + 'px)';
+      ramp.classList.toggle('up', flap < 11);
+      slab.style.opacity = Math.max(0, 1 - below / .3);
+      plate.style.opacity = Math.min(1, Math.max(0, (time - RIDE - .75) / .3));
       scene.classList.toggle('riding', up < 1);
       scene.style.left = -Math.min(extra, Math.max(0, w / 2 + (x * ALONG + .3) * m - box.offsetWidth / 2)) + 'px';   // narrow screens: the view follows R1
       const next = pics[Math.floor((x - START) / LUG * K + 1e-6) % K];
