@@ -768,10 +768,12 @@ const INTEREST_FORM = {
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
   let mv = null, near = false;
+  const can3D = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
   function showModel(key){
     const own = SITE.MODELS[key], src = own || SITE.MODELS.bare;
     hint.hidden = !src || !!own || key === 'bare';
     if (!src || !near) return;                                // the still picture stays until the section is on screen
+    if (!mv && !can3D()) { near = false; return; }            // no 3D graphics on this device: keep the still picture
     if (!mv) {
       const lib = document.createElement('script');
       self.ModelViewerElement = { meshoptDecoderLocation:'js/meshopt_decoder.js' };
