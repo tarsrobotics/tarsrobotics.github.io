@@ -399,6 +399,7 @@
             <label class="chip"><input type="radio" name="r1-module" value="crane"><span data-en="Mobile crane">เครนเคลื่อนที่</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="panel"><span data-en="Panel carrier">ขนแผ่นวัสดุ</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="long"><span data-en="Long-material carrier">ขนวัสดุยาว</span></label>
+            <label class="chip"><input type="radio" name="r1-module" value="pipe"><span data-en="V-block pipe carrier">V-block ขนท่อ</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="light"><span data-en="Lighting tower">เสาไฟส่องสว่าง</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="bin"><span data-en="Dump bed">กระบะดัมพ์</span></label>
           </div>
@@ -692,9 +693,9 @@ const SITE = {
   // 3D files (.glb), e.g. "models/r1-crane.glb". Outer shell only: anyone can download them.
   // A module left blank shows R1 on its own.
   STUDIO: "models/studio.hdr",
-  MODELS: { bare:"models/r1.glb", crane:"models/r1-crane.glb", panel:"models/r1-panel.glb", long:"models/r1-long.glb", light:"models/r1-light.glb", bin:"models/r1-bin.glb" },
+  MODELS: { bare:"models/r1.glb", crane:"models/r1-crane.glb", panel:"models/r1-panel.glb", long:"models/r1-long.glb", pipe:"models/r1-pipe.glb", light:"models/r1-light.glb", bin:"models/r1-bin.glb" },
   // The same module carrying a load. Blank = no Empty / Loaded button for it.
-  LOADED: { bare:"models/r1-bare-loaded.glb", crane:"models/r1-crane-loaded.glb", panel:"models/r1-panel-loaded.glb", long:"models/r1-long-loaded.glb", light:"", bin:"models/r1-bin-loaded.glb" }
+  LOADED: { bare:"models/r1-bare-loaded.glb", crane:"models/r1-crane-loaded.glb", panel:"models/r1-panel-loaded.glb", long:"models/r1-long-loaded.glb", pipe:"models/r1-pipe-loaded.glb", light:"", bin:"models/r1-bin-loaded.glb" }
 };
 
 /* ---- Language: the page is written in Thai, English sits next to it in data-en. ---- */
@@ -842,13 +843,14 @@ const INTEREST_FORM = {
     crane:{ th:['เครนเคลื่อนที่', 'เครนบูมยืดหดและหมุนได้ สำหรับยกของในที่แคบ กางขาค้ำ 4 ขาก่อนยก เสร็จแล้วพับเก็บขับไปต่อได้'], en:['Mobile crane', 'A turning, extending boom that lifts loads in tight spaces. Swing out its four legs to lift, fold them in to drive on.'] },
     panel:{ th:['ขนแผ่นวัสดุ', 'แร็กสำหรับขนกระจก แผ่นยิปซัม และแผ่นวัสดุอื่น ๆ วางพิงได้ทั้งสองข้าง ยึดด้วยตัวล็อกและสายรัด มีลิ้นชักเก็บสายรัดในตัว'], en:['Panel carrier', 'A rack that carries glass, drywall and other panels on both sides, held by clamps and ratchet straps. Two drawers store the straps.'] },
     long:{ th:['ขนวัสดุยาว', 'สำหรับขนท่อ เหล็กเส้น ไม้ซุง และโครงเหล็ก มีแขนกดล็อกของจากด้านบน เสาพับลงเป็นทางลาดสำหรับขนของขึ้นลงได้'], en:['Long-material carrier', 'Carries pipes, rebar, logs and steel frames, clamped from above. The posts fold down into ramps for loading from the side.'] },
+    pipe:{ th:['V-block ขนท่อ', 'สำหรับขนท่อคอนกรีตขนาดใหญ่ ท่อวางบน V-block รองยางสองชุด มีตัวกั้นหัวท้ายและจุดยึดสายรัดกันท่อขยับ'], en:['V-block pipe carrier', 'Carries large concrete pipe on two rubber-lined V-blocks. End stops and ratchet straps hold it in place.'] },
     light:{ th:['เสาไฟส่องสว่าง', 'เสายืดได้พร้อมไฟ LED 3 ดวงสำหรับงานกลางคืน มีขาค้ำ 4 ขา พับเก็บแล้วขับไปจุดถัดไปได้เลย'], en:['Lighting tower', 'An extending mast with three LED lamps for night work. Fold up its four legs and drive it to the next spot.'] },
     bin:{ th:['กระบะดัมพ์', 'กระบะสำหรับขนปูน ทราย และหิน ยกเทเองได้ ฝาท้ายจะเปิดเมื่อกระบะยกขึ้น'], en:['Dump bed', 'Carries cement, sand and stone, and tips to unload. The tailgate opens as the bed goes up.'] }
   };
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
-  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .46m 0m', '96%'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], light:['0m 1.3m 0m', '108%'],
-    'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .5m 0m', '96%'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'] };   // where the camera looks and how far back it stands
+  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .46m 0m', '96%'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], pipe:['0m .3m 0m', '102%'], light:['0m 1.3m 0m', '108%'],
+    'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .5m 0m', '96%'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'], 'pipe+':['0m .85m 0m', '110%'] };   // where the camera looks and how far back it stands
   const loadBar = document.getElementById('viewer-load'), loadButtons = loadBar.querySelectorAll('button');
   let mv = null, near = false, loaded = false;
   const can3D = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
