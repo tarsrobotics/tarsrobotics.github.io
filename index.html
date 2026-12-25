@@ -699,8 +699,10 @@ const SITE = {
   LOADED: { bare:"models/r1-bare-loaded.glb", crane:"models/r1-crane-loaded.glb", panel:"models/r1-panel-loaded.glb", long:"models/r1-long-loaded.glb", pipe:"models/r1-pipe-loaded.glb", light:"", bin:"models/r1-bin-loaded.glb" },
   // Modules whose model file holds a "setup" movement: its length in seconds, where it stands with a load on (0 = start, 1 = end),
   // and the two buttons that run it back and forth (Thai, English). "back" = it returns by itself after playing once. "shade" = when the shadow on the ground changes over.
+  // "view" = when the camera starts moving back to the second view in AIM (for a module that grows tall).
   SETUP: {
     crane:{ time:8.2, loadAt:1, shade:[.3, .58], start:['พับเก็บ', 'Pack up'], end:['กางใช้งาน', 'Set up'] },
+    light:{ time:8.6, loadAt:1, shade:[.33, .46], view:.2, start:['พับเก็บ', 'Pack up'], end:['กางใช้งาน', 'Set up'] },
     bin:{ time:4.6, loadAt:0, shade:[.05, .95], back:true, start:['ลดกระบะ', 'Lower'], end:['ยกกระบะ', 'Tip up'] }
   }
 };
@@ -856,7 +858,7 @@ const INTEREST_FORM = {
   };
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
-  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .72m .16m', '138%', '50deg'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], pipe:['0m .3m 0m', '102%'], light:['0m 1.3m 0m', '108%'],
+  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .72m .16m', '138%', '50deg'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], pipe:['0m .3m 0m', '102%'], light:['0m .8m 0m', '124%'], 'light^':['0m 2.35m 0m', '265%'],
     'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .72m .16m', '138%', '50deg'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'], 'pipe+':['0m .85m 0m', '110%'] };   // where the camera looks and how far back it stands
   const loadBar = document.getElementById('viewer-load'), loadButtons = loadBar.querySelectorAll('button');
   let mv = null, near = false, loaded = false;
@@ -880,6 +882,17 @@ const INTEREST_FORM = {
     const [from, till] = SITE.SETUP[key].shade, up = Math.min(1, Math.max(0, (fold.at - from) / (till - from)));
     for (const m of mv.model.materials) if (/^shadow/.test(m.name)) m.pbrMetallicRoughness.setBaseColorFactor([1, 1, 1, m.name === 'shadow' ? up : 1 - up]);
   }
+  function follow(key){                                    // tall modules: the camera moves back as the mast goes up
+    const { view } = SITE.SETUP[key];
+    if (!view) return;
+    const p = Math.min(1, Math.max(0, (fold.at - view) / (.95 - view))), far = p * p * (3 - 2 * p);
+    const between = n => { const a = AIM[key][n].match(/[\d.]+/g), b = AIM[key + '^'][n].match(/[\d.]+/g); return a.map((v, i) => +v + (b[i] - v) * far); };
+    const target = between(0).map(v => v.toFixed(3) + 'm').join(' ');
+    if (mv.getAttribute('camera-target') === target) return;
+    const now = mv.getCameraOrbit();                        // keep the side the visitor is looking from
+    mv.setAttribute('camera-target', target);
+    mv.setAttribute('camera-orbit', now.theta + 'rad ' + now.phi + 'rad ' + between(1)[0].toFixed(1) + '%');
+  }
   function runFold(key, wait){
     cancelAnimationFrame(fold.frame);
     let last = 0, hold = wait || 0;
@@ -890,7 +903,7 @@ const INTEREST_FORM = {
       else {
         const by = calm ? 1 : dt * (fold.to ? 1 : 1.25) / SITE.SETUP[key].time;
         fold.at = fold.to ? Math.min(1, fold.at + by) : Math.max(0, fold.at - by);
-        drawFold(key);
+        drawFold(key); follow(key);
       }
       if (fold.at !== fold.to) fold.frame = requestAnimationFrame(step);
       else mv.setAttribute('interaction-prompt', 'auto');
@@ -902,7 +915,8 @@ const INTEREST_FORM = {
   function showModel(key, keepAngle){
     const canLoad = !!SITE.LOADED[key], full = canLoad && loaded;
     const own = full ? SITE.LOADED[key] : SITE.MODELS[key], src = own || SITE.MODELS.bare;
-    loadBar.hidden = !canLoad || !near;
+    loadBar.hidden = !(canLoad || SITE.SETUP[key]) || !near;
+    loadButtons[2].hidden = !canLoad;
     markButtons(key);
     hint.hidden = !src || !!own || key === 'bare';
     if (!src || !near) return;                                // the still picture stays until the section is on screen
@@ -914,7 +928,7 @@ const INTEREST_FORM = {
       document.head.append(lib);
       mv = document.createElement('model-viewer');
       const set = { 'camera-controls':'', 'ar':'', 'ar-modes':'webxr scene-viewer quick-look', 'ar-scale':'fixed', 'touch-action':'pan-y', 'disable-zoom':'',
-        'max-camera-orbit':'auto 90deg auto', 'field-of-view':'26deg',
+        'max-camera-orbit':'auto 90deg 30m', 'field-of-view':'26deg',
         'shadow-intensity':'0', 'tone-mapping':'aces', 'environment-image':SITE.STUDIO,   /* soft shadows are already in the model file */
         'interaction-prompt':'auto' };
       for (const k in set) mv.setAttribute(k, set[k]);
