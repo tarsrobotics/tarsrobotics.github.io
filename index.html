@@ -200,7 +200,7 @@
   /* platform */
   .modules { margin:0 0 18px; }
   .platform .chip span { padding:10px 16px; font-size:15px; }
-  .module-info { border-top:1px solid var(--line); padding-top:16px; margin-bottom:18px; min-height:7.5em; }
+  .module-info { border-top:1px solid var(--line); padding-top:16px; margin-bottom:18px; min-height:8.3em; }
   .module-info h3 { margin:0 0 4px; color:var(--navy); font-size:22px; }
   .module-info p { margin:0; color:var(--muted); max-width:52ch; }
   .module-note { font-size:13px; color:var(--muted); margin:14px 0 0; }
@@ -391,7 +391,7 @@
             <label class="chip"><input type="radio" name="r1-module" value="panel"><span data-en="Panel carrier">ขนแผ่นวัสดุ</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="long"><span data-en="Long-material carrier">ขนวัสดุยาว</span></label>
             <label class="chip"><input type="radio" name="r1-module" value="light"><span data-en="Lighting tower">เสาไฟส่องสว่าง</span></label>
-            <label class="chip"><input type="radio" name="r1-module" value="bin"><span data-en="Material bin">กระบะวัสดุ</span></label>
+            <label class="chip"><input type="radio" name="r1-module" value="bin"><span data-en="Dump bed">กระบะดัมพ์</span></label>
           </div>
         </fieldset>
         <div class="module-info" aria-live="polite"><h3 id="module-name"></h3><p id="module-text"></p></div>
@@ -677,7 +677,7 @@ const SITE = {
   // 3D files (.glb), e.g. "models/r1-crane.glb". Outer shell only: anyone can download them.
   // A module left blank shows R1 on its own.
   STUDIO: "models/studio.hdr",
-  MODELS: { bare:"models/r1.glb", crane:"", panel:"", long:"", light:"", bin:"" }
+  MODELS: { bare:"models/r1.glb", crane:"models/r1-crane.glb", panel:"models/r1-panel.glb", long:"models/r1-long.glb", light:"models/r1-light.glb", bin:"models/r1-bin.glb" }
 };
 
 /* ---- Language: the page is written in Thai, English sits next to it in data-en. ---- */
@@ -822,14 +822,15 @@ const INTEREST_FORM = {
   /* platform section: pick a module, show its 3D model, carry the choice into the form */
   const MODULES = {
     bare:{ th:['R1 ตัวเปล่า', 'แท่นเรียบ บรรทุกได้ 1,000 กก. ใช้ขนกระเบื้อง ปูนถุง และแผ่นยิปซัมได้เลย ไม่ต้องติดตั้งอะไรเพิ่ม'], en:['R1 on its own', 'A flat deck that carries 1,000 kg. Load it with tiles, cement bags or drywall. No module needed.'] },
-    crane:{ th:['เครนเคลื่อนที่', 'เครนขนาดเล็กสำหรับยกของในที่แคบ'], en:['Mobile crane', 'A small crane that lifts loads in tight spaces.'] },
-    panel:{ th:['ขนแผ่นวัสดุ', 'แร็กสำหรับขนกระจกและแผ่นวัสดุต่าง ๆ'], en:['Panel carrier', 'A rack that carries glass and other panels.'] },
-    long:{ th:['ขนวัสดุยาว', 'สำหรับขนท่อ เหล็กเส้น ไม้ซุง และโครงเหล็ก'], en:['Long-material carrier', 'Carries pipes, rebar, logs and steel frames.'] },
-    light:{ th:['เสาไฟส่องสว่าง', 'ให้แสงสว่างสำหรับงานกลางคืน ขับไปจอดตรงจุดที่ต้องการได้เลย'], en:['Lighting tower', 'Lights up night work. Drive it to where you need it.'] },
-    bin:{ th:['กระบะวัสดุ', 'กระบะสำหรับขนปูน ทราย และหิน'], en:['Material bin', 'Carries cement, sand and stone.'] }
+    crane:{ th:['เครนเคลื่อนที่', 'เครนบูมยืดหดและหมุนได้ สำหรับยกของในที่แคบ กางขาค้ำ 4 ขาก่อนยก เสร็จแล้วพับเก็บขับไปต่อได้'], en:['Mobile crane', 'A turning, extending boom that lifts loads in tight spaces. Swing out its four legs to lift, fold them in to drive on.'] },
+    panel:{ th:['ขนแผ่นวัสดุ', 'แร็กสำหรับขนกระจก แผ่นยิปซัม และแผ่นวัสดุอื่น ๆ วางพิงได้ทั้งสองข้าง ยึดด้วยตัวล็อกและสายรัด มีลิ้นชักเก็บสายรัดในตัว'], en:['Panel carrier', 'A rack that carries glass, drywall and other panels on both sides, held by clamps and ratchet straps. Two drawers store the straps.'] },
+    long:{ th:['ขนวัสดุยาว', 'สำหรับขนท่อ เหล็กเส้น ไม้ซุง และโครงเหล็ก มีแขนกดล็อกของจากด้านบน เสาพับลงเป็นทางลาดสำหรับขนของขึ้นลงได้'], en:['Long-material carrier', 'Carries pipes, rebar, logs and steel frames, clamped from above. The posts fold down into ramps for loading from the side.'] },
+    light:{ th:['เสาไฟส่องสว่าง', 'เสายืดได้พร้อมไฟ LED 3 ดวงสำหรับงานกลางคืน มีขาค้ำ 4 ขา พับเก็บแล้วขับไปจุดถัดไปได้เลย'], en:['Lighting tower', 'An extending mast with three LED lamps for night work. Fold up its four legs and drive it to the next spot.'] },
+    bin:{ th:['กระบะดัมพ์', 'กระบะสำหรับขนปูน ทราย และหิน ยกเทเองได้ ฝาท้ายจะเปิดเมื่อกระบะยกขึ้น'], en:['Dump bed', 'Carries cement, sand and stone, and tips to unload. The tailgate opens as the bed goes up.'] }
   };
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
+  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .46m 0m', '96%'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], light:['0m 1.3m 0m', '108%'] };   // where the camera looks and how far back it stands
   let mv = null, near = false;
   const can3D = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
   function showModel(key){
@@ -844,7 +845,7 @@ const INTEREST_FORM = {
       document.head.append(lib);
       mv = document.createElement('model-viewer');
       const set = { 'camera-controls':'', 'ar':'', 'ar-modes':'webxr scene-viewer quick-look', 'ar-scale':'fixed', 'touch-action':'pan-y', 'disable-zoom':'',
-        'camera-orbit':'35deg 66deg 90%', 'max-camera-orbit':'auto 90deg auto', 'camera-target':'0m .2m 0m', 'field-of-view':'26deg',
+        'max-camera-orbit':'auto 90deg auto', 'field-of-view':'26deg',
         'shadow-intensity':'0', 'tone-mapping':'aces', 'environment-image':SITE.STUDIO,   /* soft shadows are already in the model file */
         'interaction-prompt':'auto' };
       for (const k in set) mv.setAttribute(k, set[k]);
@@ -853,7 +854,12 @@ const INTEREST_FORM = {
       mv.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction' && !mv.used) { mv.used = true; track('3d-turned'); } });
       viewer.append(mv);
     }
-    if (mv.getAttribute('src') !== src) mv.setAttribute('src', src);
+    if (mv.getAttribute('src') !== src) {
+      const [target, distance] = (own && AIM[key]) || AIM.bare;
+      mv.setAttribute('camera-target', target);
+      mv.setAttribute('camera-orbit', '35deg 66deg ' + distance);
+      mv.setAttribute('src', src);
+    }
   }
   function showModule(){
     const key = document.querySelector('input[name=r1-module]:checked').value;
