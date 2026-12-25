@@ -413,7 +413,7 @@
         <img src="img/r1-3d-still.jpg" alt="3D Model ของ TARS-R1" data-en-alt="3D model of TARS-R1" loading="lazy">
         <p id="viewer-hint" data-en="This is R1 on its own. A 3D model of this module is coming." hidden>ภาพนี้คือ R1 ตัวเปล่า ภาพ 3D ของ Module นี้จะตามมาภายหลัง</p>
         <div class="viewer-load" id="viewer-load" role="group" aria-label="ดูภาพ 3D แบบมีของหรือไม่มีของ" data-en-aria-label="Show the 3D model empty or loaded" hidden>
-          <button type="button" data-load="0" aria-pressed="true" data-en="Empty">ไม่มีของ</button><button type="button" data-load="1" aria-pressed="false" data-en="Loaded">บรรทุกของ</button>
+          <button type="button" data-load="-1" aria-pressed="false" hidden></button><button type="button" data-load="0" aria-pressed="true" data-en="Empty">ไม่มีของ</button><button type="button" data-load="1" aria-pressed="false" data-en="Loaded">บรรทุกของ</button>
         </div>
       </div>
     </div>
@@ -696,7 +696,13 @@ const SITE = {
   STUDIO: "models/studio.hdr",
   MODELS: { bare:"models/r1.glb", crane:"models/r1-crane.glb", panel:"models/r1-panel.glb", long:"models/r1-long.glb", pipe:"models/r1-pipe.glb", light:"models/r1-light.glb", bin:"models/r1-bin.glb" },
   // The same module carrying a load. Blank = no Empty / Loaded button for it.
-  LOADED: { bare:"models/r1-bare-loaded.glb", crane:"models/r1-crane-loaded.glb", panel:"models/r1-panel-loaded.glb", long:"models/r1-long-loaded.glb", pipe:"models/r1-pipe-loaded.glb", light:"", bin:"models/r1-bin-loaded.glb" }
+  LOADED: { bare:"models/r1-bare-loaded.glb", crane:"models/r1-crane-loaded.glb", panel:"models/r1-panel-loaded.glb", long:"models/r1-long-loaded.glb", pipe:"models/r1-pipe-loaded.glb", light:"", bin:"models/r1-bin-loaded.glb" },
+  // Modules whose model file holds a "setup" movement: its length in seconds, where it stands with a load on (0 = start, 1 = end),
+  // and the two buttons that run it back and forth (Thai, English). "back" = it returns by itself after playing once. "shade" = when the shadow on the ground changes over.
+  SETUP: {
+    crane:{ time:8.2, loadAt:1, shade:[.3, .58], start:['พับเก็บ', 'Pack up'], end:['กางใช้งาน', 'Set up'] },
+    bin:{ time:4.6, loadAt:0, shade:[.05, .95], back:true, start:['ลดกระบะ', 'Lower'], end:['ยกกระบะ', 'Tip up'] }
+  }
 };
 
 /* ---- Language: the page is written in Thai, English sits next to it in data-en. ---- */
@@ -850,16 +856,54 @@ const INTEREST_FORM = {
   };
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
-  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .46m 0m', '96%'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], pipe:['0m .3m 0m', '102%'], light:['0m 1.3m 0m', '108%'],
-    'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .5m 0m', '96%'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'], 'pipe+':['0m .85m 0m', '110%'] };   // where the camera looks and how far back it stands
+  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .72m .16m', '138%', '50deg'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], pipe:['0m .3m 0m', '102%'], light:['0m 1.3m 0m', '108%'],
+    'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .72m .16m', '138%', '50deg'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'], 'pipe+':['0m .85m 0m', '110%'] };   // where the camera looks and how far back it stands
   const loadBar = document.getElementById('viewer-load'), loadButtons = loadBar.querySelectorAll('button');
   let mv = null, near = false, loaded = false;
+  /* set-up movement: 0 = start (packed, bed down), 1 = end (set up, bed tipped). It plays once when the module is picked; the buttons run it both ways. */
+  const fold = { at:0, to:1, frame:0, then:null, load:false };
+  function markButtons(key){
+    const moves = !!SITE.SETUP[key], on = (loaded && !!SITE.LOADED[key]) || fold.load ? '1' : moves && !fold.to ? '-1' : '0';
+    loadButtons.forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.load === on)); if (b.dataset.load === '-1') b.hidden = !moves; });
+  }
+  function startFold(key){                                  // a module was just picked
+    cancelAnimationFrame(fold.frame);
+    fold.at = 0; fold.to = 1; fold.load = false; fold.then = null;
+    if (SITE.SETUP[key] && SITE.SETUP[key].back) {
+      if (calm) fold.to = 0;
+      else fold.then = () => { fold.to = 0; markButtons(key); runFold(key, 1); };
+    }
+  }
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]static/.test(location.search);
+  function drawFold(key){
+    mv.currentTime = Math.max(.001, fold.at * SITE.SETUP[key].time - .001);
+    const [from, till] = SITE.SETUP[key].shade, up = Math.min(1, Math.max(0, (fold.at - from) / (till - from)));
+    for (const m of mv.model.materials) if (/^shadow/.test(m.name)) m.pbrMetallicRoughness.setBaseColorFactor([1, 1, 1, m.name === 'shadow' ? up : 1 - up]);
+  }
+  function runFold(key, wait){
+    cancelAnimationFrame(fold.frame);
+    let last = 0, hold = wait || 0;
+    mv.setAttribute('interaction-prompt', 'none');            // the "turn me" hint waits until the movement is done
+    const step = now => {
+      const dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+      if (hold > 0) hold -= dt;
+      else {
+        const by = calm ? 1 : dt * (fold.to ? 1 : 1.25) / SITE.SETUP[key].time;
+        fold.at = fold.to ? Math.min(1, fold.at + by) : Math.max(0, fold.at - by);
+        drawFold(key);
+      }
+      if (fold.at !== fold.to) fold.frame = requestAnimationFrame(step);
+      else mv.setAttribute('interaction-prompt', 'auto');
+      if (fold.at === fold.to && fold.then) { const go = fold.then; fold.then = null; go(); }
+    };
+    fold.frame = requestAnimationFrame(step);
+  }
   const can3D = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
   function showModel(key, keepAngle){
     const canLoad = !!SITE.LOADED[key], full = canLoad && loaded;
     const own = full ? SITE.LOADED[key] : SITE.MODELS[key], src = own || SITE.MODELS.bare;
     loadBar.hidden = !canLoad || !near;
-    loadButtons.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.load === '1') === full)));
+    markButtons(key);
     hint.hidden = !src || !!own || key === 'bare';
     if (!src || !near) return;                                // the still picture stays until the section is on screen
     if (!mv && !can3D()) { near = false; loadBar.hidden = true; return; }            // no 3D graphics on this device: keep the still picture
@@ -874,16 +918,23 @@ const INTEREST_FORM = {
         'shadow-intensity':'0', 'tone-mapping':'aces', 'environment-image':SITE.STUDIO,   /* soft shadows are already in the model file */
         'interaction-prompt':'auto' };
       for (const k in set) mv.setAttribute(k, set[k]);
-      mv.addEventListener('load', () => { viewer.classList.add('ready'); loadBar.classList.remove('busy'); });
+      mv.addEventListener('load', () => {
+        const key = document.querySelector('input[name=r1-module]:checked').value;
+        if (SITE.SETUP[key] && mv.availableAnimations.includes('setup')) {
+          mv.animationCrossfadeDuration = 0; mv.animationName = 'setup'; mv.play({ repetitions:1 }); mv.pause();
+          drawFold(key); if (fold.at !== fold.to) runFold(key, .7);
+        }
+        viewer.classList.add('ready'); loadBar.classList.remove('busy');
+      });
       mv.addEventListener('error', () => { mv.remove(); mv = null; loaded = false; viewer.classList.remove('ready'); loadBar.hidden = true;   /* back to the still picture; the next choice tries again */ });
       mv.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction' && !mv.used) { mv.used = true; track('3d-turned'); } });
       viewer.append(mv);
     }
     if (mv.getAttribute('src') !== src) {
-      const [target, distance] = (own && AIM[full ? key + '+' : key]) || AIM.bare;
+      const [target, distance, side] = (own && AIM[full ? key + '+' : key]) || AIM.bare;
       const now = keepAngle && mv.loaded && mv.getCameraOrbit();      // Empty / Loaded keeps the side the visitor is looking from
       mv.setAttribute('camera-target', target);
-      mv.setAttribute('camera-orbit', (now ? now.theta + 'rad ' + now.phi + 'rad ' : '35deg 66deg ') + distance);
+      mv.setAttribute('camera-orbit', (now ? now.theta + 'rad ' + now.phi + 'rad ' : (side || '35deg') + ' 66deg ') + distance);
       loadBar.classList.add('busy');
       mv.setAttribute('src', src);
     }
@@ -894,19 +945,30 @@ const INTEREST_FORM = {
     document.getElementById('module-name').textContent = name;
     document.getElementById('module-text').textContent = text;
     cta.setAttribute('data-module', key === 'bare' ? '' : name);
+    const move = SITE.SETUP[key];
+    if (move) loadButtons[0].textContent = t(...move.start);
+    loadButtons[1].textContent = move ? t(...move.end) : t('ไม่มีของ', 'Empty');
     if (mv) mv.setAttribute('alt', 'TARS-R1: ' + name);
     return key;
   }
   document.querySelectorAll('input[name=r1-module]').forEach(r => r.addEventListener('change', () => {
     const key = showModule();
+    startFold(key);
     showModel(key);
     track('module-' + key);
   }));
   loadButtons.forEach(b => b.addEventListener('click', () => {
-    loaded = b.dataset.load === '1';
-    const key = showModule();
+    const key = showModule(), want = b.dataset.load, was = loaded, move = SITE.SETUP[key];
+    cancelAnimationFrame(fold.frame); fold.then = null; fold.load = false;
+    if (move) {
+      if (was) fold.at = move.loadAt;                         // the model with a load on stands here
+      fold.to = want === '1' ? move.loadAt : want === '0' ? 1 : 0;
+      if (want === '1' && !was && fold.at !== fold.to) { fold.load = true; fold.then = () => { fold.load = false; loaded = true; showModel(key, true); }; }   // move into place first, then the load
+    }
+    loaded = want === '1' && !fold.load;
     showModel(key, true);
-    track((loaded ? 'loaded-' : 'empty-') + key);
+    if (move && !loaded && !was && mv && mv.loaded && !loadBar.classList.contains('busy')) runFold(key);
+    track((want === '1' ? 'loaded-' : move ? (want === '0' ? 'end-' : 'start-') : 'empty-') + key);
   }));
   I18N.onChange(showModule);
   showModel(showModule());
