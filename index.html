@@ -247,8 +247,9 @@
   .stages b { display:block; font-size:19px; color:var(--navy); line-height:1.45; }
   .stages span { color:var(--muted); }
   @media (max-width:760px){
-    .tow-pic { aspect-ratio:3/2; object-position:78% 50%; }
-    .nav-pic { object-position:9% 50%; }
+    /* phone pictures show the whole block, a little wider than the text */
+    .tow-pic { aspect-ratio:1200/864; width:calc(100% + 28px); max-width:none; margin:20px -14px 0; border-radius:0; }
+    .nav-pic { aspect-ratio:1200/960; }
     .stages { grid-template-columns:minmax(0,1fr); gap:14px; }
   }
 
@@ -453,7 +454,7 @@
     <div class="wrap">
       <h2 data-en="It can tow, too">ลากพ่วงได้ด้วย</h2>
       <p class="sub" data-en="Fit a pintle hook, front or rear, to pull a trailer or site equipment.">ติด Pintle Hook ได้ทั้งด้านหน้าและด้านหลัง ใช้ลาก Trailer หรืออุปกรณ์ในไซต์</p>
-      <picture><source media="(max-width:640px)" srcset="img/tow-phone.jpg"><img class="tow-pic" src="img/tow.jpg" width="2000" height="909" loading="lazy" alt="ภาพ Render: R1 บรรทุกไม้แปรรูปและลาก Trailer ที่บรรทุกท่อเหล็กบนพื้นดินในไซต์ก่อสร้าง" data-en-alt="Render: R1 carries timber and pulls a trailer loaded with steel pipes over rough ground on a building site"></picture>
+      <picture><source media="(max-width:760px)" srcset="img/tow-phone.jpg"><img class="tow-pic" src="img/tow.jpg" width="2000" height="909" loading="lazy" alt="ภาพ Render: R1 บรรทุกไม้แปรรูปและลาก Trailer ที่บรรทุกท่อเหล็กบนพื้นดินในไซต์ก่อสร้าง" data-en-alt="Render: R1 carries timber and pulls a trailer loaded with steel pipes over rough ground on a building site"></picture>
     </div>
   </section>
 
@@ -589,7 +590,7 @@
     <div class="wrap">
       <h2 data-en="Remote control today. Automatic navigation next."><span class="nw">วันนี้ใช้ Remote</span> <span class="nw">ก้าวต่อไป</span>คือ<span class="nw">นำทางอัตโนมัติ</span></h2>
       <figure class="nav-fig">
-        <picture><source media="(max-width:640px)" srcset="img/nav-phone.jpg"><img class="tow-pic nav-pic" src="img/nav.jpg" width="2000" height="909" loading="lazy" alt="ภาพแนวคิด: R1 บรรทุกอิฐและขับเองตามเส้นทางสีแดงในอาคารที่กำลังก่อสร้าง เส้นโค้งสีน้ำเงินคือพื้นที่ที่เซนเซอร์สแกน" data-en-alt="Concept picture: R1 carries bricks and drives itself along a red route in a building under construction; blue arcs show what its sensors scan"></picture>
+        <picture><source media="(max-width:760px)" srcset="img/nav-phone.jpg"><img class="tow-pic nav-pic" src="img/nav.jpg" width="2000" height="909" loading="lazy" alt="ภาพแนวคิด: R1 บรรทุกอิฐและขับเองตามเส้นทางสีแดงในอาคารที่กำลังก่อสร้าง เส้นโค้งสีน้ำเงินคือพื้นที่ที่เซนเซอร์สแกน" data-en-alt="Concept picture: R1 carries bricks and drives itself along a red route in a building under construction; blue arcs show what its sensors scan"></picture>
       </figure>
       <ol class="stages">
         <li class="first"><em data-en="First prototype">Prototype ตัวแรก</em><b data-en="Remote control">ควบคุมด้วย Remote</b><span data-en="A person drives R1 by cable or 2.4 GHz radio.">คนควบคุม R1 ผ่านสายหรือวิทยุ 2.4 GHz</span></li>
