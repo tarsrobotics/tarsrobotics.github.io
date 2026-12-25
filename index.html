@@ -210,6 +210,13 @@
   .viewer model-viewer { position:absolute; inset:0; width:100%; height:100%; opacity:0; --poster-color:transparent; }
   .viewer.ready model-viewer { opacity:1; }
   .viewer.ready img { visibility:hidden; }
+  .viewer-load { position:absolute; z-index:2; left:14px; bottom:14px; display:flex; padding:3px; border:1.5px solid #cfd5df; border-radius:999px; background:#fff; }
+  .viewer-load[hidden] { display:none; }
+  .viewer-load button { border:0; border-radius:999px; background:none; padding:10px 18px; font-family:inherit; font-size:14px; font-weight:600; line-height:1.3; color:var(--navy); white-space:nowrap; cursor:pointer; }
+  .viewer-load button[aria-pressed=true] { background:var(--navy); color:#fff; }
+  .viewer-load button:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .viewer-load.busy button[aria-pressed=true] { opacity:.65; }
+  @media (max-width:880px){ .viewer { height:clamp(380px, 62vw, 600px); } .viewer model-viewer { height:calc(100% - 58px); } .viewer img { height:calc(100% - 58px); } }   /* room for the button under R1 */
   #viewer-hint { position:absolute; z-index:1; left:16px; right:16px; top:14px; margin:0; font-size:14px; color:var(--muted); pointer-events:none; }
   .platform .wrap { display:grid; grid-template-columns:1fr 1.2fr; gap:clamp(24px, 3vw, 64px); align-items:center; }
   @media (max-width:880px){ .platform .wrap { grid-template-columns:minmax(0,1fr); } }
@@ -401,6 +408,9 @@
       <div class="viewer" id="viewer">
         <img src="img/r1-3d-still.jpg" alt="3D Model ของ TARS-R1" data-en-alt="3D model of TARS-R1" loading="lazy">
         <p id="viewer-hint" data-en="This is R1 on its own. A 3D model of this module is coming." hidden>ภาพนี้คือ R1 ตัวเปล่า ภาพ 3D ของ Module นี้จะตามมาภายหลัง</p>
+        <div class="viewer-load" id="viewer-load" role="group" aria-label="ดูภาพ 3D แบบมีของหรือไม่มีของ" data-en-aria-label="Show the 3D model empty or loaded" hidden>
+          <button type="button" data-load="0" aria-pressed="true" data-en="Empty">ไม่มีของ</button><button type="button" data-load="1" aria-pressed="false" data-en="Loaded">บรรทุกของ</button>
+        </div>
       </div>
     </div>
   </section>
@@ -677,7 +687,9 @@ const SITE = {
   // 3D files (.glb), e.g. "models/r1-crane.glb". Outer shell only: anyone can download them.
   // A module left blank shows R1 on its own.
   STUDIO: "models/studio.hdr",
-  MODELS: { bare:"models/r1.glb", crane:"models/r1-crane.glb", panel:"models/r1-panel.glb", long:"models/r1-long.glb", light:"models/r1-light.glb", bin:"models/r1-bin.glb" }
+  MODELS: { bare:"models/r1.glb", crane:"models/r1-crane.glb", panel:"models/r1-panel.glb", long:"models/r1-long.glb", light:"models/r1-light.glb", bin:"models/r1-bin.glb" },
+  // The same module carrying a load. Blank = no Empty / Loaded button for it.
+  LOADED: { bare:"models/r1-bare-loaded.glb", crane:"models/r1-crane-loaded.glb", panel:"models/r1-panel-loaded.glb", long:"models/r1-long-loaded.glb", light:"", bin:"models/r1-bin-loaded.glb" }
 };
 
 /* ---- Language: the page is written in Thai, English sits next to it in data-en. ---- */
@@ -830,14 +842,19 @@ const INTEREST_FORM = {
   };
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
   const cta = document.getElementById('module-cta');
-  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .46m 0m', '96%'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], light:['0m 1.3m 0m', '108%'] };   // where the camera looks and how far back it stands
-  let mv = null, near = false;
+  const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .46m 0m', '96%'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], light:['0m 1.3m 0m', '108%'],
+    'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .5m 0m', '96%'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'] };   // where the camera looks and how far back it stands
+  const loadBar = document.getElementById('viewer-load'), loadButtons = loadBar.querySelectorAll('button');
+  let mv = null, near = false, loaded = false;
   const can3D = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
-  function showModel(key){
-    const own = SITE.MODELS[key], src = own || SITE.MODELS.bare;
+  function showModel(key, keepAngle){
+    const canLoad = !!SITE.LOADED[key], full = canLoad && loaded;
+    const own = full ? SITE.LOADED[key] : SITE.MODELS[key], src = own || SITE.MODELS.bare;
+    loadBar.hidden = !canLoad || !near;
+    loadButtons.forEach(b => b.setAttribute('aria-pressed', String((b.dataset.load === '1') === full)));
     hint.hidden = !src || !!own || key === 'bare';
     if (!src || !near) return;                                // the still picture stays until the section is on screen
-    if (!mv && !can3D()) { near = false; return; }            // no 3D graphics on this device: keep the still picture
+    if (!mv && !can3D()) { near = false; loadBar.hidden = true; return; }            // no 3D graphics on this device: keep the still picture
     if (!mv) {
       const lib = document.createElement('script');
       self.ModelViewerElement = { meshoptDecoderLocation:'js/meshopt_decoder.js' };
@@ -849,15 +866,17 @@ const INTEREST_FORM = {
         'shadow-intensity':'0', 'tone-mapping':'aces', 'environment-image':SITE.STUDIO,   /* soft shadows are already in the model file */
         'interaction-prompt':'auto' };
       for (const k in set) mv.setAttribute(k, set[k]);
-      mv.addEventListener('load', () => viewer.classList.add('ready'));
-      mv.addEventListener('error', () => { mv.remove(); viewer.classList.remove('ready'); });
+      mv.addEventListener('load', () => { viewer.classList.add('ready'); loadBar.classList.remove('busy'); });
+      mv.addEventListener('error', () => { mv.remove(); mv = null; loaded = false; viewer.classList.remove('ready'); loadBar.hidden = true;   /* back to the still picture; the next choice tries again */ });
       mv.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction' && !mv.used) { mv.used = true; track('3d-turned'); } });
       viewer.append(mv);
     }
     if (mv.getAttribute('src') !== src) {
-      const [target, distance] = (own && AIM[key]) || AIM.bare;
+      const [target, distance] = (own && AIM[full ? key + '+' : key]) || AIM.bare;
+      const now = keepAngle && mv.loaded && mv.getCameraOrbit();      // Empty / Loaded keeps the side the visitor is looking from
       mv.setAttribute('camera-target', target);
-      mv.setAttribute('camera-orbit', '35deg 66deg ' + distance);
+      mv.setAttribute('camera-orbit', (now ? now.theta + 'rad ' + now.phi + 'rad ' : '35deg 66deg ') + distance);
+      loadBar.classList.add('busy');
       mv.setAttribute('src', src);
     }
   }
@@ -874,6 +893,12 @@ const INTEREST_FORM = {
     const key = showModule();
     showModel(key);
     track('module-' + key);
+  }));
+  loadButtons.forEach(b => b.addEventListener('click', () => {
+    loaded = b.dataset.load === '1';
+    const key = showModule();
+    showModel(key, true);
+    track((loaded ? 'loaded-' : 'empty-') + key);
   }));
   I18N.onChange(showModule);
   showModel(showModule());
