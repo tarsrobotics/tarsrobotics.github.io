@@ -180,6 +180,7 @@
   .walk-r1 { z-index:1; }
   .walk-r1 img { width:100%; }
   .walk-tracks { position:absolute; left:17.2727%; top:52.0860%; width:40%; aspect-ratio:440/196; overflow:hidden; }          /* 24 pictures of the tracks and wheels */
+  .walk-gear { position:absolute; left:20.544%; top:61.033%; width:5.7625%; aspect-ratio:1; transform:matrix(.96126, .08059, 0, .9563, 0, 0); }   /* round cover of the drive gearbox, seen from the camera's side; the script turns it */
   .walk-pause { position:absolute; right:14px; bottom:14px; z-index:6; width:44px; height:44px; padding:11px; border:0; border-radius:50%; background:#fff; color:var(--navy); cursor:pointer; }
   .walk-pause[hidden], .walk-pause .tri, .walk-pause.paused .bars { display:none; }
   .walk-pause.paused .tri { display:block; fill:currentColor; }
@@ -435,7 +436,7 @@
           <div class="walk-out">
             <div class="walk-ramp"><img src="img/hoist/ramp.webp" alt="" width="344" height="3708" loading="lazy"></div>
             <div class="walk-plate"><img class="walk-shadow" src="img/hoist/shadow.webp" alt="" width="550" height="396" loading="lazy"></div>
-            <div class="walk-r1"><img src="img/hoist/loaded.webp" alt="" width="1100" height="791" loading="lazy"><div class="walk-tracks"><img src="img/hoist/loaded-tracks.webp" alt="" width="440" height="4848" loading="lazy"></div></div>
+            <div class="walk-r1"><img src="img/hoist/loaded.webp" alt="" width="1100" height="791" loading="lazy"><div class="walk-tracks"><img src="img/hoist/loaded-tracks.webp" alt="" width="440" height="4848" loading="lazy"></div><div class="walk-gear"><img src="img/hoist/gear-cover.webp" alt="" width="176" height="176" loading="lazy"></div></div>
           </div>
           <div class="walk-cut"><div class="walk-lift"><img class="walk-cage" src="img/hoist/cage-front.webp" alt="" width="825" height="1100" loading="lazy"></div></div>
         </div>
@@ -1032,7 +1033,7 @@ const INTEREST_FORM = {
     const box = document.getElementById('walk'), scene = box.querySelector('.walk-in'), button = document.getElementById('walk-pause');
     const r1 = box.querySelector('.walk-r1'), empty = r1.cloneNode(true), steps = document.querySelectorAll('.steps li'), lift = box.querySelectorAll('.walk-lift');
     const ramp = box.querySelector('.walk-ramp'), plate = box.querySelector('.walk-plate'), slab = box.querySelector('.walk-slab'), shadow1 = box.querySelectorAll('.walk-shadow');
-    const START = -2.5, END = 4.1, RISE = 2.9, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 24;     // metres, from the render script
+    const START = -2.5, END = 4.1, RISE = 2.9, VIEW = 6.4, ALONG = .96126, DOWN = .08059, LUG = .07146, K = 24, TEETH = 14;     // metres, from the render script
     // when each part of the round trip begins, in seconds
     const DOCK = 3.4, OUT = 4.5, AWAY = 13, BACK = 13.7, HOME = 20.2, SINK = 21.2, GONE = 24.2, TOTAL = 24.4, FLAP = .6;
     let time = 1, last = 0, seen = false, running = false, ready = false, paused = false;
@@ -1058,8 +1059,9 @@ const INTEREST_FORM = {
       scene.style.left = -Math.min(extra, Math.max(0, w / 2 + (x * ALONG + .3) * m - box.offsetWidth / 2)) + 'px';   // narrow screens: the view follows R1
       r1.style.visibility = loaded ? 'visible' : 'hidden';
       empty.style.visibility = loaded ? 'hidden' : 'visible';
-      const pic = Math.floor((x - START) / (4 * LUG) * K + 1e-6) % K;
-      (loaded ? r1 : empty).querySelector('.walk-tracks img').style.transform = 'translateY(' + -pic / K * 100 + '%)';
+      const step = Math.floor((x - START) / (4 * LUG) * K + 1e-6), pic = step % K, robot = loaded ? r1 : empty;
+      robot.querySelector('.walk-tracks img').style.transform = 'translateY(' + -pic / K * 100 + '%)';
+      robot.querySelector('.walk-gear img').style.transform = 'rotate(' + step * 4 / K / TEETH * 360 + 'deg)';     // one tooth of the drive wheel per lug
       const now = time < OUT ? 0 : loaded ? 1 : 2;
       steps.forEach((s, i) => s.classList.toggle('on', i === now));
     }
