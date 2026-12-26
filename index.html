@@ -308,6 +308,8 @@
 
   /* modal */
   dialog#interest-dialog { border:0; padding:0; border-radius:18px; width:min(560px, calc(100vw - 24px)); max-height:calc(100vh - 24px); box-shadow:0 30px 80px rgba(0,0,0,.4); }
+  .is-idea, .idea .not-idea { display:none; }                /* the same form serves "I'm interested" and "I have an idea" */
+  .idea .is-idea { display:revert; }
   dialog::backdrop { background:rgba(12,27,55,.6); }
   .dlg-head { display:flex; justify-content:space-between; align-items:start; gap:12px; padding:22px 24px 0; }
   .dlg-head h3 { margin:0; color:var(--navy); font-size:24px; }
@@ -407,7 +409,7 @@
           </div>
         </fieldset>
         <div class="module-info" aria-live="polite"><h3 id="module-name"></h3><p id="module-text"></p></div>
-        <a class="btn btn-red" id="module-cta" href="#interest" data-open-interest data-topic="Building a module" data-en="I have an idea!">ฉันมีไอเดีย!</a>
+        <a class="btn btn-red" id="module-cta" href="#interest" data-open-interest data-idea data-en="I have an idea!">ฉันมีไอเดีย!</a>
         <p class="module-note" data-en="Modules are still concepts. Let's design yours together.">Module ยังเป็น Concept มาออกแบบร่วมกัน</p>
       </div>
       <div class="viewer" id="viewer">
@@ -648,8 +650,9 @@
 <dialog id="interest-dialog" aria-labelledby="dlg-title">
   <div class="dlg-head">
     <div>
-      <h3 id="dlg-title" data-en="I'm interested in TARS-R1">สนใจ TARS-R1</h3>
-      <p data-en="Leave your details and we'll get back to you.">ฝากข้อมูลไว้แล้วเราจะติดต่อกลับ</p>
+      <h3 id="dlg-title"><span class="not-idea" data-en="I'm interested in TARS-R1">สนใจ TARS-R1</span><span class="is-idea" data-en="Tell us your idea">เล่าไอเดียของคุณ</span></h3>
+      <p class="not-idea" data-en="Leave your details and we'll get back to you.">ฝากข้อมูลไว้แล้วเราจะติดต่อกลับ</p>
+      <p class="is-idea" data-en="What module would help your work? A rough idea is enough.">Module แบบไหนจะช่วยงานคุณได้ เล่าคร่าว&nbsp;ๆ ก็พอ</p>
     </div>
     <button class="x" type="button" data-close aria-label="ปิด" data-en-aria-label="Close">×</button>
   </div>
@@ -666,7 +669,7 @@
       <label class="f"><span data-en="Phone or LINE ID">เบอร์โทรหรือ LINE ID</span><input type="text" name="phone" autocomplete="tel"></label>
       <label class="f"><span data-en="Email">อีเมล</span> <span class="opt" data-en="(optional)">(ไม่บังคับ)</span><input type="email" name="email" autocomplete="email"></label>
     </div>
-    <fieldset>
+    <fieldset class="not-idea">
       <legend data-en="I'm interested in">สนใจเรื่อง</legend>
       <div class="chipset">
         <label class="chip"><input type="checkbox" name="topic" value="A pilot on my site"><span data-en="A pilot on my site">ทดลองใช้ในไซต์ของฉัน</span></label>
@@ -677,7 +680,7 @@
         <label class="chip"><input type="checkbox" name="topic" value="Just following"><span data-en="News and updates">ติดตามข่าวสาร</span></label>
       </div>
     </fieldset>
-    <label class="f"><span data-en="What would you like R1 to do?">อยากให้ R1 ช่วยงานอะไร</span> <span class="opt" data-en="(optional)">(ไม่บังคับ)</span><textarea name="message" placeholder="เช่น ขนปูนถุงและกระเบื้องในอาคาร หรือติดเครนเล็กไว้ยกของ" data-en-placeholder="For example, move cement bags and tiles across a floor, or lift things with a small crane"></textarea></label>
+    <label class="f"><span class="not-idea"><span data-en="What would you like R1 to do?">อยากให้ R1 ช่วยงานอะไร</span> <span class="opt" data-en="(optional)">(ไม่บังคับ)</span></span><span class="is-idea" data-en="Your idea">ไอเดียของคุณ</span><textarea name="message" placeholder="เช่น ขนปูนถุงและกระเบื้องในอาคาร หรือติดเครนเล็กไว้ยกของ" data-en-placeholder="For example, move cement bags and tiles across a floor, or lift things with a small crane"></textarea></label>
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="err" role="alert"></p>
     <div class="form-foot">
@@ -798,6 +801,7 @@ const INTEREST_FORM = {
       const name = (fd.get('name')||'').trim();
       const phone = (fd.get('phone')||'').trim();
       const email = (fd.get('email')||'').trim();
+      if (form.dataset.idea === 'true' && !(fd.get('message')||'').trim()) { err.textContent = t('กรุณาเล่าไอเดียสั้น ๆ', 'Please tell us your idea in a few words.'); form.message.focus(); return; }
       if (!name) { err.textContent = t('กรุณากรอกชื่อ', 'Please add your name.'); form.name.focus(); return; }
       if (!phone && !email) { err.textContent = t('กรุณากรอกเบอร์โทร LINE ID หรืออีเมล เพื่อให้เราติดต่อกลับได้', 'Please add a phone number, LINE ID or email so we can reach you.'); form.phone.focus(); return; }
       err.textContent = '';
@@ -811,7 +815,7 @@ const INTEREST_FORM = {
         body.append(E.company, fd.get('company')||'');
         body.append(E.phone, phone);
         body.append(E.email, email);
-        body.append(E.topic, fd.getAll('topic').join(', '));
+        body.append(E.topic, (form.dataset.idea === 'true' ? ['Building a module'] : fd.getAll('topic')).join(', '));
         body.append(E.message, fd.get('message')||'');
         await fetch(INTEREST_FORM.FORM_ACTION, { method:'POST', mode:'no-cors', body });
         slot.replaceChildren(thanks(name));
@@ -827,27 +831,36 @@ const INTEREST_FORM = {
 
   document.querySelectorAll('[data-form-slot]').forEach(mount);
 
+  /* "I have an idea": the idea comes first and is asked for; the topic is set to Module without showing the choices. Typed text stays when switching. */
+  const HINT = { th:'เช่น ถังน้ำพร้อมหัวพ่นลดฝุ่นในไซต์', en:'e.g. a water tank with a sprayer to keep dust down on site' };
+  function setMode(form, idea){
+    const box = form.message, label = box.closest('label'), module = form.querySelector('input[value="Building a module"]');
+    if (idea === dialog.classList.contains('idea') && form.dataset.idea === String(idea)) return;
+    if (!box.dataset.usualTh) { box.dataset.usualTh = box.getAttribute('data-th-placeholder') || box.placeholder; box.dataset.usualEn = box.getAttribute('data-en-placeholder'); }
+    box.setAttribute('data-th-placeholder', idea ? HINT.th : box.dataset.usualTh);
+    box.setAttribute('data-en-placeholder', idea ? HINT.en : box.dataset.usualEn);
+    box.placeholder = t(box.getAttribute('data-th-placeholder'), box.getAttribute('data-en-placeholder'));
+    if (idea) { form.dataset.hadModule = module.checked ? '1' : ''; module.checked = true; form.prepend(label); }
+    else { if (form.dataset.idea === 'true') module.checked = form.dataset.hadModule === '1'; form.querySelector('.hp').before(label); }
+    form.dataset.idea = idea;
+    form.querySelector('.err').textContent = '';
+    dialog.classList.toggle('idea', idea);
+  }
+
   document.querySelectorAll('[data-open-interest]').forEach(a => a.addEventListener('click', (e) => {
     if (typeof dialog.showModal !== 'function') return;     // old browsers: jump to the section
     e.preventDefault();
     const slot = dialog.querySelector('[data-form-slot]');
     if (!slot.querySelector('form')) mount(slot);
-    const topic = a.getAttribute('data-topic');
-    slot.querySelectorAll('input[name=topic]').forEach(c => { if (topic) c.checked = (c.value === topic); });
-    const module = a.getAttribute('data-module');
-    if (module !== null) {                                  // chosen module goes on the first line, typed text stays
-      const box = slot.querySelector('textarea[name=message]');
-      const typed = box.value.replace(/^Module: .*\n?/, '');
-      box.value = (module ? 'Module: ' + module + '\n' : '') + typed;
-    }
+    setMode(slot.querySelector('form'), a.hasAttribute('data-idea'));
     dialog.showModal();
     track('form-open');
-    setTimeout(() => { const n = slot.querySelector('input[name=name]'); if (n && !slot.contains(document.activeElement)) n.focus(); }, 30);
+    setTimeout(() => { const n = slot.querySelector(a.hasAttribute('data-idea') ? 'textarea' : 'input[name=name]'); if (n && !slot.contains(document.activeElement)) n.focus(); }, 30);
   }));
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
-  /* platform section: pick a module, show its 3D model, carry the choice into the form */
+  /* platform section: pick a module, show its 3D model, and its text */
   const MODULES = {
     bare:{ th:['R1 ตัวเปล่า', 'แท่นเรียบ บรรทุกได้ 1,000 กก. ใช้ขนกระเบื้อง ปูนถุง และแผ่นยิปซัมได้เลย ไม่ต้องติดตั้งอะไรเพิ่ม'], en:['R1 on its own', 'A flat deck that carries 1,000 kg. Load it with tiles, cement bags or drywall. No module needed.'] },
     crane:{ th:['เครนเคลื่อนที่', 'เครนบูมยืดหดและหมุนได้ สำหรับยกของในที่แคบ กางขาค้ำ 4 ขาก่อนยก เสร็จแล้วพับเก็บขับไปต่อได้'], en:['Mobile crane', 'A turning, extending boom that lifts loads in tight spaces. Swing out its four legs to lift, fold them in to drive on.'] },
@@ -858,7 +871,6 @@ const INTEREST_FORM = {
     bin:{ th:['กระบะดัมพ์', 'กระบะสำหรับขนปูน ทราย และหิน ยกเทเองได้ ฝาท้ายจะเปิดเมื่อกระบะยกขึ้น'], en:['Dump bed', 'Carries cement, sand and stone, and tips to unload. The tailgate opens as the bed goes up.'] }
   };
   const viewer = document.getElementById('viewer'), hint = document.getElementById('viewer-hint');
-  const cta = document.getElementById('module-cta');
   const AIM = { bare:['0m .2m 0m', '90%'], bin:['0m .72m .16m', '138%', '50deg'], panel:['0m .72m 0m', '110%'], crane:['0m .72m 0m', '76%'], long:['0m .46m 0m', '98%'], pipe:['0m .3m 0m', '102%'], light:['0m .8m 0m', '124%'], 'light^':['0m 2.35m 0m', '265%'],
     'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .72m .16m', '138%', '50deg'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'], 'pipe+':['0m .85m 0m', '110%'] };   // where the camera looks and how far back it stands
   const loadBar = document.getElementById('viewer-load'), loadButtons = loadBar.querySelectorAll('button');
@@ -959,7 +971,6 @@ const INTEREST_FORM = {
     const [name, text] = t(MODULES[key].th, MODULES[key].en);
     document.getElementById('module-name').textContent = name;
     document.getElementById('module-text').textContent = text;
-    cta.setAttribute('data-module', key === 'bare' ? '' : name);
     const move = SITE.SETUP[key];
     if (move) loadButtons[0].textContent = t(...move.start);
     loadButtons[1].textContent = move ? t(...move.end) : t('ไม่มีของ', 'Empty');
