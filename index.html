@@ -344,6 +344,13 @@
   .foot-meta { font-size:12.5px; }
   .foot-text { border-left:3px solid #A5A5A5; padding:4px 0 4px clamp(24px, 3vw, 48px); }
   @media (max-width:880px){ .foot-text { border-left:0; padding-left:0; } }
+  .fund { display:flex; align-items:center; gap:14px 24px; max-width:1160px; margin-top:16px; }
+  .fund img { flex:none; width:136px; height:auto; }
+  .fund p { margin:0; font-size:13px; line-height:1.6; color:var(--ink); }
+  .fund-en { display:none; }
+  html[lang=en] .fund-en { display:block; }
+  html[lang=en] .fund-en + p { font-size:12px; color:var(--muted); }
+  @media (max-width:600px){ .fund { flex-direction:column; align-items:flex-start; } }
 </style>
 </head>
 <body>
@@ -639,6 +646,14 @@
       <p class="foot-name"><b>TARS Robotics</b></p>
       <p data-en="A robotics start-up from the Institute of Field Robotics (FIBO), KMUTT, Bangkok. We're building a heavy-duty tracked platform that carries loads as it is, or takes a module made for your job.">Robotics Start-up จากสถาบันวิทยาการหุ่นยนต์ภาคสนาม (FIBO) มจธ. กรุงเทพฯ เรากำลังพัฒนาแพลตฟอร์มล้อสายพานสำหรับงานหนัก ที่ใช้ขนของได้เลย หรือติด Module ให้ตรงกับงานของคุณ</p>
       <p class="foot-meta">© 2026 TARS Robotics · <span data-en="FIBO, KMUTT, Bangkok">FIBO มจธ. กรุงเทพฯ</span> · <a href="tel:+66908963433">090-896-3433</a><span data-line hidden> · <a data-line-link href="#">LINE</a></span></p>
+    </div>
+  </div>
+  <!-- Required by the TED Fund contract (4.5): this exact Thai text with the logo beside it, in both languages, until one year after the contract ends. -->
+  <div class="wrap fund">
+    <img src="img/ted-fund.png" alt="TED Fund" width="295" height="128">
+    <div>
+      <p class="fund-en" lang="en">Funded by the Technology and Innovation-Based Enterprise Development Fund (TED Fund), Office of the Permanent Secretary, Ministry of Higher Education, Science, Research and Innovation.</p>
+      <p lang="th">ได้รับทุนจากกองทุนพัฒนาผู้ประกอบการเทคโนโลยีและนวัตกรรม <span>สำนักงานปลัดกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</span></p>
     </div>
   </div>
 </footer>
