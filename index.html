@@ -358,11 +358,11 @@
   @media (max-width:880px){
     .foot-logo img { max-width:190px; }
     .foot-grid { gap:12px; }
-    .fund { grid-template-columns:minmax(0,1fr); gap:8px; margin-top:12px; }
-    .fund::before { margin-bottom:4px; }
-    .fund img { width:104px; justify-self:start; }
-    .fund div { border-left:0; padding:0; }
-    .fund p, html[lang=en] .fund-en + p { font-size:11.5px; }
+    .fund { grid-template-columns:96px minmax(0,1fr); gap:12px 14px; margin-top:12px; }
+    .fund img { width:96px; }
+    .fund div { border-left-width:2px; padding:0 0 0 14px; }
+    .fund p, html[lang=en] .fund-en + p { font-size:11.5px; line-height:1.5; }
+    .fund p span { display:inline; }
   }
 </style>
 </head>
@@ -665,7 +665,7 @@
   <div class="wrap fund">
     <img src="img/ted-fund.png" alt="TED Fund" width="295" height="128">
     <div>
-      <p class="fund-en" lang="en">Funded by the Technology and Innovation-Based Enterprise Development Fund (TED Fund)</p>
+      <p class="fund-en" lang="en">Funded by the Technology and Innovation-Based Enterprise Development Fund (TED&nbsp;Fund)</p>
       <p lang="th"><span>ได้รับทุนจากกองทุนพัฒนาผู้ประกอบการเทคโนโลยีและนวัตกรรม</span> <span>สำนักงานปลัดกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</span></p>
     </div>
   </div>
