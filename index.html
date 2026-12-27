@@ -376,10 +376,9 @@
     .fund div { border-left:0; padding:0; }
   }
 
-  /* Loading: a small R1 drives in the lower right corner while the page or a 3D model is on its way. Quick loads never show it. */
-  .loading { position:fixed; right:18px; bottom:18px; z-index:29; width:104px; padding:9px 12px 7px; border:1.5px solid var(--line); border-radius:16px; background:#fff; pointer-events:none; opacity:0; visibility:hidden; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility 0s .25s; }
-  .loading.on { opacity:1; visibility:visible; transform:none; transition-delay:0s; }
-  body:has(.float.show > :not([hidden])) .loading { bottom:86px; }     /* above the LINE button, once there is one */
+  /* Loading: a small R1 drives in the lower right corner of the 3D box while a model is on its way. Quick loads never show it. */
+  .loading { position:absolute; right:18px; bottom:16px; z-index:2; width:92px; padding:6px 8px 4px; pointer-events:none; opacity:0; visibility:hidden; transition:opacity .25s ease, visibility 0s .25s; }
+  .loading.on { opacity:1; visibility:visible; transition-delay:0s; }
   .loading svg { display:block; width:100%; height:auto; overflow:visible; }
   .loading .lugs { animation:r1-belt .32s linear infinite; }
   .loading .ground { animation:r1-ground .32s linear infinite; }
@@ -390,38 +389,11 @@
   @keyframes r1-ground { to { stroke-dashoffset:7.4; } }
   @keyframes r1-wheel { to { transform:rotate(360deg); } }
   @keyframes r1-shake { 50% { transform:translateY(.6px); } }
-  @media (max-width:560px){ .loading { right:12px; bottom:12px; width:88px; padding:7px 10px 6px; } }
+  @media (max-width:560px){ .loading { right:12px; bottom:70px; width:80px; } }     /* above the buttons, which fill the bottom row */
   @media (prefers-reduced-motion:reduce){ .loading, .loading * { animation:none; transition:none; } }
 </style>
 </head>
 <body>
-<div class="loading" id="loading" role="status">
-  <svg viewBox="0 0 96 50" aria-hidden="true">
-    <g class="top"><path fill="#b7aa9c" d="M24 11h48v10H24z"/><path fill="#14171c" d="M5 5h86v6.5H5z"/></g>
-    <path fill="#343a43" d="M21 17.5h54a11.5 11.5 0 0 1 0 23H21a11.5 11.5 0 0 1 0-23z"/>
-    <path class="lugs" fill="none" stroke="#14171c" stroke-width="4" pathLength="240" stroke-dasharray="5.5 4.5" d="M21 15h54a14 14 0 0 1 0 28H21a14 14 0 0 1 0-28z"/>
-    <path fill="none" stroke="#14171c" stroke-width="3.5" d="M21 17.5h54a11.5 11.5 0 0 1 0 23H21a11.5 11.5 0 0 1 0-23z"/>
-    <g fill="#8d95a1"><circle cx="38" cy="35" r="3.2"/><circle cx="48" cy="35" r="3.2"/><circle cx="58" cy="35" r="3.2"/></g>
-    <g class="wheel"><circle cx="21" cy="29" r="7.5" fill="#a5adb8"/><path stroke="#343a43" stroke-width="1.8" d="M21 22.5v13M15.370 25.750l11.260 6.5M15.370 32.250l11.260-6.5"/><circle cx="21" cy="29" r="2.4" fill="#343a43"/></g>
-    <g class="wheel"><circle cx="75" cy="29" r="7.5" fill="#ea4335"/><path stroke="#fff" stroke-width="1.8" d="M75 22.5v13M69.370 25.750l11.260 6.5M69.370 32.250l11.260-6.5"/><circle cx="75" cy="29" r="2.4" fill="#fff"/></g>
-    <path class="ground" stroke="#a5a5a5" stroke-width="1.6" stroke-dasharray="4.4 3" d="M2 48h92"/>
-  </svg>
-</div>
-<script>
-/* starts before the rest of the page: busy(name, true) shows it after a short wait, busy(name, false) takes it away again */
-window.busy = (() => {
-  const box = document.getElementById('loading'), jobs = new Set();
-  let timer = 0, since = 0;
-  return (job, on) => {
-    jobs[on ? 'add' : 'delete'](job);
-    clearTimeout(timer);
-    if (jobs.size) { if (!box.classList.contains('on')) timer = setTimeout(() => { since = performance.now(); box.classList.add('on'); }, 350); }
-    else timer = setTimeout(() => box.classList.remove('on'), Math.max(0, since + 900 - performance.now()));      // long enough to be seen, not a flash
-  };
-})();
-busy('page', true);
-addEventListener('load', () => busy('page', false));
-</script>
 
 <header class="top">
   <div class="wrap">
@@ -492,6 +464,18 @@ addEventListener('load', () => busy('page', false));
       <div class="viewer" id="viewer">
         <img src="img/r1-3d-still.jpg" alt="3D Model ของ TARS-R1" data-en-alt="3D model of TARS-R1" loading="lazy">
         <p id="viewer-hint" data-en="This is R1 on its own. A 3D model of this module is coming." hidden>ภาพนี้คือ R1 ตัวเปล่า ภาพ 3D ของ Module นี้จะตามมาภายหลัง</p>
+        <div class="loading" id="loading" role="status">
+          <svg viewBox="0 0 96 50" aria-hidden="true">
+            <g class="top"><path fill="#b7aa9c" d="M24 11h48v10H24z"/><path fill="#14171c" d="M5 5h86v6.5H5z"/></g>
+            <path fill="#343a43" d="M21 17.5h54a11.5 11.5 0 0 1 0 23H21a11.5 11.5 0 0 1 0-23z"/>
+            <path class="lugs" fill="none" stroke="#14171c" stroke-width="4" pathLength="240" stroke-dasharray="5.5 4.5" d="M21 15h54a14 14 0 0 1 0 28H21a14 14 0 0 1 0-28z"/>
+            <path fill="none" stroke="#14171c" stroke-width="3.5" d="M21 17.5h54a11.5 11.5 0 0 1 0 23H21a11.5 11.5 0 0 1 0-23z"/>
+            <g fill="#8d95a1"><circle cx="38" cy="35" r="3.2"/><circle cx="48" cy="35" r="3.2"/><circle cx="58" cy="35" r="3.2"/></g>
+            <g class="wheel"><circle cx="21" cy="29" r="7.5" fill="#a5adb8"/><path stroke="#343a43" stroke-width="1.8" d="M21 22.5v13M15.370 25.750l11.260 6.5M15.370 32.250l11.260-6.5"/><circle cx="21" cy="29" r="2.4" fill="#343a43"/></g>
+            <g class="wheel"><circle cx="75" cy="29" r="7.5" fill="#a5adb8"/><path stroke="#343a43" stroke-width="1.8" d="M75 22.5v13M69.370 25.750l11.260 6.5M69.370 32.250l11.260-6.5"/><circle cx="75" cy="29" r="2.4" fill="#343a43"/></g>
+            <path class="ground" stroke="#a5a5a5" stroke-width="1.6" stroke-dasharray="4.4 3" d="M2 48h92"/>
+          </svg>
+        </div>
         <div class="viewer-load" id="viewer-load" role="group" aria-label="ดูภาพ 3D แบบมีของหรือไม่มีของ" data-en-aria-label="Show the 3D model empty or loaded" hidden>
           <button type="button" data-load="-1" aria-pressed="false" hidden></button><button type="button" data-load="0" aria-pressed="true" data-en="Empty">ไม่มีของ</button><button type="button" data-load="1" aria-pressed="false" data-en="Loaded">บรรทุกของ</button>
         </div>
@@ -958,6 +942,14 @@ const INTEREST_FORM = {
     'bare+':['0m .6m 0m', '98%'], 'bin+':['0m .72m .16m', '138%', '50deg'], 'panel+':['0m .78m 0m', '92%'], 'crane+':['0m .72m .15m', '76%'], 'long+':['0m .5m 0m', '74%'], 'pipe+':['0m .85m 0m', '110%'] };   // where the camera looks and how far back it stands
   const loadBar = document.getElementById('viewer-load'), loadButtons = loadBar.querySelectorAll('button');
   let mv = null, near = false, loaded = false;
+  const driver = document.getElementById('loading');
+  let driverTimer = 0, driverSince = 0;
+  function busy(on){                                            // shows after a short wait, then stays long enough to be seen
+    clearTimeout(driverTimer);
+    const shown = driver.classList.contains('on');
+    if (on && !shown) driverTimer = setTimeout(() => { driverSince = performance.now(); driver.classList.add('on'); }, 350);
+    if (!on && shown) driverTimer = setTimeout(() => driver.classList.remove('on'), Math.max(0, driverSince + 900 - performance.now()));
+  }
   /* set-up movement: 0 = start (packed, bed down), 1 = end (set up, bed tipped). It plays once when the module is picked; the buttons run it both ways. */
   const fold = { at:0, to:1, frame:0, then:null, load:false };
   function markButtons(key){
@@ -1034,9 +1026,9 @@ const INTEREST_FORM = {
           mv.animationCrossfadeDuration = 0; mv.animationName = 'setup'; mv.play({ repetitions:1 }); mv.pause();
           drawFold(key); if (fold.at !== fold.to) runFold(key, .7);
         }
-        viewer.classList.add('ready'); loadBar.classList.remove('busy'); busy('model', false);
+        viewer.classList.add('ready'); loadBar.classList.remove('busy'); busy(false);
       });
-      mv.addEventListener('error', () => { busy('model', false); loadBar.classList.remove('busy'); mv.remove(); mv = null; loaded = false; viewer.classList.remove('ready'); loadBar.hidden = true;   /* back to the still picture; the next choice tries again */ });
+      mv.addEventListener('error', () => { busy(false); loadBar.classList.remove('busy'); mv.remove(); mv = null; loaded = false; viewer.classList.remove('ready'); loadBar.hidden = true;   /* back to the still picture; the next choice tries again */ });
       mv.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction' && !mv.used) { mv.used = true; track('3d-turned'); } });
       viewer.append(mv);
     }
@@ -1045,7 +1037,7 @@ const INTEREST_FORM = {
       const now = keepAngle && mv.loaded && mv.getCameraOrbit();      // Empty / Loaded keeps the side the visitor is looking from
       mv.setAttribute('camera-target', target);
       mv.setAttribute('camera-orbit', (now ? now.theta + 'rad ' + now.phi + 'rad ' : (side || '35deg') + ' 66deg ') + distance);
-      loadBar.classList.add('busy'); busy('model', true);
+      loadBar.classList.add('busy'); busy(true);
       mv.setAttribute('src', src);
     }
   }
