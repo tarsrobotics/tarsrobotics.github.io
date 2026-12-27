@@ -349,7 +349,7 @@
   .fund p { margin:0; font-size:13px; line-height:1.6; color:var(--ink); }
   .fund-en { display:none; }
   html[lang=en] .fund-en { display:block; }
-  html[lang=en] .fund-en + p { font-size:12px; color:var(--muted); }
+  html[lang=en] .fund-en + p { display:none; }
   @media (max-width:600px){ .fund { flex-direction:column; align-items:flex-start; } }
 </style>
 </head>
@@ -648,11 +648,11 @@
       <p class="foot-meta">© 2026 TARS Robotics · <span data-en="FIBO, KMUTT, Bangkok">FIBO มจธ. กรุงเทพฯ</span> · <a href="tel:+66908963433">090-896-3433</a><span data-line hidden> · <a data-line-link href="#">LINE</a></span></p>
     </div>
   </div>
-  <!-- Required by the TED Fund contract (4.5): this exact Thai text with the logo beside it, in both languages, until one year after the contract ends. -->
+  <!-- Required by the TED Fund contract (4.5): this exact Thai text with the logo beside it, until one year after the contract ends. -->
   <div class="wrap fund">
     <img src="img/ted-fund.png" alt="TED Fund" width="295" height="128">
     <div>
-      <p class="fund-en" lang="en">Funded by the Technology and Innovation-Based Enterprise Development Fund (TED Fund), Office of the Permanent Secretary, Ministry of Higher Education, Science, Research and Innovation.</p>
+      <p class="fund-en" lang="en">Funded by the Technology and Innovation-Based Enterprise Development Fund (TED Fund)</p>
       <p lang="th">ได้รับทุนจากกองทุนพัฒนาผู้ประกอบการเทคโนโลยีและนวัตกรรม <span>สำนักงานปลัดกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</span></p>
     </div>
   </div>
