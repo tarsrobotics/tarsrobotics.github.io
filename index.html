@@ -344,13 +344,26 @@
   .foot-meta { font-size:12.5px; }
   .foot-text { border-left:3px solid #A5A5A5; padding:4px 0 4px clamp(24px, 3vw, 48px); }
   @media (max-width:880px){ .foot-text { border-left:0; padding-left:0; } }
-  .fund { display:flex; align-items:center; gap:14px 24px; max-width:1160px; margin-top:16px; }
-  .fund img { flex:none; width:136px; height:auto; }
-  .fund p { margin:0; font-size:13px; line-height:1.6; color:var(--ink); }
+  .foot-meta a { white-space:nowrap; }
+  /* TED Fund: laid out like the row above, under a thin line */
+  .fund { display:grid; grid-template-columns:280px 1fr; gap:16px clamp(24px, 3vw, 56px); align-items:center; max-width:1160px; margin-top:16px; }
+  .fund::before { content:""; grid-column:1 / -1; height:1px; background:var(--line); }
+  .fund img { width:180px; height:auto; justify-self:center; }
+  .fund div { border-left:3px solid #A5A5A5; padding:6px 0 6px clamp(24px, 3vw, 48px); }
+  .fund p { margin:0; font-size:14px; line-height:1.6; color:var(--ink); }
+  .fund p span { display:inline-block; }
   .fund-en { display:none; }
-  html[lang=en] .fund-en { display:block; }
-  html[lang=en] .fund-en + p { font-size:12px; color:var(--muted); }
-  @media (max-width:600px){ .fund { flex-direction:column; align-items:flex-start; } }
+  html[lang=en] .fund-en { display:block; margin-bottom:2px; }
+  html[lang=en] .fund-en + p { font-size:12.5px; color:var(--muted); }
+  @media (max-width:880px){
+    .foot-logo img { max-width:190px; }
+    .foot-grid { gap:12px; }
+    .fund { grid-template-columns:minmax(0,1fr); gap:12px; }
+    .fund::before { margin-bottom:4px; }
+    .fund img { width:150px; justify-self:start; }
+    .fund div { border-left:0; padding:0; }
+    .fund p, html[lang=en] .fund-en + p { font-size:12.5px; }
+  }
 </style>
 </head>
 <body>
@@ -653,7 +666,7 @@
     <img src="img/ted-fund.png" alt="TED Fund" width="295" height="128">
     <div>
       <p class="fund-en" lang="en">Funded by the Technology and Innovation-Based Enterprise Development Fund (TED Fund)</p>
-      <p lang="th">ได้รับทุนจากกองทุนพัฒนาผู้ประกอบการเทคโนโลยีและนวัตกรรม <span>สำนักงานปลัดกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</span></p>
+      <p lang="th"><span>ได้รับทุนจากกองทุนพัฒนาผู้ประกอบการเทคโนโลยีและนวัตกรรม</span> <span>สำนักงานปลัดกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</span></p>
     </div>
   </div>
 </footer>
