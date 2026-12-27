@@ -348,16 +348,20 @@
   /* TED Fund: laid out like the row above, under a thin line */
   .fund { display:grid; grid-template-columns:280px 1fr; gap:16px clamp(24px, 3vw, 56px); align-items:center; max-width:1160px; margin-top:16px; }
   .fund::before { content:""; grid-column:1 / -1; height:1px; background:var(--line); }
-  .fund img { width:124px; height:auto; justify-self:center; }
+  .fund-logos { display:flex; align-items:center; gap:12px; justify-self:center; }
+  .fund-logos img { width:54px; height:auto; }
+  .fund-logos img + img { width:124px; }
   .fund div { align-self:stretch; display:grid; align-content:center; border-left:3px solid #A5A5A5; padding:2px 0 2px clamp(24px, 3vw, 48px); }
   .fund p { margin:0; font-size:12.5px; line-height:1.6; color:var(--ink); }
   .fund p span { display:inline-block; }
   @media (max-width:880px){
     .foot-logo img { max-width:190px; }
     .foot-grid { gap:12px; }
-    .fund { grid-template-columns:96px minmax(0,1fr); gap:12px 14px; margin-top:12px; }
-    .fund img { width:96px; }
-    .fund div { border-left-width:2px; padding:0 0 0 14px; }
+    .fund { grid-template-columns:auto minmax(0,1fr); gap:12px; margin-top:12px; }
+    .fund-logos { gap:7px; }
+    .fund-logos img { width:38px; }
+    .fund-logos img + img { width:86px; }
+    .fund div { border-left-width:2px; padding:0 0 0 12px; }
     .fund p { font-size:11.5px; line-height:1.5; }
     .fund p span { display:inline; }
   }
@@ -660,7 +664,7 @@
   </div>
   <!-- Required by the TED Fund contract (4.5): this exact Thai text with the logo beside it, in both languages, until one year after the contract ends. -->
   <div class="wrap fund">
-    <img src="img/ted-fund.png" alt="TED Fund" width="295" height="128">
+    <span class="fund-logos"><img src="img/mhesi.png" alt="กระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม" data-en-alt="Ministry of Higher Education, Science, Research and Innovation (MHESI)" width="136" height="136"><img src="img/ted-fund.png" alt="TED Fund" width="295" height="128"></span>
     <div>
       <p lang="th"><span>ได้รับทุนจากกองทุนพัฒนาผู้ประกอบการเทคโนโลยีและนวัตกรรม</span> <span>สำนักงานปลัดกระทรวงการอุดมศึกษา วิทยาศาสตร์ วิจัยและนวัตกรรม</span></p>
     </div>
